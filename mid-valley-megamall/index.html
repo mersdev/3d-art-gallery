@@ -7,8 +7,10 @@
 <meta name="description" content="Find shops, food, toilets, surau and lifts at Mid Valley Megamall Kuala Lumpur. An independent directory and floor guide.">
 <title>Mid Valley Megamall, Kuala Lumpur · Mallway</title>
 <link rel="stylesheet" href="./board.css">
+<link rel="stylesheet" href="./map3d.css">
 <script src="./directory-data.js" defer></script>
 <script src="./board.js" defer></script>
+<script src="./map3d.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#board">Skip to directory</a>
@@ -25,6 +27,7 @@
       <span class="over"><span class="pDot"></span> YOUR MALL DIRECTORY</span>
       <h1 id="title">Mid Valley<br>Megamall<span class="accent">.</span></h1>
       <p>Find a shop, a place to eat, or the facilities you need.</p>
+      <button class="chip hero3d" id="open3d" aria-controls="map3d" aria-expanded="false"><i data-ico="map"></i> Explore the 3D map</button>
     </div>
     <svg class="heroArt" viewBox="0 0 390 205" aria-hidden="true">
       <defs><pattern id="heroGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#ffe2bc" stroke-opacity=".13"/></pattern></defs>
@@ -60,7 +63,41 @@
 
     </div>
   </section>
-  <section class="board" id="board" aria-label="Directory board">
+  <section class="map3d" id="map3d" aria-labelledby="map3dTitle" hidden>
+  <div class="threeHead">
+    <div><span class="label">EXPLORE THE MALL</span><h2 id="map3dTitle" tabindex="-1">Mid Valley in 3D</h2><p>See how the floors and main court zones fit together.</p></div>
+    <button class="chip" id="close3d"><i data-ico="close"></i> Close 3D map</button>
+  </div>
+  <div class="threeToolbar">
+    <div class="threeFloors" id="map3dFloors" aria-label="Choose a floor"></div>
+    <div class="threeModes" aria-label="3D display">
+      <button data-3dview="level" aria-pressed="true">Single floor</button><button data-3dview="stack" aria-pressed="false">All 7 floors</button>
+    </div>
+  </div>
+  <div class="threeBody">
+    <div class="threeStage">
+      <div id="map3dScene" class="threeScene"></div>
+      <div class="threeStamp"><span></span> SCHEMATIC · NOT TO SCALE</div>
+      <div class="threeActions" aria-label="View controls">
+        <button id="map3dRotate" class="chip" aria-label="Rotate 3D view" title="Rotate view"><span aria-hidden="true">↻</span></button>
+        <button id="map3dMinus" class="chip" aria-label="Zoom out" title="Zoom out"><span aria-hidden="true">−</span></button>
+        <button id="map3dPlus" class="chip" aria-label="Zoom in" title="Zoom in"><span aria-hidden="true">+</span></button>
+        <button id="map3dReset" class="chip" aria-label="Reset view" title="Reset view"><span aria-hidden="true">↺</span></button>
+      </div>
+    </div>
+    <aside class="threeAside" aria-label="Floor details">
+      <div class="threeHeader"><h3 id="threeFloorTitle"></h3><p id="threeFloorCount"></p></div>
+      <div id="threePlace" hidden></div>
+      <div id="threeFilters" class="quickRow" aria-label="Facilities to show">
+        <button class="chip" data-3dtype="all">Facilities</button><button class="chip" data-3dtype="toilet">Toilets</button><button class="chip" data-3dtype="surau">Surau</button><button class="chip" data-3dtype="lift">Lifts</button>
+      </div>
+      <div id="threeInfo"></div>
+      <p class="threeNote">Only floors and documented zones are shown. Blocks are illustrative, not shop footprints. Use posted signs or the official plan for exact paths.</p>
+      <div class="threeLinks"><button class="chip solid" id="threeBrowse"></button><button class="chip" data-official-view><i data-ico="external"></i> Official map</button></div>
+    </aside>
+  </div>
+</section>
+<section class="board" id="board" aria-label="Directory board">
     <aside class="rail">
       <h2 class="label">EXPLORE BY FLOOR</h2>
       <div id="floors" class="floors" aria-label="Floor filters"></div>

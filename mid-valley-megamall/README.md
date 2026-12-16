@@ -12,6 +12,10 @@ Checked 16 December 2026 against the [mall directory](https://www.midvalley.com.
 
 There are 23 facility references: 14 toilet-zone records (each can represent multiple amenities), the 2F and 3F surau, three aggregate lift zones, a nursing room, and three information counters. Toilets and lift zones are approximate readings of the [official floor plans](https://www.midvalley.com.my/pdf/shop-mall-map.pdf). The upper cinema and bowling area and prayer rooms are supported by the [official surau map](https://www.midvalley.com.my/img/static/map-surau.jpg); the mall lists them as on the second and third floors. Nursing room and information counters are linked to the mall's own documentation. The website does not assert precise positions, traversable indoor paths, real-time service status, lift floor coverage, or accessibility. The official PDF is fetched from the mall only when a visitor opens it; the modal includes a direct open-in-new-tab fallback.
 
+## Interactive 3D view
+
+**Explore the 3D map** opens a floor-level illustration that can be rotated or zoomed, plus a selectable seven-layer stack. To start directly in the stack, open `index.html#map3d=1&floor=G&view=stack`. Shop details can open their floor in 3D, and the map links back to live directory filtering and each documented facility. The 3D map uses approximate documented zones, not measured floor geometry, shop footprints, real-time position or step-by-step routes. The source map is still available separately within the same page.
+
 ## Google Maps ratings (optional)
 
 Without configuration, shop details show that live ratings are not enabled and give a Google Maps query for the shop, lot and KL mall. The query is not a guaranteed Place ID. When the Places API can match one exact branch, the link includes its Place ID; ambiguous, unmatched, or unavailable venues do not display a score. Opening a shop with ratings enabled calls Google Places to request the rating and rating count; they are not written to disk or bundled. Attribution is shown with the returned data.

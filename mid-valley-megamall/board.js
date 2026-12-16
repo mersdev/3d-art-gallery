@@ -178,7 +178,7 @@ function showDetail(p,push=true){
  const preserve=document.activeElement;
  $("detailMain").innerHTML=`<h2 id="detailTitle">${esc(p.name)}</h2><div class="locList">${locText}</div>
  ${p.facility?`<p class="detailPara">${esc(p.detail)}</p>`:`<p class="detailPara">Find ${p.loc.length>1?"these lots":"this lot"} on the mall’s official floor plan. The board doesn’t provide turn-by-turn directions.</p><div class="ratingBox"><div class="ratingHead">Google Maps rating</div><div class="ratingContent" id="ratingContent" role="status"></div></div>`}
- <div class="detailLinks">${sourceLink(p)}<button class="chip" data-official-view>${ico("map",15)}View floor plans</button>
+ <div class="detailLinks">${sourceLink(p)}<button class="chip" data-open-3d="${p.id}">${ico("map",15)} Show floor in 3D</button><button class="chip" data-official-view>${ico("map",15)} View floor plans</button>
  ${p.facility?"":`<a class="chip" id="mapsResult" href="${mapURL(p)}" target="_blank" rel="noopener noreferrer">${ico("pin",15)} Find on Google Maps</a>`}
  <button class="chip" data-detail-save="${p.id}" aria-pressed="${saved.has(p.id)}">${ico("heart",15,saved.has(p.id))}${saved.has(p.id)?"Saved":"Save"}</button>
  <button class="chip" data-share="${p.id}">${ico("link",15)} Share</button></div>`;
@@ -337,7 +337,7 @@ $("configForm").addEventListener("submit",changeKey);
 $("closeMap").addEventListener("click",()=>$("mapDialog").close());
 $("mapDialog").addEventListener("close",()=>$("officialFrame").removeAttribute("src"));
 document.addEventListener("click",e=>{
- const b=e.target.closest("[data-open],[data-fav],[data-detail-save],[data-share],[data-configure],[data-zone],[data-official-view]");
+ const b=e.target.closest("[data-open],[data-fav],[data-detail-save],[data-share],[data-configure],[data-zone],[data-official-view],[data-open-3d]");
  if(!b)return;
  if(b.dataset.open)showDetail(rows.get(b.dataset.open));
  else if(b.dataset.fav)save(b.dataset.fav,b);
@@ -345,6 +345,11 @@ document.addEventListener("click",e=>{
  else if(b.dataset.share)share(b.dataset.share);
  else if(b.hasAttribute("data-configure"))openConfig();
  else if(b.hasAttribute("data-official-view"))showOfficialMap();
+ else if(b.dataset.open3d){
+    const r=rows.get(b.dataset.open3d),floor=chosenLoc(r)[0]||"G";
+    $("detail").close();
+    window.dispatchEvent(new CustomEvent("mallway:three-open",{detail:{id:r.id,floor}}));
+ }
  else if(b.dataset.zone){
    state.mode="zone";state.zone=b.dataset.zone;state.cat="all";resetQuery();redraw();
  }
@@ -355,6 +360,12 @@ document.addEventListener("keydown",e=>{
  }
 });
 window.addEventListener("hashchange",readHash);
+window.addEventListener("mallway:three-detail",e=>showDetail(rows.get(e.detail.id)));
+window.addEventListener("mallway:three-browse",e=>{
+  state.mode="all";state.cat="all";resetQuery();
+  setFloor(e.detail.floor);
+  $("rootTitle").focus({preventScroll:true});$("board").scrollIntoView({block:"start"});
+});
 redraw({floors:true});readHash();
 
 })();
