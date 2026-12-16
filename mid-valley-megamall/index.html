@@ -7,14 +7,14 @@
 <meta name="description" content="Find shops, food, toilets, surau and lifts at Mid Valley Megamall Kuala Lumpur. An independent directory and floor guide.">
 <title>Mid Valley Megamall, Kuala Lumpur · Mallway</title>
 <link rel="stylesheet" href="./board.css">
-<link rel="stylesheet" href="./map3d.css">
+<link rel="stylesheet" href="./map3d.css?v=2">
 <script src="./directory-data.js" defer></script>
-<script src="./board.js" defer></script>
+<script src="./board.js?v=2" defer></script>
 <script src="./lot-data.js" defer></script>
-<script src="./map3d.js" defer></script>
+<script src="./map3d.js?v=2" defer></script>
 </head>
 <body>
-<a class="skip" href="#board">Skip to directory</a>
+<a class="skip" href="#mapLotQuery">Skip to mall search</a>
 <header class="top"><div class="shell topin">
   <a class="wordmark" href="../" aria-label="Mallway · Gallery"><svg width="31" height="31" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#492830"/><path d="M10 33V18l9-5v16l10-10v16l9-5V15" fill="none" stroke="#fff8ef" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="13" r="5" fill="#faa271" stroke="#492830" stroke-width="2"/></svg><span>Mallway<span class="branddot">.</span></span></a>
   <div class="topsep"></div><span class="city">KUALA LUMPUR, MY</span>
@@ -22,34 +22,57 @@
   <button class="chip topbtn" id="savedBtn"><i data-ico="heart"></i><span>Saved</span></button>
   <button class="chip topbtn maplink solid" data-official-view><i data-ico="map"></i><span>Official map</span><i class="onlyWide" data-ico="external"></i></button>
 </div></header>
-<main class="shell">
-  <section class="hero" aria-labelledby="title">
-    <div class="heroText">
-      <span class="over"><span class="pDot"></span> YOUR MALL DIRECTORY</span>
-      <h1 id="title">Mid Valley<br>Megamall<span class="accent">.</span></h1>
-      <p>Find a shop, a place to eat, or the facilities you need.</p>
-      <button class="chip hero3d" id="open3d" aria-controls="map3d" aria-expanded="false"><i data-ico="map"></i> Explore the 3D map</button>
+<main class="shell mapShell">
+  <div class="mapMast">
+    <div class="mastText"><div class="label"><span class="mastDot" aria-hidden="true"></span> KUALA LUMPUR</div><h1 id="title">Mid Valley Megamall</h1></div>
+    <div class="viewSwitch" aria-label="Explore view">
+      <button id="open3d" aria-controls="map3d" aria-pressed="true">3D map</button><button id="close3d" aria-controls="board" aria-pressed="false">Directory</button>
     </div>
-    <svg class="heroArt" viewBox="0 0 390 205" aria-hidden="true">
-      <defs><pattern id="heroGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#ffe2bc" stroke-opacity=".13"/></pattern></defs>
-      <rect width="390" height="205" fill="url(#heroGrid)"/>
-      <circle cx="245" cy="98" r="99" fill="#774456"/><circle cx="245" cy="98" r="88" fill="none" stroke="#be7d80" stroke-dasharray="3 5"/>
-      <path d="M64 143 197 83 355 139 222 197Z" fill="#2a1324" opacity=".65"/>
-      <path d="M64 123 197 64 355 119 222 176 64 123v19l158 58 133-61v-20L222 176 64 123Z" fill="#8c5563"/>
-      <path d="M64 123 197 64 355 119 222 176Z" fill="#bd7d7f" stroke="#f9c8a6" stroke-width="1.2"/>
-      <path d="M64 95 197 36 355 91 222 148 64 95v19l158 57 133-60V91l-133 57L64 95Z" fill="#a66c6c"/>
-      <path d="M64 95 197 36 355 91 222 148Z" fill="#f2af95" stroke="#fed6b0" stroke-width="1.2"/>
-      <path d="M64 64 197 5 355 60 222 117 64 64v19l158 57 133-60V60L222 117 64 64Z" fill="#ce8b83"/>
-      <path d="M64 64 197 5 355 60 222 117Z" fill="#ffe1b8" stroke="#fff4d8" stroke-width="1.2"/>
-      <path d="m85 65 129 45M107 53l129 46M129 43l128 46M151 33l128 46M174 24l127 45M201 16l125 44M104 75l130-59m-107 67 131-58M152 91l130-58m-104 65 129-57M201 108l130-58" fill="none" stroke="#e7b99e" opacity=".7"/>
-      <path d="M108 64 151 42 187 55 226 37 291 60 251 77" fill="none" stroke="#b7492e" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
-      <circle cx="108" cy="64" r="5" fill="#b7492e" stroke="white" stroke-width="2"/>
-      <g transform="translate(251 69)"><path d="M0 12C-1 11-13-1-13-10a13 13 0 1 1 26 0C13-1 1 11 0 12Z" fill="#ad3e27" stroke="#ffefda" stroke-width="2"/><circle cy="-10" r="4.4" fill="#fff3d2"/></g>
-      <g font-family="system-ui,sans-serif" font-weight="780" font-size="13" fill="#fff0d7"><text x="366" y="81">2F</text><text x="366" y="112">1F</text><text x="367" y="141">G</text></g>
-    </svg>
-  </section>
-  <section class="searchArea" aria-label="Search the mall">
-    <form id="searchForm" class="searchbox" role="search">
+  </div>
+  <div class="mapControls" id="mapControls">
+    <div id="mapSearchWrap" class="mapSearchWrap">
+      <form id="mapLotSearch" role="search">
+        <i data-ico="search"></i><label class="sr" for="mapLotQuery">Search shops, lot codes, or facilities</label>
+        <input type="search" id="mapLotQuery" name="mall-search" placeholder="Find a shop, lot or toilet…" autocomplete="off" enterkeyhint="search" aria-controls="mapLotResults">
+        <button id="mapLotClear" type="button" hidden aria-label="Clear search"><i data-ico="close"></i></button>
+        <span class="shortcut" aria-hidden="true">/</span>
+      </form>
+      <div id="mapLotResults" hidden aria-live="polite"></div>
+    </div>
+    <div id="mapToolStrip" class="mapToolStrip" aria-label="Map floors and layers">
+      <div class="threeFloors" id="map3dFloors" aria-label="Choose a floor"></div>
+      <div id="threeFilters" class="quickRow" aria-label="Facilities to show">
+        <button class="chip" data-3dtype="lots">Shop lots</button><button class="chip" data-3dtype="parking">Parking</button><button class="chip" data-3dtype="all">Facilities</button><button class="chip" data-3dtype="toilet">Toilets</button><button class="chip" data-3dtype="surau">Surau</button><button class="chip" data-3dtype="lift">Lifts</button><button class="chip" data-3dtype="landmarks">Entrances &amp; more</button>
+      </div>
+    </div>
+  </div>
+  <section class="map3d" id="map3d" aria-labelledby="map3dTitle">
+  <h2 class="sr" id="map3dTitle" tabindex="-1">Mid Valley interactive 3D map</h2>
+  <div class="threeBody">
+    <div class="threeStage">
+      <div id="map3dScene" class="threeScene"></div>
+      <div class="threeStamp"><span></span> NOT TO SCALE</div>
+      <div class="canvasMode"><button data-3dview="level" aria-pressed="true">Floor</button><button data-3dview="stack" aria-pressed="false">Stack</button></div>
+      <div class="threeActions" aria-label="View controls">
+        <button id="map3dRotate" class="chip" aria-label="Rotate 3D view" title="Rotate view"><span aria-hidden="true">↻</span></button>
+        <button id="map3dMinus" class="chip" aria-label="Zoom out" title="Zoom out"><span aria-hidden="true">−</span></button>
+        <button id="map3dPlus" class="chip" aria-label="Zoom in" title="Zoom in"><span aria-hidden="true">+</span></button>
+        <button id="map3dReset" class="chip" aria-label="Reset view" title="Reset view"><span aria-hidden="true">↺</span></button>
+      </div>
+      <div class="gestureHint"><span id="mapStageFloor"></span><span>Swipe to rotate</span></div>
+    </div>
+    <div id="threePlace" class="selectedPlace" hidden tabindex="-1"></div>
+    <aside class="threeAside" aria-label="Floor details">
+      <div class="threeHeader"><h3 id="threeFloorTitle"></h3><p id="threeFloorCount"></p></div>
+      <div id="mapLotRoll" aria-label="Shop lot blocks"></div>
+      <div id="threeInfo"></div>
+      <p id="mapLotLegend" class="threeNote">Published lots and zones. The 3D model is not a route, measured floor plan, or exact entrance map.</p>
+      <div class="threeLinks"><button class="chip solid" id="threeBrowse"></button><button class="chip" data-official-view><i data-ico="external"></i> Official map</button></div>
+    </aside>
+  </div>
+</section>
+  <section class="searchArea directoryTools" id="directoryTools" aria-label="Directory categories" hidden>
+    <form id="searchForm" hidden>
       <i class="leadIcon" data-ico="search"></i>
       <label class="sr" for="search">Search by shop, lot, food, toilet, surau or lift</label>
       <input id="search" placeholder="Search a shop, lot or facility…" type="search" enterkeyhint="search" autocomplete="off">
@@ -64,43 +87,8 @@
 
     </div>
   </section>
-  <section class="map3d" id="map3d" aria-labelledby="map3dTitle" hidden>
-  <div class="threeHead">
-    <div><span class="label">EXPLORE THE MALL</span><h2 id="map3dTitle" tabindex="-1">Mid Valley in 3D</h2><p>Find a lot, see nearby mapped blocks, or check the parking and facilities on each floor.</p></div>
-    <button class="chip" id="close3d"><i data-ico="close"></i> Close 3D map</button>
-  </div>
-  <div class="threeToolbar">
-    <div class="threeFloors" id="map3dFloors" aria-label="Choose a floor"></div>
-    <div class="threeModes" aria-label="3D display">
-      <button data-3dview="level" aria-pressed="true">Single floor</button><button data-3dview="stack" aria-pressed="false">All 7 floors</button>
-    </div>
-  </div>
-  <div class="threeBody">
-    <div class="threeStage">
-      <div id="map3dScene" class="threeScene"></div>
-      <div class="threeStamp"><span></span> SCHEMATIC · NOT TO SCALE</div>
-      <div class="threeActions" aria-label="View controls">
-        <button id="map3dRotate" class="chip" aria-label="Rotate 3D view" title="Rotate view"><span aria-hidden="true">↻</span></button>
-        <button id="map3dMinus" class="chip" aria-label="Zoom out" title="Zoom out"><span aria-hidden="true">−</span></button>
-        <button id="map3dPlus" class="chip" aria-label="Zoom in" title="Zoom in"><span aria-hidden="true">+</span></button>
-        <button id="map3dReset" class="chip" aria-label="Reset view" title="Reset view"><span aria-hidden="true">↺</span></button>
-      </div>
-    </div>
-    <aside class="threeAside" aria-label="Floor details">
-      <div class="threeHeader"><h3 id="threeFloorTitle"></h3><p id="threeFloorCount"></p></div>
-      <div id="threePlace" hidden></div>
-      <form id="mapLotSearch" role="search"><label class="sr" for="mapLotQuery">Find a shop or lot in the 3D map</label><i data-ico="search"></i><input type="search" id="mapLotQuery" placeholder="Find a shop or lot…" autocomplete="off" enterkeyhint="search"><button id="mapLotClear" type="button" hidden aria-label="Clear map search"><i data-ico="close"></i></button></form>
-      <div id="mapLotResults" hidden aria-live="polite"></div>
-      <div id="threeFilters" class="quickRow" aria-label="Facilities to show">
-        <button class="chip" data-3dtype="lots">Shop lots</button><button class="chip" data-3dtype="parking">Parking</button><button class="chip" data-3dtype="all">Facilities</button><button class="chip" data-3dtype="toilet">Toilets</button><button class="chip" data-3dtype="surau">Surau</button><button class="chip" data-3dtype="lift">Lifts</button><button class="chip" data-3dtype="landmarks">Entrances &amp; more</button>
-      </div>
-      <div id="threeInfo"></div>
-      <p id="mapLotLegend" class="threeNote">Lot labels follow the mall’s published map. Shapes are schematic, not measured walls or exact shop doors.</p>
-      <div class="threeLinks"><button class="chip solid" id="threeBrowse"></button><button class="chip" data-official-view><i data-ico="external"></i> Official map</button></div>
-    </aside>
-  </div>
-</section>
-<section class="board" id="board" aria-label="Directory board">
+  
+<section class="board" id="board" aria-label="Directory board" hidden>
     <aside class="rail">
       <h2 class="label">EXPLORE BY FLOOR</h2>
       <div id="floors" class="floors" aria-label="Floor filters"></div>

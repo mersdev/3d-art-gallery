@@ -168,6 +168,7 @@ function save(id,b){
 function linkUrl(id){
  const u=new URL(location.href);u.hash="place="+encodeURIComponent(id);return u.href;
 }
+let detailMapFloor="";
 function showDetail(p,push=true){
  if(!p)return;
  if(!$("detail").open)returnFocus=document.activeElement;
@@ -327,7 +328,7 @@ $("category").addEventListener("change",e=>{state.cat=e.target.value;state.limit
 $("more").addEventListener("click",()=>{const i=state.limit;state.limit+=24;drawList();$("results").children[i]?.querySelector("[data-open]")?.focus();});
 $("closeDetail").addEventListener("click",()=>$("detail").close());
 $("detail").addEventListener("close",()=>{
- selection=null;ratingVersion++;
+ selection=null;detailMapFloor="";ratingVersion++;
  if(location.hash.startsWith("#place="))try{history.replaceState(null,"",location.pathname+location.search);}catch{}
  const rating=$("ratingContent");if(rating)rating.textContent="";
  refocus();
@@ -346,7 +347,7 @@ document.addEventListener("click",e=>{
  else if(b.hasAttribute("data-configure"))openConfig();
  else if(b.hasAttribute("data-official-view"))showOfficialMap();
  else if(b.dataset.open3d){
-    const r=rows.get(b.dataset.open3d),floor=chosenLoc(r)[0]||"G";
+    const r=rows.get(b.dataset.open3d),floor=detailMapFloor&&selectMatches(r,detailMapFloor)?detailMapFloor:chosenLoc(r)[0]||"G";
     $("detail").close();
     window.dispatchEvent(new CustomEvent("mallway:three-open",{detail:{id:r.id,floor}}));
  }
@@ -356,15 +357,21 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
  if(e.key==="/"&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!e.target.matches("input,select,textarea")&&!document.querySelector("dialog[open]")){
-  e.preventDefault();$("search").focus();
+  e.preventDefault();($("mapLotQuery")||$("search")).focus();
  }
 });
 window.addEventListener("hashchange",readHash);
-window.addEventListener("mallway:three-detail",e=>showDetail(rows.get(e.detail.id)));
+window.addEventListener("mallway:three-detail",e=>{detailMapFloor=e.detail.floor||"";showDetail(rows.get(e.detail.id));});
 window.addEventListener("mallway:three-browse",e=>{
   state.mode="all";state.cat="all";resetQuery();
   setFloor(e.detail.floor);
   $("rootTitle").focus({preventScroll:true});$("board").scrollIntoView({block:"start"});
+});
+window.addEventListener("mallway:shared-query",event=>{
+  const {query="",floor,reset=false}=event.detail;
+  if(reset){state.mode="all";state.cat="all";state.zone="";state.floor=floor||"all";}
+  state.query=query;state.limit=24;$("search").value=query;
+  redraw({floors:true});
 });
 redraw({floors:true});readHash();
 
