@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./map3d.css">
 <script src="./directory-data.js" defer></script>
 <script src="./board.js" defer></script>
+<script src="./lot-data.js" defer></script>
 <script src="./map3d.js" defer></script>
 </head>
 <body>
@@ -65,7 +66,7 @@
   </section>
   <section class="map3d" id="map3d" aria-labelledby="map3dTitle" hidden>
   <div class="threeHead">
-    <div><span class="label">EXPLORE THE MALL</span><h2 id="map3dTitle" tabindex="-1">Mid Valley in 3D</h2><p>See how the floors and main court zones fit together.</p></div>
+    <div><span class="label">EXPLORE THE MALL</span><h2 id="map3dTitle" tabindex="-1">Mid Valley in 3D</h2><p>Find a lot, see nearby mapped blocks, or check the parking and facilities on each floor.</p></div>
     <button class="chip" id="close3d"><i data-ico="close"></i> Close 3D map</button>
   </div>
   <div class="threeToolbar">
@@ -88,11 +89,13 @@
     <aside class="threeAside" aria-label="Floor details">
       <div class="threeHeader"><h3 id="threeFloorTitle"></h3><p id="threeFloorCount"></p></div>
       <div id="threePlace" hidden></div>
+      <form id="mapLotSearch" role="search"><label class="sr" for="mapLotQuery">Find a shop or lot in the 3D map</label><i data-ico="search"></i><input type="search" id="mapLotQuery" placeholder="Find a shop or lot…" autocomplete="off" enterkeyhint="search"><button id="mapLotClear" type="button" hidden aria-label="Clear map search"><i data-ico="close"></i></button></form>
+      <div id="mapLotResults" hidden aria-live="polite"></div>
       <div id="threeFilters" class="quickRow" aria-label="Facilities to show">
-        <button class="chip" data-3dtype="all">Facilities</button><button class="chip" data-3dtype="toilet">Toilets</button><button class="chip" data-3dtype="surau">Surau</button><button class="chip" data-3dtype="lift">Lifts</button>
+        <button class="chip" data-3dtype="lots">Shop lots</button><button class="chip" data-3dtype="parking">Parking</button><button class="chip" data-3dtype="all">Facilities</button><button class="chip" data-3dtype="toilet">Toilets</button><button class="chip" data-3dtype="surau">Surau</button><button class="chip" data-3dtype="lift">Lifts</button><button class="chip" data-3dtype="landmarks">Entrances &amp; more</button>
       </div>
       <div id="threeInfo"></div>
-      <p class="threeNote">Only floors and documented zones are shown. Blocks are illustrative, not shop footprints. Use posted signs or the official plan for exact paths.</p>
+      <p id="mapLotLegend" class="threeNote">Lot labels follow the mall’s published map. Shapes are schematic, not measured walls or exact shop doors.</p>
       <div class="threeLinks"><button class="chip solid" id="threeBrowse"></button><button class="chip" data-official-view><i data-ico="external"></i> Official map</button></div>
     </aside>
   </div>
