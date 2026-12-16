@@ -1,11 +1,11 @@
 "use strict";
 (()=>{
-const d=window.MALLWAY_DATA,l=window.MALLWAY_LOTS,$=id=>document.getElementById(id);
-if(!d||!l||!$("map3d"))return;
+const d=window.MALLWAY_DATA,l=window.MALLWAY_LOTS,geo=window.MALLWAY_GEOMETRY,$=id=>document.getElementById(id);
+if(!d||!l||!geo||!$("map3d"))return;
 const floors=["3F","2F","1F","G","LG","P1","P2"];
 const floorNames={"3F":"Third Floor","2F":"Second Floor","1F":"First Floor",G:"Ground Floor",LG:"Lower Ground",P1:"Parking Level 1",P2:"Parking Level 2"};
 const zoneNames={South:"South Court side",Centre:"Centre Court side",North:"North Court side",East:"East side",Upper:"Upper cinema & bowling"};
-const points={South:[145,121],Centre:[359,121],North:[567,121],East:[359,251],Upper:[90,5]};
+
 const paints={
   "3F":["#ffe2b4","#b6756d","#d38679","#f4ac85"],
   "2F":["#e1eacb","#80956d","#a8b38a","#a8bc86"],
@@ -57,224 +57,185 @@ function availableAmenities(){
 }
 // Shared orthographic extrusion primitives adapted from our original Mid Valley demo.
 // Volumes below are stylised scenery, never geometry, aisle routes or tenants' footprints.
-function paintScene(){
-  const {rot,view,floor,zone,type,zoom}=config,stack=view==="stack",phone=compact();
-  const [a,b,c,e]=[[.95,-.50,.128,.55],[.87,.59,-.13,.54],[-.95,.50,-.128,-.55],[-.87,-.59,.13,-.54]][rot];
-  const xy=(x,y,z=0)=>[449+a*(x-350)+b*(y-136),(stack?288:223)+c*(x-350)+e*(y-136)*(stack?.49:1)-z];
-  const point=ar=>ar.map(x=>+x.toFixed(1)).join(",");
-  const P=(x,y,z)=>point(xy(x,y,z));
-  const poly=(pts,col,stroke=col,w=1,cl="")=>`<polygon class="${cl}" points="${pts.map(x=>P(...x)).join(" ")}" fill="${col}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  const seg=(pts,col,w=1,opts="")=>`<polyline points="${pts.map(x=>P(...x)).join(" ")}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none" ${opts}/>`;
-  const deck=(x,y,w,h,z,col,stroke=col,sw=1)=>poly([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],col,stroke,sw);
-  function block(x,y,w,h,z,hi,top,side,front){
-    const u=x+w,v=y+h,H=z+hi, j=e>0?v:y,k=c>0?u:x;
-    return poly([[k,y,z],[k,v,z],[k,v,H],[k,y,H]],side)+poly([[x,j,z],[u,j,z],[u,j,H],[x,j,H]],front)+deck(x,y,w,h,H,top);
-  }
-  const circle=(x,y,z,r,col)=>`<circle cx="${xy(x,y,z)[0]}" cy="${xy(x,y,z)[1]}" r="${r}" fill="${col}"/>`;
-  function gum(x,y,z){
-    return block(x-8,y-8,16,16,z,7,"#dad7b8","#a7a185","#b9ad8b")+seg([[x,y,z+7],[x,y,z+24]],"#906950",3)+
-      circle(x+2,y,z+29,13,"#7d9970")+circle(x-3,y,z+33,10,"#aabe8a")+circle(x-5,y,z+37,5,"#d7d5a1");
-  }
-  function shape(level){
-    const p=level!=="P1"&&level!=="P2";
-    return p?[[1,48],[49,22],[653,22],[699,48],[699,201],[670,222],[414,222],[414,292],[380,312],[328,312],[309,293],[309,222],[47,222],[1,196]]:
-      [[14,39],[49,20],[652,20],[688,38],[705,77],[705,193],[666,217],[38,217],[7,195],[7,73]];
-  }
-  function slab(level,z,selected,empty=false){
-    const [top,side,front,tint]=paints[level],p=shape(level), parking=level.startsWith("P");
-    const under=z-(stack?10:18), rim=(arr,zz)=>arr.map(([x,y])=>[x,y,zz]);
-    let s=poly(rim(p,under),"#aa817e","#9c6f70",1);
-    const edges=p.map((x,i)=>[x,p[(i+1)%p.length]]).sort((u,v)=>(xy(...u[0])[1]+xy(...u[1])[1])-(xy(...v[0])[1]+xy(...v[1])[1]));
-    for(const [h,j] of edges)s+=poly([[...h,under],[...j,under],[...j,z],[...h,z]],(j[1]===h[1]?front:side));
-    s+=poly(rim(p,z),selected?top:top,selected?"#a93f39":"#fff6e6",selected?3:1.25,"mapplate");
-    if (empty)return s;
-    if(parking){
-      for(const x of [48,180,312,444,576]){
-        s+=deck(x,44,108,51,z+.2,"#d0c6d7","#fbf5ff",1.2)+deck(x,154,108,46,z+.2,"#d7cdde","#fbf5ff",1.2);
-        for(let j=0;j<6;j++)s+=seg([[x+18*j,46,z+1],[x+18*j,94,z+1]],"#f2eaf5",1.3)+seg([[x+18*j,155,z+1],[x+18*j,198,z+1]],"#f2eaf5",1.3);
-      }
-      s+=seg([[43,126,z+1],[658,126,z+1]],"#ae8ca7",2,'stroke-dasharray="10 12"');
-      return s;
-    }
-    for(let x=38;x<695;x+=25)s+=seg([[x,45,z+.2],[x,202,z+.2]],"#e2c7ba",.6);
-    for(let y=56;y<=200;y+=17)s+=seg([[27,y,z+.2],[670,y,z+.2]],"#e2c7ba",.6);
-    s+=deck(21,98,659,49,z+.8,"#fff1cc","#e8c19a")+deck(310,143,102,148,z+.8,"#fff1cc","#e8c19a");
-    const thin=stack?10:31;
-    const lots=[[35,42,85,42],[137,37,70,48],[229,39,81,45],[327,43,95,41],[442,41,91,44],[551,40,115,44],[35,158,87,38],[150,155,74,45],[248,155,49,46],[430,157,98,43],[550,160,105,36]];
-    lots.sort((i,j)=>xy(i[0]+i[2],i[1]+i[3])[1]-xy(j[0]+j[2],j[1]+j[3])[1]);
-    for(const [ix,[x,y,w,h]] of lots.entries()){
-      const H=thin+(stack?0:(x+ix)%13), roof=ix%3===0?tint:ix%3===1?"#f0dbce":top;
-      const yFace=e>0?y+h+.1:y-.1;
-      s+=block(x,y,w,h,z,H,roof,side,front)+deck(x+3,y+3,w-6,h-6,z+H+.3,roof,"#fff3da",1.1);
-      if(!stack){
-        for(let l=6;l<w-8;l+=14)s+=poly([[x+l,yFace,z+3],[x+l+10,yFace,z+3],[x+l+10,yFace,z+H-7],[x+l,yFace,z+H-7]],ix%2?"#a5b0aa":"#91a6a4","#e7d7c4",1);
-        s+=deck(x+w/2-12,y+h/2-5,24,10,z+H+1,"#fff7e5","#e9c4a9",1);
-      }
-    }
-    if(!stack){
-      for(const [x,y] of [[49,109],[212,112],[282,130],[457,117],[520,130],[653,126],[329,223],[394,252]])s+=gum(x,y,z+1);
-      for(const x of [172,481,609])s+=block(x-11,131,22,7,z,6,"#c49c7d","#906652","#a97a61");
-      if(level==="3F")s+=block(29,10,122,64,z,43,"#e2bd9f","#a97778","#c18e82")+deck(35,15,110,54,z+44,"#f2d2b2","#ffe9c6",1.3);
-    }
-    return s;
-  }
-  function badge(z,amenities){
-    const arr=points[z||"Centre"];
-    const [x,y]=xy(...arr,z==="Upper"?46:0);
-    const hi=zone===z;
-    const color=hi?"#a84c39":"#5a354b", badgeHTML=amenities.length===1&&type!=="all"?icon(amenities[0][2],20):`<text x="0" y="6" text-anchor="middle" fill="white" font-size="17" font-weight="820">${marks[z]}</text>`;
-    return `<g transform="translate(${x},${y})" class="clickable" data-3dzone="${z}" role="button" tabindex="0" aria-label="${zoneNames[z].replace(/&/g,"and")}"><title>${esc(zoneNames[z])}${amenities.length?` · ${amenities.length} facility references`:""}</title>
-    <circle class="hit" r="53" fill="transparent"/><circle r="${hi?28:24}" fill="#392031" opacity=".12"/><circle r="20" fill="${color}" stroke="#fff2e5" stroke-width="2.8"/>
-    <g ${amenities.length===1&&type!=="all"?'transform="translate(-10,-10)" color="#fff8eb"':""}>${badgeHTML}</g>
-    ${amenities.length>1?`<circle cx="17" cy="-16" r="9" fill="#ffe6cf" stroke="${color}" stroke-width="1.5"/><text x="17" y="-12.8" text-anchor="middle" font-size="9.5" fill="${color}" font-weight="800">${amenities.length}</text>`:""}</g>`;
-  }
-  function lotAnchor(g){
-    const y={back:65,front:183,east:268,link:14,"upper-s":10,"upper-n":12,parking:120}[g.lane]||105;
-    const [x,y0]=xy(g.x*700,y,g.lane.startsWith("upper")?51:g.lane==="parking"?5:38);return [x,y0+(g.lane==="back"?-10:0)];
-  }
-  function unitMarker(g){
-    const [x,y2]=lotAnchor(g);
-    const active=g.id===config.block, near=chosenBlock()?.adjacent.includes(g.id);
-    const focus=selection(),loc=focus&&!facilityRow(focus)?focus[3].find(a=>a[0]===g.floor):null;
-    const label=(active&&loc?loc[1].split(/\s*[&,]\s*/)[0]:g.printed[0].split(" to ")[0]).replace("G(E)-","GE-");
-    const wide=phone?107:Math.max(82,label.length*10+16),height=phone?39:32;
-    return `<g transform="translate(${x},${y2})" class="lotMarker clickable" data-3dblock="${g.id}" role="button" tabindex="0" aria-label="${esc(g.label)} · ${esc(g.printed.join(", "))}">
-    <title>${esc(g.label+" · "+g.printed.join(", "))}</title>
-    <rect class="hit" x="-55" y="-45" width="110" height="90" fill="transparent"/><rect x="${-wide/2}" y="${-height/2}" width="${wide}" height="${height}" rx="10" fill="${active?"#ae4d32":near?"#446b61":"#5e3449"}"/>
-    <text x="0" y="${phone?7:5}" font-size="${phone?19:15}" font-weight="800" fill="#fff7e8" text-anchor="middle">${esc(label)}</text></g>`;
-  }
-  function zoneMarker(z){
-    const p=points[z], [x,y]=xy(...p,z==="Upper"?48:15),active=zone===z;
-    const ar=z==="Upper"?"Cinema":z;
-    return `<g transform="translate(${x},${y})" class="clickable lotMarker" data-3dzone="${z}" role="button" tabindex="0" aria-label="${esc(zoneNames[z])}">
-      <rect class="hit" x="-61" y="-55" width="122" height="110" rx="12" fill="transparent"/>
-      <rect x="-59" y="-23" width="118" height="46" rx="17" fill="${active?"#a64e36":"#553247"}"/><text x="0" y="8" fill="#fff8ed" text-anchor="middle" font-weight="810" font-size="23">${esc(ar)}</text></g>`;
-  }
-  function parkingMarker(r){
-    const [id,,,title,desc]=r;
-    const pos=r[2]==="South"?[185,93]:[558,93];
-    const [x,y]=xy(...pos,24);
-    return `<g transform="translate(${x},${y})" class="lotMarker clickable" data-3dpark="${id}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(desc)}</title><rect class="hit" x="-56" y="-53" width="112" height="106" fill="transparent"/><rect x="-52" y="-19" width="104" height="38" rx="12" fill="${config.park===id?"#ae4d32":"#5e3449"}"/><text x="0" y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#fff7e8">P · ${esc(title.at(-1))}</text></g>`;
-  }
-  let html="";
-  if(stack){
-    const rev=floors.slice().reverse();
-    html+=`<path d="M73 380H827" stroke="#c59c94" stroke-width="1" stroke-dasharray="4 6"/>`;
-    for(const [i,l] of rev.entries()){
-      const z=i*37-68,selected=l===floor;
-      const y=xy(350,136,z)[1]+23;
-      html+=`<g role="button" tabindex="0" class="clickable" data-3dfloor="${l}" aria-label="${floorNames[l]}"><title>${floorNames[l]} · ${d.rowCounts[l]} listings</title>${slab(l,z,selected,true)}
-      <path d="M735 ${y}h63" fill="none" stroke="${selected?"#a9493a":"#a07b75"}" stroke-dasharray="4 3"/>
-      <rect x="800" y="${y-14}" rx="10" height="28" width="52" fill="${selected?"#663647":"#fff5e8"}" stroke="${selected?"#663647":"#d5b9a9"}" stroke-width="1.2"/>
-      <text x="826" y="${y+5}" text-anchor="middle" fill="${selected?"white":"#69434a"}" font-weight="800" font-size="14">${l}</text></g>`;
-    }
-  }else{
-    html+=`<defs><filter id="shadow3d" x="-30%" y="-40%" width="170%" height="190%"><feGaussianBlur stdDeviation="11"/></filter></defs><g opacity=".21" filter="url(#shadow3d)" transform="translate(0 23)">${poly(shape(floor).map(x=>[...x,-13]),"#7f494d")}</g>`;
-    html+=slab(floor,0,false);
-    if(type==="lots"){
-      const blocks=blocksOnFloor(),focus=chosenBlock();
-      if(phone&&!focus&&!floor.startsWith("P")&&!zone){
-        html+=[...new Set(blocks.map(x=>x.zone))].filter(x=>points[x]).map(zoneMarker).join("");
-      }else{
-        const show=phone&&focus?blocks.filter(g=>g.id===focus.id||focus.adjacent.includes(g.id)):
-          phone&&zone?blocks.filter(g=>g.zone===zone):blocks;
-        html+=show.map(unitMarker).join("");
-      }
-    }else if(type==="parking"){
-      html+=l.facts.perks.filter(r=>r[1]===floor).map(parkingMarker).join("");
-    }else if(type==="landmarks"){
-      for(const z of ["South","Centre","North","East","Upper"])
-        if(l.facts.notes.some(r=>r[1]===floor&&r[2]===z))html+=badge(z,[]);
-    }else if(type==="lift"){
-      html+=`<g transform="translate(449,353)"><rect x="-123" y="-16" width="246" height="32" rx="13" fill="#fff1df" stroke="#d9b7a2"/><text text-anchor="middle" y="5" fill="#63444f" font-size="13" font-weight="760">Lift floor service not verified</text></g>`;
-    }else if(!floor.startsWith("P")){
-      const applicable=floor==="3F"?["South","Centre","North","East","Upper"]:["South","Centre","North","East"];
-      const all=availableAmenities();
-      for(const z of applicable){
-        const am=all.filter(r=>r[4]===z);
-        if(type==="all"||am.length||config.zone===z)html+=badge(z,am);
-      }
-    }
-  }
-  const H=stack?435:385,W=900;
-  const [cx,cy]=!stack&&chosenBlock()&&type==="lots"?lotAnchor(chosenBlock()):[W/2,H/2];
-  const w=W/zoom,h=H/zoom,x=Math.min(W-w,Math.max(0,cx-w/2)),y=Math.min(H-h,Math.max(0,cy+14-h/2));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" role="group" aria-label="${stack?"Exploded model of seven floors":esc(floorNames[floor])+" schematic, South, Centre, North, East orientation"}">${html}</svg>`;
-}
-function draw(keep){
- const {floor,view,type,zone,zoom}=config;
- const s=selection(),count=d.rowCounts[floor]||0;
- $("threeFloorTitle").textContent=floorNames[floor]+" · "+floor;
- $("threeFloorCount").textContent=`${count} directory ${count===1?"listing":"listings"}`;
- $("threeBrowse").textContent=`Browse ${floor} listings`;
- $("map3dPlus").disabled=zoom>=2.2;
- $("map3dMinus").disabled=zoom<=1;
- $("mapStageFloor").textContent=view==="stack"?"7 levels":floor+" · "+floorNames[floor];
- $("map3dFloors").innerHTML=floors.map(f=>`<button data-3dfloor="${f}" aria-label="${floorNames[f]}" aria-pressed="${floor===f}">${f}</button>`).join("");
- for(const b of document.querySelectorAll("[data-3dview]"))b.setAttribute("aria-pressed",String(b.dataset["3dview"]===view));
- for(const b of document.querySelectorAll("[data-3dtype]"))b.setAttribute("aria-pressed",String(b.dataset["3dtype"]===type));
- const node=$("map3dScene");node.innerHTML=paintScene();
 
- const spot=$("threePlace");
- spot.hidden=!s;
- if(s){
-    const loc=facilityRow(s)?null:(s[3].find(x=>x[0]===floor)||s[3][0]);
-    const ids=loc?matchesBlocks(s[0],loc[0]):[];
-    const where=loc?(ids.length===1?ids[0].label:ids.length>1?"Multiple groups on the official plan":"No confirmed area on the 3D map"):s[5];
-    const code=loc?loc[1]:s[3]||"Published zone";
-    const confidence=loc?(ids.length===1?"Official floor and lot. The highlighted block is approximate.":ids.length>1?"Official floor and lot. Exact group is ambiguous.":"Official floor and lot. No pin is shown."):
-       "Documented mall facility; check signage for its exact location.";
-    spot.innerHTML=`<span class="placeMeta">${loc?esc(loc[0]+" · "+floorNames[loc[0]]):"Mall facility"}</span><strong>${esc(s[1])}</strong><p class="placeWhere"><span class="lotTag">${esc(loc?"Lot "+code:code)}</span> ${esc(where)}</p><p class="placeStatus">${esc(confidence)}</p>
-      <div class="placeActions"><button class="chip solid" data-3dplace="${esc(s[0])}">${loc?"Shop":"Facility"} details</button><button class="chip" data-official-view>Official plan</button>${loc&&ids.length===1&&!floor.startsWith("P")?`<button class="chip" data-3dstart>Starting court</button>`:""}</div>`;
+// Production rendering uses an original geometric abstraction of named structures on the public plan.
+function paintScene(){
+ const {rot,view,floor,zone,type,zoom}=config,stack=view==="stack",phone=compact(),m=geo[floor];
+ const [ax,ay,bx,by]=[[.93,-.43,.19,.59],[.87,.52,-.17,.57],[-.93,.43,-.19,-.59],[-.87,-.52,.17,-.57]][rot];
+ const pos=(x,y,z=0)=>[447+ax*(x-357)+ay*(y-127),(stack?293:232)+bx*(x-357)+by*(y-127)*(stack?.45:1)-z];
+ const p=([x,y,z])=>pos(x,y,z||0).map(x=>Math.round(x*10)/10).join(",");
+ const poly=(v,f,s=f,w=1)=>`<polygon points="${v.map(p).join(" ")}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`;
+ const line=(v,f,w=1)=>`<polyline points="${v.map(p).join(" ")}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+ const flat=(v,z,f,s,w)=>poly(v.map(([x,y])=>[x,y,z]),f,s,w);
+ function volume(v,z,h,roof,wall,edge,thick=1){
+   const back=z-h;
+   const sides=v.map((q,i)=>[q,v[(i+1)%v.length]]).sort((r,s)=>pos(...r[0])[1]+pos(...r[1])[1]-pos(...s[0])[1]-pos(...s[1])[1]);
+   let html=flat(v,back,wall);
+   for(const [i,j] of sides)html+=poly([[...i,z],[...j,z],[...j,back],[...i,back]],Math.abs(j[0]-i[0])>Math.abs(j[1]-i[1])?wall:edge);
+   return html+flat(v,z,roof,"#fff8e8",thick);
  }
- const roll=$("mapLotRoll");
- roll.innerHTML=type==="lots"?blocksOnFloor().filter(g=>!zone||g.zone===zone||g.id===config.block).map(g=>`<button class="chip" data-3dblock="${g.id}" title="${esc(g.label)}" aria-pressed="${g.id===config.block}">${esc(g.printed[0].split(" to ")[0])}</button>`).join(""):"";
- if(type==="lots"||type==="parking"||type==="landmarks"){drawExtra();if(keep)$(keep)?.focus({preventScroll:true});return;}
- $("mapLotLegend").textContent="Facilities are approximate documented zones. Check official signage for exact locations or lift service.";
- const a=availableAmenities().filter(x=>!zone||x[4]===zone||type==="lift");
- $("threeInfo").innerHTML=a.map(x=>`<button class="threeFacility" data-3dplace="${esc(x[0])}">${icon(x[2])}<span><strong>${esc(kinds[x[2]])}</strong>${esc(x[5])}</span><span aria-hidden="true" style="flex:none">›</span></button>`).join("")||
-   `<p class="threeInfoEmpty">${zone?esc(zoneNames[zone])+" · ":""}No ${type==="all"?"facility locations":esc(kinds[type]?.toLowerCase()||type)} mapped for this view.</p>`;
+ const colors={south:["#e7b0a0","#bd8b8b","#a77479"],east:["#f2c59b","#bb8981","#a87a7e"],north:["#abcacf","#82a7ac","#6c8d98"],centre:["#cfbacd","#a188a5","#896b89"]};
+ function getBlock(g){
+   const layout=geo[g.floor],upper=g.lane.startsWith("upper"),cx=g.x*711,cy=layout.lanes[g.lane]??147;
+   const near=l.all.filter(k=>k.floor===g.floor&&k.lane===g.lane&&k.id!==g.id);
+   const dist=Math.min(135,...near.map(k=>Math.abs(k.x-g.x)*711));
+   const w=Math.max(34,Math.min(dist*.80,g.lane==="parking"?87:g.lane==="east"?77:108));
+   const h=upper?27:g.lane==="parking"?22:g.lane==="link"?28:29;
+   return {cx,cy,z:upper?54:10,v:rect(cx-w/2,cy-h/2,w,h)};
+ }
+ function label(text,v,{size=18,fill="#553745",bg="",who="",arg="",alt="",hit=false}={}){
+   const [x,y]=pos(...v),width=Math.max(phone?113:61,text.length*(size*.56)+20),height=size+12;
+   return `<g transform="translate(${x},${y})"${who?` class="clickable mapBadge" role="button" tabindex="0" data-3d${who}="${esc(arg)}" aria-label="${esc(alt||text)}"`:" aria-hidden=\"true\""}>
+     ${who?`<title>${esc(alt||text)}</title>`:""}
+     ${hit?`<rect class="hit" x="${-width/2}" y="-48" width="${width}" height="96" rx="12" fill="transparent"/>`:""}
+     ${bg?`<rect x="${-width/2}" y="${-height/2}" width="${width}" height="${height}" rx="${phone?14:10}" fill="${bg}" stroke="#fff7e9" stroke-width="2"/>`:""}
+     <text x="0" y="${size*.34}" fill="${fill}" text-anchor="middle" font-size="${size}" font-weight="780">${esc(text)}</text></g>`;
+ }
+ const centroid=v=>v.reduce((a,[x,y])=>[a[0]+x/v.length,a[1]+y/v.length],[0,0]);
+ function layer(k,z,detail){
+   const f=geo[k],c=paints[k],parking=k.startsWith("P");
+   let result=volume(f.outline,z,detail?18:10,c[0],c[2],c[1],detail?2:1.4);
+   if(!detail)return result;
+   for(const a of f.halls)result+=flat(a,z+.3,parking?"#ece5ed":"#ffebca",parking?"#f8eef9":"#e8c9a1",1.1);
+   if(f.parking)for(const [x,y,w,h] of f.parking){
+     result+=flat(rect(x,y,w,h),z+.2,"#b9c6cb","#fff4e8",1.1);
+     for(let i=15;i<w-12;i+=20)result+=line([[x+i,y+4,z+1],[x+i,y+h-4,z+1]],"#e7eaeb",1.2);
+   }
+   if(parking){
+      for(let X=89;X<=631;X+=19)for(const Y of [75,166])result+=line([[X,Y,z+1],[X,Y+25,z+1]],"#f6edf6",1.7);
+      return result;
+   }
+   const parts=[];
+   for(const g of l.all.filter(x=>x.floor===k&&!x.lane.startsWith("upper"))){
+     if(g.anchors?.length)continue;
+     const b=getBlock(g);
+     parts.push({v:b.v,height:8,colors:[g.lane==="back"?c[3]:"#f0d9cc",c[2],c[1]],name:""});
+   }
+   for(const [name,v,height,tag] of f.anchors)parts.push({v,height,colors:colors[tag]||colors.centre,name});
+   parts.sort((a,b)=>pos(...centroid(a.v))[1]-pos(...centroid(b.v))[1]);
+   for(const q of parts){
+      result+=`<g>${q.name?`<title>${esc(q.name)} · approximate anchor area</title>`:""}${volume(q.v,z+q.height,q.height,...q.colors)}</g>`;
+      if(q.name&&!phone)result+=label(q.name,[...centroid(q.v),z+q.height],{size:14,fill:"#472f42"});
+   }
+   return result;
+ }
+ let body="";
+ if(stack){
+    for(const [index,k] of floors.slice().reverse().entries()){
+      const z=index*39-74,y=pos(356,127,z)[1]+25,active=k===floor;
+      body+=`<g class="clickable" data-3dfloor="${k}" role="button" tabindex="0" aria-label="${floorNames[k]}"><title>${floorNames[k]}</title>${layer(k,z,false)}<rect x="813" y="${y-17}" width="57" height="34" rx="11" fill="${active?"#573647":"#fff6e8"}" stroke="#baada2"/><text x="841" y="${y+5}" text-anchor="middle" font-weight="780" font-size="15" fill="${active?"#fff":"#4d344b"}">${k}</text></g>`;
+    }
+ }else{
+    body+=`<defs><filter id="mapshadow" x="-20%" y="-45%" width="145%" height="210%"><feGaussianBlur stdDeviation="10"/></filter></defs><g opacity=".21" filter="url(#mapshadow)" transform="translate(0 31)">${flat(m.outline,-21,"#74675b")}</g>`;
+    body+=layer(floor,0,true);
+    if(m.upper){
+      for(const shape of m.upper)body+=volume(shape,41,12,"#efe2be","#bfab9b","#ac948e");
+      for(const [name,shape,height,tag] of m.upperAnchors)body+=`<g><title>${esc(name)} · upper area</title>${volume(shape,41+height,height,...colors[tag])}</g>`;
+    }
+    const focus=chosenBlock(),place=selection();
+    const selectedUnit=place&&!facilityRow(place)?place[3].find(x=>x[0]===floor)?.[1]:"";
+    const gate={South:"South Court",Centre:"Centre Court",North:"North Court",East:"East",West:"West",Upper:"Cinema"};
+    const zoneTag=(key,text=gate[key])=>{
+      const pp=m.zones[key];if(!pp)return "";
+      return label(text,[...pp,key==="Upper"?64:6],{size:phone?21:17,fill:"#fff9f0",bg:zone===key?"#a1492f":"#604050",who:"zone",arg:key,alt:zoneNames[key]||key,hit:phone});
+    };
+    if(type==="lots"){
+      if(focus){
+        const f=getBlock(focus);
+        for(const g of focus.adjacent.map(x=>l.groups[x])){
+           const n=getBlock(g);body+=flat(n.v,n.z+1,"#b4cab2","#6d9288",2);
+           if(!phone)body+=label(g.printed[0].split(" to ")[0],[n.cx,n.cy,n.z+9],{bg:"#5b766f",fill:"#fff",size:14,who:"block",arg:g.id,alt:g.label});
+        }
+        body+=flat(f.v,f.z+19,"#f7be80","#bd6a41",2.5);
+        body+=line([[f.cx,f.cy,f.z+19],[f.cx,f.cy,f.z+41]],"#b86337",2.6);
+        const tag=(selectedUnit||focus.printed[0]).split(/\s*(?:[&,]| to )\s*/)[0];
+        body+=label(tag,[f.cx,f.cy,f.z+47],{size:phone?24:19,bg:"#ad4e35",fill:"#fffaf1",who:"block",arg:focus.id,alt:focus.label+" · "+tag,hit:phone});
+      }else if(!floor.startsWith("P")){
+        for(const k of Object.keys(m.zones)){
+          if(phone&&(k==="West"||floor==="LG"&&["South","North"].includes(k)))continue;
+          body+=zoneTag(k);
+        }
+        if(zone)for(const g of blocksOnFloor().filter(x=>x.zone===zone)){
+           const f=getBlock(g);body+=flat(f.v,f.z+5,"#f9deb5","#c78261",1.2);
+           if(!phone)body+=label(g.printed[0].split(" to ")[0],[f.cx,f.cy,f.z+13],{size:13,fill:"#fff",bg:"#995e58",who:"block",arg:g.id,alt:g.label});
+        }
+      }
+    }
+    if(type==="parking"||floor.startsWith("P")){
+       for(const [id,,side,name] of l.facts.perks.filter(x=>x[1]===floor)){
+          const pp=m.zones[side]||m.zones.Centre;
+          body+=label("Zone "+name.at(-1),[...pp,21],{size:phone?22:17,fill:"#fff9f1",bg:config.park===id?"#ad4f35":"#53475e",who:"park",arg:id,alt:name,hit:phone});
+       }
+    }else if(type!=="lots"){
+       for(const side of [...new Set(availableAmenities().map(f=>f[4]))]){
+         if(type==="lift"){body+=label("Check lift signage",[355,145,10],{size:18,fill:"#503a4b"});break;}
+         const pp=m.zones[side];if(!pp)continue;
+         const text=zone===side&&place?kinds[place[2]]:type==="all"?side:kinds[type]||side;
+         body+=label(text,[...pp,side==="Upper"?68:23],{size:phone?19:17,fill:"#fffaf2",bg:"#684259",who:"zone",arg:side,alt:side+" zone · "+text,hit:phone});
+       }
+    }
+ }
+ const block=chosenBlock(),center=!stack&&block?getBlock(block):null;
+ const [cx,cy]=center?pos(center.cx,center.cy,center.z+27):[450,215];
+ const bounds=stack?[58,18,829,433]:[43,53,818,352],w=bounds[2]/zoom,h=bounds[3]/zoom;
+ const [left,top]=bounds,X=Math.max(left,Math.min(left+bounds[2]-w,cx-w/2)),Y=Math.max(top,Math.min(top+bounds[3]-h,cy-h/2));
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${X} ${Y} ${w} ${h}" role="group" aria-label="${stack?"All seven mall levels":esc(floorNames[floor])+" mapped in 3D, not to scale"}">${body}</svg>`;
+}
+
+
+function draw(keep){
+ const {floor,view,type,zoom}=config;
+ $("mapStageFloor").textContent=view==="stack"?"7 levels":floorNames[floor];
+ $("map3dPlus").disabled=zoom>=2.2;$("map3dMinus").disabled=zoom<=1;
+ $("map3dFloors").innerHTML=floors.map(f=>`<button data-3dfloor="${f}" aria-label="${floorNames[f]}" aria-pressed="${floor===f}">${f}</button>`).join("");
+ $("map3dScene").innerHTML=paintScene();
+ $("threeBrowse").textContent="Browse "+floor+" shops";
+ drawContext();
  if(keep)$(keep)?.focus({preventScroll:true});
 }
-function groupBtn(g){
-  return `<button class="threeFacility" data-3dblock="${g.id}" aria-pressed="${config.block===g.id}"><span><strong>${esc(g.label)}</strong>${esc(g.printed.join(" · "))}</span><span aria-hidden="true" style="flex:none">›</span></button>`;
-}
-function drawExtra(){
-  const list=$("threeInfo"),legend=$("mapLotLegend");
-  if(config.type==="lots"){
-    legend.textContent="Published lot groups, original schematic geometry. Labels are not exact doors. Shops without a matched group still appear in search.";
-    const g=chosenBlock(),sel=selection();
-    const estimate=sel&&!facilityRow(sel)?matchesBlocks(sel[0],config.floor):[];
-    const candidates=estimate.length>1?estimate:blocksOnFloor().filter(g=>!config.zone||g.zone===config.zone);
-    if(!g){
-       list.innerHTML=(estimate.length>1?`<p class="lotSrc">This lot matches more than one published group; exact placement isn’t confirmed. Compare these candidate blocks.</p>`:"")+candidates.map(groupBtn).join("");
-       return;
-    }
-    const near=g.adjacent.map(i=>l.groups[i]);
-    const labels={"back":"back row","front":"front row","east":"East side","link":"Gardens link","upper-s":"upper cinema/bowling area","upper-n":"upper north side","parking":"parking shop block"};
-    const where=g.lane==="parking"?g.label:(g.zone==="East"&&config.floor!=="G"?"the East-side branch":zoneNames[g.zone]||g.label);
-    const anchors=config.floor==="LG"?["Centre Court"]:config.floor.startsWith("P")?[]:["South Court","Centre Court","North Court"];
-    const opts=anchors.map(a=>`<option${a===config.start?" selected":""}>${esc(a)}</option>`).join("");
-    const from=config.start?"From "+config.start+" on "+config.floor+", ":"On "+config.floor+", ";
-    const shops=g.shops.length?g.shops.map(x=>`<button class="threeFacility" data-3dplace="${x.id}"><span><strong>${esc(x.name)}</strong></span><span class="lotTag" style="flex:none">${esc(x.unit)}</span></button>`).join(""):`<p class="lotSrc">No directory listing could be matched uniquely to this block.</p>`;
-    list.innerHTML=`<div class="lotGroup"><button class="linkButton" data-3dreset-block>All groups on ${config.floor}</button><div class="lotHeading">${esc(g.label)}</div><div class="lotSrc">${esc(g.printed.join(" · "))}</div>
-      ${anchors.length?`<label class="mapStart">Where are you starting? <select id="mapLotStart" aria-label="Starting court on this floor"><option value="">Select a court</option>${opts}</select></label>`:""}
-      <p class="mapGoal">${esc(from)}follow mall signs for ${esc(where)} and look for the marked lot numbers in the ${esc(labels[g.lane]||"group")}. Use the official map for the exact path.</p></div>
-      <div class="lotGroup"><span class="nearLabel">Listed lots in this group</span>${shops}</div>
-      ${near.length?`<div class="blockNear"><span class="nearLabel">Next mapped blocks on this row</span>${near.map(groupBtn).join("")}</div>`:""}`;
-  }else if(config.type==="parking"){
-    let parking=l.facts.perks.filter(x=>x[1]===config.floor);
-    if(config.park)parking=parking.sort((a,b)=>Number(b[0]===config.park)-Number(a[0]===config.park));
-    list.innerHTML=(parking.map(x=>`<button class="threeFacility" data-3dpark="${x[0]}"><span><strong>${esc(x[3])}</strong>${esc(x[4])}</span><span aria-hidden="true" style="flex:none">${config.park===x[0]?"•":"›"}</span></button>`).join("")||
-      `<p class="lotSrc">No parking connection is plotted for this floor. Check P1, P2, or the upper zones shown on 1F–3F.</p>`)+
-      `<p class="lotSrc"><a href="https://www.midvalley.com.my/locate/by-car/" target="_blank" rel="noopener noreferrer">Official parking zones, live availability and rates</a>. Lift service and bay availability aren’t shown here.</p>`;
-    legend.textContent="P1 and P2 mark basement Zones A and C. Upper G/H labels on 1F–3F describe the map edge, not parking access between floors.";
-  }else{
-    const notes=l.facts.notes.filter(n=>n[1]===config.floor&&(!config.zone||n[2]===config.zone));
-    list.innerHTML=notes.map(([title,floor,zone,text])=>`<div class="lotGroup"><strong class="lotHeading">${esc(title)}</strong><p class="lotSrc">${esc(text)}</p></div>`).join("")||
-      `<p class="lotSrc">No extra landmarks documented in this view.</p>`;
-    legend.textContent="Approximate locations from the mall’s published signs and facilities guides.";
-  }
+function drawContext(){
+ const {floor,type,zone,park}=config,s=selection(),g=chosenBlock(),box=$("mapContext"),el=$("threePlace"),info=$("threeInfo");
+ const parks=l.facts.perks.filter(x=>x[1]===floor),p=parks.find(x=>x[0]===park);
+ const maybe=s&&!facilityRow(s)?matchesBlocks(s[0],floor):[];
+ const status=type==="lift"?"The mall plan shows lift zones, not operating status or served floors.":"Relative layout from the mall’s published plan. Not to scale.";
+ $("mapLotLegend").textContent=status;
+ el.hidden=!s&&!p;el.innerHTML="";info.innerHTML="";
+ box.hidden=true;$("mapBody").dataset.context="false";
+ if(s){
+   const loc=facilityRow(s)?null:(s[3].find(x=>x[0]===floor)||s[3][0]);
+   const what=loc?(g?g.label:maybe.length>1?"Multiple possible blocks on the plan":"No confirmed position on the map"):s[5];
+   const confidence=loc?(g?"Official floor and lot · approximate mapped block":maybe.length>1?"Official floor and lot · no unique pin":"Official floor and lot · no pin shown"):"Area shown on the mall plan; check exact location on site.";
+   el.innerHTML=`<span class="placeMeta">${esc(loc?floor+" · Lot "+loc[1]:s[3]||"Mall facility")}</span><strong>${esc(s[1])}</strong><p class="placeWhere">${esc(what)}</p><p class="placeStatus">${esc(confidence)}</p>
+   <div class="placeActions"><button class="chip" data-3dplace="${esc(s[0])}">Details</button><button class="chip" data-official-view>Official plan</button></div>`;
+ }else if(p){
+   el.innerHTML=`<span class="placeMeta">${esc(floor+" · Car park")}</span><strong>${esc(p[3])}</strong><p class="placeWhere">${esc(p[4])}</p><div class="placeActions"><button class="chip" data-official-view>Official plan</button></div>`;
+ }
+ if(type==="lots"){
+   const toGroup=x=>`<button class="threeFacility" data-3dblock="${x.id}"><span><strong>${esc(x.label)}</strong>${esc(x.printed.slice(0,3).join(" · "))}</span><span aria-hidden="true" style="flex:none">›</span></button>`;
+   if(g){
+     const within=g.shops.filter(t=>t.id!==s?.[0]),near=g.adjacent.map(x=>l.groups[x]);
+     let items="";
+     if(within.length){
+       items+=`<p class="ctxNote">Other shops matched to this published block:</p>`+within.map(t=>`<button class="threeFacility" data-3dplace="${t.id}"><span><strong>${esc(t.name)}</strong></span><span class="lotTag">${esc(t.unit)}</span></button>`).join("");
+     }
+     if(near.length)items+=`<p class="ctxNote">Next blocks on the same printed row:</p>`+near.map(toGroup).join("");
+     info.innerHTML=(s?"":`<h3>${esc(g.label)}</h3><p class="ctxNote">${esc(g.printed.join(" · "))}</p>`)+(items?`<details class="ctxDetails"><summary>Nearby on the plan</summary>${items}</details>`:"");
+   }else if(maybe.length>1){
+     info.innerHTML=`<details class="ctxDetails"><summary>Compare published blocks</summary>${maybe.map(toGroup).join("")}</details>`;
+   }else if(zone){
+     const groups=blocksOnFloor().filter(x=>x.zone===zone);
+     info.innerHTML=groups.length?`<h3>${esc(zoneNames[zone]||zone)}</h3>${groups.map(toGroup).join("")}`:"";
+   }
+ }
+ if((type==="parking"||floor.startsWith("P"))&&!p){
+   if(parks.length)info.innerHTML=`<h3>Parking on ${floor}</h3>`+parks.map(x=>`<button class="threeFacility" data-3dpark="${x[0]}"><span><strong>${esc(x[3])}</strong></span><span aria-hidden="true" style="flex:none">›</span></button>`).join("");
+ }
+ if(!["lots","parking"].includes(type)&&!s){
+   const places=availableAmenities().filter(r=>!zone||r[4]===zone||type==="lift");
+   info.innerHTML=places.map(r=>`<button class="threeFacility" data-3dplace="${r[0]}"><span><strong>${esc(r[1])}</strong>${esc(r[5])}</span></button>`).join("");
+ }
+ if(!el.hidden||info.innerHTML){box.hidden=false;$("mapBody").dataset.context="true";}
 }
 
 function renderSearch(){
@@ -329,6 +290,7 @@ function switchView(directory,{query="",floor="all",same=false,hash=true}={}){
  $("mapToolStrip").hidden=directory;
  $("board").hidden=!directory;
  $("directoryTools").hidden=!directory;
+ $("open3d").hidden=!directory;
  $("open3d").setAttribute("aria-pressed",String(!directory));
  $("close3d").setAttribute("aria-pressed",String(directory));
  closeSearch();
@@ -390,9 +352,9 @@ function searchChanged(){
 }
 function directoryFromMap({query="",floor="all"}={}){
  switchView(true,{query,floor});
- $("rootTitle").focus({preventScroll:true});
+ $("rootTitle").focus({preventScroll:true});$("mapLotQuery").scrollIntoView({block:"center"});
 }
-$("open3d").addEventListener("click",()=>switchView(false));
+$("open3d").addEventListener("click",()=>{switchView(false);$("mapLotQuery").focus();});
 $("close3d").addEventListener("click",()=>directoryFromMap({query:queryInput().value}));
 $("savedBtn").addEventListener("click",()=>{queryInput().value="";$("mapLotClear").hidden=true;switchView(true,{same:true});});
 queryInput().addEventListener("input",searchChanged);
@@ -416,9 +378,6 @@ $("map3dPlus").addEventListener("click",()=>{config.zoom=Math.min(2.2,config.zoo
 $("map3dMinus").addEventListener("click",()=>{config.zoom=Math.max(1,config.zoom-.3);draw("map3dMinus");});
 $("map3dReset").addEventListener("click",()=>{config.zoom=1;config.rot=0;config.zone="";draw("map3dReset");});
 $("threeBrowse").addEventListener("click",()=>directoryFromMap({floor:config.floor}));
-$("map3d").addEventListener("change",e=>{
- if(e.target.id==="mapLotStart"){config.start=e.target.value;drawExtra();$("mapLotStart")?.focus({preventScroll:true});}
-});
 document.addEventListener("click",e=>{
  if(!e.target.closest("#mapSearchWrap"))closeSearch();
  const el=e.target.closest("[data-3dfloor],[data-3dview],[data-3dzone],[data-3dtype],[data-3dplace],[data-3dblock],[data-3dpark],[data-3dreset-block],[data-3dstart]");
@@ -443,8 +402,7 @@ document.addEventListener("click",e=>{
    draw();shareHash();$("threeInfo").scrollTop=0;
    $("map3dScene").querySelector(`[data-3dblock="${g.id}"]`)?.focus({preventScroll:true});
  }
- else if(v("park")){config.park=v("park");draw();shareHash();$("threeInfo").scrollTop=0;}
- else if(el.hasAttribute("data-3dstart")){if(config.type!=="lots"||config.view==="stack"){config.type="lots";config.view="level";draw();}const start=$("mapLotStart");if(start){start.scrollIntoView({block:"nearest"});start.focus({preventScroll:true});}}
+ else if(v("park")){config.park=v("park");config.place="";config.block="";config.type="parking";draw();shareHash();}
  else if(el.hasAttribute("data-3dreset-block")){config.block="";config.place="";config.zone="";config.zoom=1;draw();shareHash();}
  else if(v("place"))window.dispatchEvent(new CustomEvent("mallway:three-detail",{detail:{id:v("place"),floor:config.floor}}));
 });
