@@ -1,0 +1,30 @@
+# Mallway · Mid Valley Megamall, Kuala Lumpur
+
+A standalone static directory. Open `index.html`, or serve this folder with any static HTTP server. The directory itself has no build steps or network dependency; opening the official plan or Google Maps does require a connection. This is an independent demo, not an official mall service.
+
+## Directory snapshot
+
+Checked 16 December 2026 against the [mall directory](https://www.midvalley.com.my/shop/directory/) (561 floor-index rows) and the [F&B directory](https://www.midvalley.com.my/food/directory/) (141 rows), and cross-checked each lot with its linked tenant page. The combined snapshot has **560 unique listing IDs**; 143 listings are tagged as food or drink by the mall's classifications across the two indexes. Same-name branches at different lots remain separate. UNIQLO is one listing shown under both Ground and 1F, each with its own published lot. AEON's named departments remain separate at their listed floors. The LG/P1/P2 parent grouping is narrowed using published floor/lot codes and [facilities notes](https://www.midvalley.com.my/about/services-facilities/). This is a snapshot of public listings, not a guarantee that every door or kiosk on-site is represented or currently open.
+
+`directory-data.js` stores ids, names, official source URLs, floor/lot facts and categories. Shop descriptions, photos, proprietary plans, and ratings are not bundled. To refresh, recheck both indexes against each linked tenant page. Merge by the directory's tenant UUID. Retain distinct outlets and any separately published floors/units.
+
+## Facilities and map
+
+There are 23 facility references: 14 toilet-zone records (each can represent multiple amenities), the 2F and 3F surau, three aggregate lift zones, a nursing room, and three information counters. Toilets and lift zones are approximate readings of the [official floor plans](https://www.midvalley.com.my/pdf/shop-mall-map.pdf). The upper cinema and bowling area and prayer rooms are supported by the [official surau map](https://www.midvalley.com.my/img/static/map-surau.jpg); the mall lists them as on the second and third floors. Nursing room and information counters are linked to the mall's own documentation. The website does not assert precise positions, traversable indoor paths, real-time service status, lift floor coverage, or accessibility. The official PDF is fetched from the mall only when a visitor opens it; the modal includes a direct open-in-new-tab fallback.
+
+## Google Maps ratings (optional)
+
+Without configuration, shop details show that live ratings are not enabled and give a Google Maps query for the shop, lot and KL mall. The query is not a guaranteed Place ID. When the Places API can match one exact branch, the link includes its Place ID; ambiguous, unmatched, or unavailable venues do not display a score. Opening a shop with ratings enabled calls Google Places to request the rating and rating count; they are not written to disk or bundled. Attribution is shown with the returned data.
+
+1. Follow [Google Maps JavaScript API key setup](https://developers.google.com/maps/documentation/javascript/get-api-key). For production, enable Maps JavaScript API and Places API (New), set billing/quota limits as appropriate, and apply website referrer and API restrictions. A Google demo key may be suitable for private testing.
+2. Open **Google ratings setup** in this page's footer and enable the restricted key. Enter it only into this browser's settings, not in a chat, URL, or commit. It stays in the tab's memory; refresh to clear it or change key after loading Maps.
+3. Open a listing like UNIQLO or GSC. If a branch cannot be matched, use the Google Maps link. No Google service is called for ratings if the key is off. The site does not send favourites or mall search terms to Google; with ratings on, it sends the selected shop and KL location as the place lookup.
+
+Privacy: favourites remain in the browser's local storage and can be removed with the heart buttons. When you open the official PDF your browser contacts the mall's website. Optional ratings interact with Google Maps Platform under [Google's terms](https://policies.google.com/terms) and [privacy policy](https://policies.google.com/privacy).
+
+## Quick checks
+
+- `UNIQLO`: one record, lot G-JA1C (Ground) and F-JA2A (1F).
+- `Watsons`: separate outlet records. A Google result without the expected lot is not used for duplicate names.
+- `surau`, `lift`, `toilet`, `tandas`, or `厕所`: facility results. Click the level filters to narrow results.
+- Open an official plan in the modal or in a new tab. Share a store to open the same detail directly.

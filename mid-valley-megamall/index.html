@@ -3,806 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f0f5ef">
-<meta name="description" content="Explore Mid Valley Megamall in a miniature 3D shopping directory. Sample shop listings and illustrative routes, not for on-site navigation.">
-<title>Mid Valley Megamall · Mallway</title>
-<style>
-:root{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;--ink:#163c3d;--muted:#526e6c;--green:#086450;--line:#dfebe5;--orange:#eb5228;--bg:#edf4ef;--wash:#f1f6f2;--shadow:0 8px 35px #2749470a,0 1px 3px #173e3c0d;color:var(--ink);font-size:15px;background:var(--bg)}
-*{box-sizing:border-box}
-body,h1,h2,p{margin:0}
-body{background-image:radial-gradient(#cfded6 .8px,transparent .8px);background-size:21px 21px}
-a{color:var(--green);text-underline-offset:3px}
-button,input,select{font:inherit;color:inherit}
-button,select,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.24;font-weight:650;transition:background .17s,color .17s,box-shadow .17s}
-button:hover{background:#e7efe9}
-button:disabled{cursor:default;opacity:.38}
-:focus-visible,[data-shop]:focus-visible{outline:3px solid #e67631;outline-offset:2px}
-button:active:not(:disabled){transform:translateY(1px)}
-[hidden]{display:none!important}
-svg{display:block;flex-shrink:0}
-.icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px}
-.row,.header,.switch,.spread,.smallrow{display:flex;align-items:center;gap:10px}
-.spread,.header{justify-content:space-between}
-.grow{flex:1;min-width:0}
-.small,.hint,.eyebrow{font-size:12px;color:var(--muted);line-height:1.45}
-.eyebrow{font-weight:750;font-size:10.5px;text-transform:uppercase;letter-spacing:.125em}
-.header{height:79px;padding:0 clamp(18px,3.4vw,62px);background:#fff;border-bottom:1px solid var(--line);gap:clamp(14px,2.8vw,55px)}
-.brand{display:flex;align-items:center;gap:9px;font-size:25px;color:#133c39;font-weight:850;letter-spacing:-1.12px;text-decoration:none}
-.brand svg{width:40px;height:40px}
-.switch{position:relative;max-width:min(43vw,430px);width:max-content;border-left:1px solid var(--line);padding:0 16px 0 clamp(15px,2.6vw,42px);line-height:1.3;gap:14px}
-
-
-#mallName,.value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;letter-spacing:-.025em;font-size:17px;font-weight:750}
-.switch .small{display:block;margin-top:2px}
-.header .pill{border-radius:100px;padding:11px 17px;border:1px solid var(--line);font-size:13px;min-height:42px}
-.header .pill:last-child{background:var(--ink);color:white}
-.header .pill:last-child:hover,.primary:hover{background:#085544}
-.wrap{max-width:1720px;min-height:calc(100svh - 79px);margin:auto;padding:clamp(18px,2.2vw,36px);display:grid;grid-template-columns:clamp(336px,27vw,405px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 clamp(20px,2.6vw,52px)}
-.planner,.directions{background:white;padding:24px}
-.planner{border-radius:26px 26px 0 0;box-shadow:0 -4px 16px #173e3c03}
-.directions{border-radius:0 0 26px 26px;padding-top:0;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 16px #173e3c06}
-h1{font-size:clamp(24px,2.1vw,31px);letter-spacing:-1.05px;line-height:1.17;margin:0 0 8px}
-h2{font-size:17px;letter-spacing:-.4px;line-height:1.3}
-.badge{display:inline-flex;align-items:center;gap:5px;background:#e2f2e8;color:#215f4d;text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:800;padding:6px 9px;border-radius:7px}
-.destinations{margin-top:19px;border:1px solid #d9e4de;border-radius:18px;position:relative;padding:0 9px}
-.endpoint{width:100%;text-align:left;justify-content:flex-start;gap:11px;min-height:70px;padding:8px 36px 8px 6px;border-radius:12px}
-.endpoint:first-child{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
-.endpoint .value{font-size:16px;padding-top:2px}
-.endpoint .eyebrow{font-size:10px}
-.endpoint svg{color:var(--muted)}
-.letter,.floorCode{display:grid;place-items:center;flex:none;min-width:25px;height:25px;border-radius:50%;background:#0b775f;color:white;font-size:13px;font-weight:800}
-#changeTo .letter,.letter.b{background:#e7491d}
-#swap{position:absolute;right:14px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;background:white;border:1px solid #dde7e1;box-shadow:0 2px 6px #163c3d0b}
-#swap:hover{background:var(--wash)}
-.options{margin:10px 0 14px}
-.switchBtn,.textBtn{font-weight:650;font-size:13px;border-radius:12px;padding:9px 6px;min-height:40px}
-.trackSwitch{width:32px;height:20px;padding:3px;display:inline-block;background:#d3dfd9;border-radius:20px;transition:background .15s}
-.trackSwitch:before{content:"";width:14px;height:14px;border-radius:50%;background:white;display:block;box-shadow:0 1px 3px #18332e2b;transition:transform .17s}
-[aria-checked="true"] .trackSwitch{background:#07836a}
-[aria-checked="true"] .trackSwitch:before{transform:translateX(12px)}
-[aria-pressed=true].textBtn,[aria-pressed=true].save{color:#b33245}
-.primary{width:100%;padding:15px 18px;color:#fff;background:var(--ink);border-radius:15px;min-height:50px}
-#headingSteps{padding-top:17px;border-top:1px solid var(--line)}
-#steps{display:flex;flex-direction:column;max-height:clamp(195px,calc(100dvh - 665px),420px);overflow:auto;scrollbar-width:thin}
-.step{width:100%;justify-content:flex-start;text-align:left;padding:10px 7px;border-radius:13px;gap:11px}
-.step.active{background:#edf6ee;color:var(--green)}
-.step strong{display:block;font-size:13.5px;line-height:1.35;font-weight:660}
-.step .small{font-size:11.5px;font-weight:500}
-.step .stepIcon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#f1f5f2;flex:none}
-.step.active .stepIcon{background:var(--green);color:white}
-.stepIndex{font-size:11px;color:var(--muted);padding:0 4px}
-.source{font-size:12px;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.35;font-weight:650;margin-top:3px}
-.source a{display:inline-flex;align-items:center;gap:3px}
-.fine{font-size:11.5px;color:var(--muted);line-height:1.52;padding-top:12px;border-top:1px solid var(--line)}
-.map{min-width:0;grid-area:1 / 2 / 3 / 3;display:flex;flex-direction:column;position:relative;padding:0 0 6px;gap:10px}
-.toolbar{gap:12px;z-index:1}
-.segment{display:flex;align-items:center;gap:2px;background:white;padding:4px;border-radius:16px;box-shadow:var(--shadow)}
-.segment button{font-size:14px;min-width:44px;height:40px;padding:0 10px;border-radius:12px;position:relative}
-.segment button[aria-pressed=true]{color:white;background:var(--ink)}
-.segment .onPath:after{content:"";position:absolute;width:5px;height:5px;bottom:3px;background:#ff7a43;border-radius:50%}
-.segment .eyebrow{padding:0 8px 0 10px}
-.viewport{height:clamp(380px,calc(100dvh - 355px),970px);flex:1;position:relative;border-radius:20px;min-height:330px;overflow:hidden}
-#canvas{position:absolute;inset:0;overflow:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-#canvas.zoomed{cursor:grab}
-#canvas.zoomed:active{cursor:grabbing}
-#canvas::-webkit-scrollbar{display:none}
-.scene{width:100%;height:100%;overflow:visible;user-select:none}
-.scene [data-shop],.scene [data-floor]{cursor:pointer}
-.scene [data-shop]:hover text{text-decoration:underline}
-.scene .track{animation:dashes .95s linear infinite}
-.scene .ping{animation:ping 1.6s ease-out infinite;transform-origin:0 0}
-@keyframes dashes{to{stroke-dashoffset:-29}}
-@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.8);opacity:0}}
-.statusBar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.compass{display:inline-flex;align-items:center;font-size:13px;font-weight:750;gap:8px;letter-spacing:-.2px}
-.compass #north{color:var(--green);transform:rotate(33deg)}
-.zoom{gap:0}
-.zoom button{min-width:37px;height:36px;padding:0}
-.zoom #zoomReset{width:50px;font-size:12px}
-#warning{display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.4;font-weight:600;color:var(--muted);gap:7px;text-align:center}
-#warning span{font-weight:750;color:#904328}
-.now{padding:15px 16px 15px 20px;display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;box-shadow:var(--shadow);min-height:86px;width:100%;max-width:790px;margin:6px auto}
-.now .big{font-size:clamp(16px,1.38vw,21px);line-height:1.22;letter-spacing:-.45px;font-weight:750}
-.now .small{font-size:12px;margin-top:4px}
-.now .playback{width:49px;height:49px;background:#e3f3e9;color:var(--green);border-radius:15px}
-.now .playback:hover{background:#c7ebd7}
-.nextprev .icon{border:1px solid #e2ebe5;border-radius:14px}
-.nextprev .icon:last-child{background:var(--ink);color:white}
-.progress{display:flex;gap:4px;margin-top:8px}
-.progress i{display:block;flex:1;height:4px;background:#dfe8df;border-radius:3px}
-.progress i.active{background:#eb572b}
-dialog{padding:0;border:0;border-radius:24px;width:min(530px,94vw);max-width:none;color:var(--ink);box-shadow:0 28px 90px #132f3640}
-dialog::backdrop{background:#102b31a8;backdrop-filter:blur(4px)}
-.panel{display:flex;flex-direction:column;height:min(690px,85dvh);padding:19px 20px 12px;gap:12px}
-.panel h2{font-size:22px;letter-spacing:-.8px}
-.search{display:flex;gap:9px;padding:0 13px;align-items:center;border:1.5px solid #cdded2;border-radius:14px}
-.search:focus-within{border-color:var(--green)}
-input[type=search]{width:100%;min-width:0;border:0;background:none;outline:0;font-size:16px;padding:14px 0}
-#filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0 5px;flex:none}
-#filters button{flex:none;font-size:13px;background:var(--wash);border-radius:50px;padding:9px 14px}
-#filters [aria-pressed=true]{background:var(--ink);color:white}
-#results{overflow:auto;flex:1;scrollbar-width:thin;overscroll-behavior:contain}
-.result{display:flex;align-items:center;border-top:1px solid var(--line)}
-.result .choice{flex:1;text-align:left;justify-content:flex-start;gap:12px;border-radius:13px;min-width:0;padding:12px 8px}
-.result .choice strong{display:block;font-size:15px;font-weight:700}
-.result .floorCode{border-radius:10px;color:var(--ink);width:39px;height:39px;background:#e3efeb;font-size:14px}
-.result .small{font-size:12px;font-weight:500}
-.empty{font-size:14px;color:var(--muted);padding:18px;line-height:1.5}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:13px 22px;border-radius:24px;color:white;background:var(--ink);font-weight:650;z-index:4;box-shadow:var(--shadow);font-size:14px;max-width:90vw;width:max-content}
-#copyDialog{padding:22px}
-#copyDialog input{width:100%;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:16px;margin:12px 0}
-@media(max-width:1030px){
-  .segment .eyebrow{display:none}.segment button{min-width:39px;padding:0 8px}
-  .wrap{grid-template-columns:320px minmax(0,1fr);gap:0 18px;padding:18px}
-  .planner,.directions{padding:18px}.directions{padding-top:0}
-  .now{gap:9px;padding:12px}.nextprev{gap:5px}
-}
-@media(max-width:810px){
-  .header{height:65px;padding:0 14px;gap:12px}
-  .brand svg{width:34px;height:34px}.brand span,.header .pill span,.intro{display:none}
-  .header .pill{border:none;padding:0;width:38px;height:38px;min-height:38px}
-  .header .row{gap:3px}.header .grow.spacer{display:none}
-  .switch{flex:1;min-width:0;max-width:none;gap:7px;padding:0;border:0}
-  #mallName{font-size:15px;white-space:normal;line-height:1.12}.switch .small{font-size:11px}
-  .wrap{display:flex;flex-direction:column;padding:0;min-height:0;gap:0}
-  .planner,.directions{border-radius:0;padding:12px 15px}
-  .planner{padding-bottom:7px}.destinations{margin:0;display:flex;flex-direction:column;gap:0;border-radius:14px;padding:0 8px}
-  .endpoint{min-height:47px;gap:9px;padding:5px 48px 5px 2px}
-  .endpoint .eyebrow{font-size:9px}.endpoint .value{font-size:14.5px;line-height:1.2;padding:0}
-  .options{margin:3px 0 0;gap:3px}.options button{min-height:36px;padding:5px 4px;font-size:12px}
-  .planner .primary{display:none}
-  .map{padding:12px 14px 15px;gap:7px}
-  .viewport{height:clamp(210px,63vw,412px);min-height:0;flex:none;border-radius:10px;margin:0 -10px}
-  .segment{padding:3px;gap:1px;border-radius:13px}
-  .segment button{font-size:12px;min-width:36px;height:36px;padding:0 7px;border-radius:10px}
-  .zoom button{min-width:35px;padding:0}.compass{font-size:12px;gap:4px}
-  .now{margin:3px auto;min-height:76px;border-radius:16px;gap:10px;padding:10px}
-  .now .big{font-size:15px}.now .small{font-size:11px;margin-top:3px}
-  .now .playback{width:40px;height:40px;border-radius:12px}
-  .nextprev .icon{width:36px;height:40px;border-radius:11px}
-  .nextprev{gap:4px}.progress{margin-top:6px}
-  #warning{font-size:11px;gap:4px}
-  .directions{padding:18px 17px 28px;border-radius:22px 22px 0 0}
-  #headingSteps{border:0;padding:0}#steps{max-height:none}
-  .fine{font-size:12px}.source{font-size:13px}
-}
-@media(max-width:390px){
-  .header,.map,.planner{padding-left:10px;padding-right:10px}
-  .map{padding-bottom:10px}
-  .switch{gap:3px}.header{gap:8px}.header .pill{width:34px}
-  .now{gap:7px}.now .big{font-size:14px}
-  .segment button{min-width:32px;padding:0 6px}.toolbar{gap:5px}
-  .compass{font-size:11px}.nextprev .icon{width:32px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.traveller{display:none}}
-</style>
+<meta name="theme-color" content="#f8f6f2">
+<meta name="description" content="Find shops, food, toilets, surau and lifts at Mid Valley Megamall Kuala Lumpur. An independent directory and floor guide.">
+<title>Mid Valley Megamall, Kuala Lumpur · Mallway</title>
+<link rel="stylesheet" href="./board.css">
+<script src="./directory-data.js" defer></script>
+<script src="./board.js" defer></script>
 </head>
 <body>
-<header class="header">
-  <a class="brand" href="../" title="Back to 3D Art Gallery" aria-label="Mallway, back to gallery">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#105f51"/><path d="M10 33V18l9-5v16l10-10v16l9-5V15" fill="none" stroke="#edffdc" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="13" r="5.4" fill="#ff8d57" stroke="#105f51" stroke-width="2"/></svg>
-    <span>Mallway</span>
-  </a>
-  <div class="switch">
-    <span class="grow"><strong id="mallName">Mid Valley Megamall</strong><span class="small" id="city">Kuala Lumpur</span></span>
-  </div>
-  <div class="grow spacer"></div>
-  <div class="row">
-    <button class="pill" id="saved" aria-label="Favourite shops in this mall"><i data-icon="heart"></i><span>Favourites</span></button>
-    <button class="pill" id="share" aria-label="Share route"><i data-icon="share"></i><span>Share route</span></button>
-  </div>
-</header>
-<main class="wrap">
-  <section class="planner" aria-label="Route planner">
-    <div class="intro">
-      <div class="spread"><h1>Find your shop</h1><span class="badge">Demo</span></div>
-      <p class="small" id="shopCount"></p>
+<a class="skip" href="#board">Skip to directory</a>
+<header class="top"><div class="shell topin">
+  <a class="wordmark" href="../" aria-label="Mallway · Gallery"><svg width="31" height="31" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#492830"/><path d="M10 33V18l9-5v16l10-10v16l9-5V15" fill="none" stroke="#fff8ef" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="13" r="5" fill="#faa271" stroke="#492830" stroke-width="2"/></svg><span>Mallway<span class="branddot">.</span></span></a>
+  <div class="topsep"></div><span class="city">KUALA LUMPUR, MY</span>
+  <div class="grow"></div>
+  <button class="chip topbtn" id="savedBtn"><i data-ico="heart"></i><span>Saved</span></button>
+  <button class="chip topbtn maplink solid" data-official-view><i data-ico="map"></i><span>Official map</span><i class="onlyWide" data-ico="external"></i></button>
+</div></header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div class="heroText">
+      <span class="over"><span class="pDot"></span> YOUR MALL DIRECTORY</span>
+      <h1 id="title">Mid Valley<br>Megamall<span class="accent">.</span></h1>
+      <p>Find a shop, a place to eat, or the facilities you need.</p>
     </div>
-    <div class="destinations">
-      <button id="changeFrom" class="endpoint" aria-haspopup="dialog"></button>
-      <button id="changeTo" class="endpoint" aria-haspopup="dialog"></button>
-      <button id="swap" aria-label="Reverse route" title="Reverse route"><i data-icon="flip"></i></button>
-    </div>
-    <div class="spread options">
-      <button id="lift" class="switchBtn" role="switch" aria-checked="false" title="Use lifts instead of escalators in this model"><span class="trackSwitch"></span>Lifts only</button>
-      <button id="star" class="textBtn"></button>
-    </div>
-    <button class="primary" id="play"></button>
+    <svg class="heroArt" viewBox="0 0 390 205" aria-hidden="true">
+      <defs><pattern id="heroGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#ffe2bc" stroke-opacity=".13"/></pattern></defs>
+      <rect width="390" height="205" fill="url(#heroGrid)"/>
+      <circle cx="245" cy="98" r="99" fill="#774456"/><circle cx="245" cy="98" r="88" fill="none" stroke="#be7d80" stroke-dasharray="3 5"/>
+      <path d="M64 143 197 83 355 139 222 197Z" fill="#2a1324" opacity=".65"/>
+      <path d="M64 123 197 64 355 119 222 176 64 123v19l158 58 133-61v-20L222 176 64 123Z" fill="#8c5563"/>
+      <path d="M64 123 197 64 355 119 222 176Z" fill="#bd7d7f" stroke="#f9c8a6" stroke-width="1.2"/>
+      <path d="M64 95 197 36 355 91 222 148 64 95v19l158 57 133-60V91l-133 57L64 95Z" fill="#a66c6c"/>
+      <path d="M64 95 197 36 355 91 222 148Z" fill="#f2af95" stroke="#fed6b0" stroke-width="1.2"/>
+      <path d="M64 64 197 5 355 60 222 117 64 64v19l158 57 133-60V60L222 117 64 64Z" fill="#ce8b83"/>
+      <path d="M64 64 197 5 355 60 222 117Z" fill="#ffe1b8" stroke="#fff4d8" stroke-width="1.2"/>
+      <path d="m85 65 129 45M107 53l129 46M129 43l128 46M151 33l128 46M174 24l127 45M201 16l125 44M104 75l130-59m-107 67 131-58M152 91l130-58m-104 65 129-57M201 108l130-58" fill="none" stroke="#e7b99e" opacity=".7"/>
+      <path d="M108 64 151 42 187 55 226 37 291 60 251 77" fill="none" stroke="#b7492e" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
+      <circle cx="108" cy="64" r="5" fill="#b7492e" stroke="white" stroke-width="2"/>
+      <g transform="translate(251 69)"><path d="M0 12C-1 11-13-1-13-10a13 13 0 1 1 26 0C13-1 1 11 0 12Z" fill="#ad3e27" stroke="#ffefda" stroke-width="2"/><circle cy="-10" r="4.4" fill="#fff3d2"/></g>
+      <g font-family="system-ui,sans-serif" font-weight="780" font-size="13" fill="#fff0d7"><text x="366" y="81">2F</text><text x="366" y="112">1F</text><text x="367" y="141">G</text></g>
+    </svg>
   </section>
-  <section class="map" aria-label="Illustrative floor map">
-    <div class="toolbar spread">
-      <div class="segment" role="group" id="floors" aria-label="View floor"></div>
-      <div class="segment" role="group" aria-label="Projection"><button id="iso" aria-pressed="true">3D</button><button id="flat" aria-pressed="false">2D</button></div>
+  <section class="searchArea" aria-label="Search the mall">
+    <form id="searchForm" class="searchbox" role="search">
+      <i class="leadIcon" data-ico="search"></i>
+      <label class="sr" for="search">Search by shop, lot, food, toilet, surau or lift</label>
+      <input id="search" placeholder="Search a shop, lot or facility…" type="search" enterkeyhint="search" autocomplete="off">
+      <button class="iconBtn" id="clearSearch" type="button" aria-label="Clear search" hidden><i data-ico="close"></i></button>
+      <span class="shortcut" aria-hidden="true">/</span>
+    </form>
+    <div class="quickRow" id="quickRow" aria-label="Quick filters">
+      <button class="chip quick" data-mode="toilet"><i data-ico="toilet"></i> Toilets</button>
+      <button class="chip quick" data-mode="surau"><i data-ico="surau"></i> Surau</button>
+      <button class="chip quick" data-mode="lift"><i data-ico="lift"></i> Lifts</button>
+      <button class="chip quick" data-mode="food"><i data-ico="food"></i> Food</button>
+
     </div>
-    <div class="viewport"><div id="canvas"></div></div>
-    <div class="statusBar">
-      <span class="compass"><i id="north" data-icon="straight"></i>N<span id="floorLabel"></span></span>
-      <div class="segment zoom" role="group" aria-label="Zoom map">
-        <button id="minus" aria-label="Zoom out"><i data-icon="minus"></i></button>
-        <button id="zoomReset" aria-label="Fit floor to screen" title="Fit floor to screen">100%</button>
-        <button id="plus" aria-label="Zoom in"><i data-icon="plus"></i></button>
-      </div>
-    </div>
-    <div class="now">
-      <button class="icon playback" id="quickPlay" aria-label="Play route preview"></button>
-      <div class="grow" aria-live="polite" aria-atomic="true">
-        <p id="instruction" class="big"></p>
-        <p id="detail" class="small"></p>
-        <div class="progress" id="progress" aria-hidden="true"></div>
-      </div>
-      <div class="smallrow nextprev">
-        <button class="icon" id="prev" aria-label="Previous direction"><i data-icon="prev"></i></button>
-        <button class="icon" id="next" aria-label="Next direction"><i data-icon="next"></i></button>
-      </div>
-    </div>
-    <div id="warning"><i data-icon="info"></i><p><span>Demo only.</span> Illustrative routes, not for on-site navigation.</p></div>
   </section>
-  <section class="directions" aria-label="Detailed directions">
-    <div class="spread" id="headingSteps"><h2>Route preview</h2><span id="stepCount" class="small"></span></div>
-    <div id="steps"></div>
-    <div class="source" id="source"></div>
-    <p class="fine">Independent concept. Selected shop names and levels come from public directories and can change. Floor plans, entrances, shop positions, lifts, escalators and routes are invented. Only sample levels are shown. No positioning or accessibility verification. Use the mall’s own map on site.</p>
+  <section class="board" id="board" aria-label="Directory board">
+    <aside class="rail">
+      <h2 class="label">EXPLORE BY FLOOR</h2>
+      <div id="floors" class="floors" aria-label="Floor filters"></div>
+      <div class="railFoot"><strong>Mid Valley Megamall</strong><p>Lingkaran Syed Putra, Kuala Lumpur</p><a href="https://www.midvalley.com.my/about/services-facilities/" target="_blank" rel="noopener noreferrer">Mall facilities &amp; services</a></div>
+    </aside>
+    <section class="listPane" aria-label="Results">
+      <div class="listTop">
+        <div class="listTitle"><h2 id="rootTitle" tabindex="-1">Directory</h2><span id="count" class="count" role="status"></span></div>
+        <button class="backList chip" id="reset" hidden><i data-ico="back"></i> All listings</button>
+        <label class="selectWrap" id="categoryWrap"><span class="sr">Filter by category</span><select id="category"></select><i data-ico="chevron"></i></label>
+      </div>
+      <div id="listNote" class="listNote" hidden></div>
+      <div id="results" class="results"></div>
+      <div id="moreArea" class="moreArea"><button id="more" class="chip" hidden>Show more</button></div>
+    </section>
+    <aside class="orientation" aria-labelledby="floorTitle">
+      <div class="panelHead"><i data-ico="map"></i><div><h2 id="floorTitle">Floor orientation</h2><p id="floorSub">Courts and facilities</p></div></div>
+      <div class="zoneArt" aria-label="Schematic orientation, not to scale">
+        <svg viewBox="0 0 310 158" aria-hidden="true"><path d="M24 77H283v23H24z" fill="#e1c4b8"/><rect x="15" y="59" width="280" height="44" rx="22" fill="#f7e3d5" stroke="#ac7669" stroke-width="1.5"/><path d="M52 81h206M156 80v46" fill="none" stroke="#bc8d7c" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="139" y="88" width="34" height="38" fill="#f7e3d5" stroke="#ac7669" stroke-width="1.5"/><rect x="140" y="78" width="32" height="24" fill="#f7e3d5"/><path d="M156 83v38" stroke="#bc8d7c" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+        <button class="z South" data-zone="South" title="South Court">S</button><button class="z Centre" data-zone="Centre" title="Centre Court">C</button><button class="z North" data-zone="North" title="North Court">N</button><button class="z East" data-zone="East" title="East side">E</button><span class="zText">S SOUTH<span> · </span>C CENTRE<span> · </span>N NORTH<span> · </span>E EAST SIDE</span>
+      </div>
+      <div id="mapElements" class="mapElements"></div>
+      <p class="mapNote">Schematic zones, not walking directions. Does not track your position or verify lift service.</p>
+      <a class="chip full" href="https://www.midvalley.com.my/pdf/shop-mall-map.pdf" target="_blank" rel="noopener noreferrer"><i data-ico="external"></i> View official floor plans</a>
+    </aside>
   </section>
+  <footer class="foot"><p><strong>Independent demo.</strong> Mall listings and floor facts checked <time datetime="2026-12-16">16 December 2026</time>. Changes or closures may not appear yet. Check mall signage when you arrive.</p><div class="footLinks"><a href="https://www.midvalley.com.my/shop/directory/" target="_blank" rel="noopener noreferrer">Shop directory</a><a href="https://www.midvalley.com.my/food/directory/" target="_blank" rel="noopener noreferrer">F&amp;B directory</a><button id="ratingConfig" class="linkButton">Google ratings setup</button></div></footer>
 </main>
-<dialog id="directory" aria-labelledby="dialogTitle">
-  <div class="panel">
-    <div class="spread"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="Close directory"><i data-icon="close"></i></button></div>
-    <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Search shops or categories" aria-label="Search shops or categories" autocomplete="off"></label>
-    <div id="filters" role="group" aria-label="Filter by category"></div>
-    <div id="matches" class="small" aria-live="polite"></div>
-    <div id="results"></div>
-  </div>
-</dialog>
-<dialog id="copyDialog" aria-labelledby="copyTitle"><div class="spread"><h2 id="copyTitle">Share this route</h2><button class="icon" id="closeShare" aria-label="Close"><i data-icon="close"></i></button></div><input id="routeLink" aria-label="Copy route URL" readonly><p class="small">Copy this link to share the illustrative route.</p></dialog>
-<div id="toast" hidden role="status"></div>
-<noscript>Enable JavaScript for this interactive miniature mall directory.</noscript>
-<script>
-"use strict";
-(function(){
-
-const m={
-  "id": "mid-valley",
-  "title": "Mid Valley Megamall",
-  "city": "Kuala Lumpur",
-  "url": "https://www.midvalley.com.my/shop/directory/",
-  "offset": [
-    0,
-    0,
-    0
-  ],
-  "feature": "GSC",
-  "theme": 0,
-  "levels": {
-    "G": [
-      "MUJI|Home",
-      "Starbucks Reserve|Food",
-      "Sephora|Beauty",
-      "H&M|Fashion",
-      "Machines|Tech",
-      "JD Sports|Sport"
-    ],
-    "1F": [
-      "UNIQLO|Fashion",
-      "Cotton On|Fashion",
-      "Watsons|Beauty",
-      "Skechers|Sport",
-      "Paris Baguette|Food",
-      "Pandora|Fashion"
-    ],
-    "2F": [
-      "Popular Bookstore|Lifestyle",
-      "Samsung|Tech",
-      "Krispy Kreme|Food",
-      "Huawei|Tech",
-      "Toys'R'Us|Play",
-      "ZUS Coffee|Food"
-    ],
-    "3F": [
-      "Nike|Sport",
-      "POP MART|Play",
-      "LEGO Concept Store|Play",
-      "GSC|Cinema",
-      "McDonald's|Food",
-      "DAISO Japan|Home"
-    ]
-  },
-  "origin": "west"
-};
-const codes=["G","1F","2F","3F"];
-const aliases={Cinema:"cinema movies film tickets theatre golden screen",Fashion:"fashion clothes apparel shoes",Sport:"sports sneakers fitness trainers",Food:"food dining coffee cafe restaurant drinks",Lifestyle:"lifestyle books",Home:"home furniture",Play:"entertainment kids toys games play fun",Tech:"electronics phone computer tech",Beauty:"beauty skincare"};
-function source(m){return m.url;}
-// Each sample entrance is synthetic. The shop/level facts and the geometry are deliberately separate.
-function prepare(m){
-  m.floors=codes.filter(f=>m.levels[f]);
-  m.places=[{id:"west",name:"West entrance",floor:"G",cat:"Demo entrance",entry:true},{id:"east",name:"East entrance",floor:"G",cat:"Demo entrance",entry:true}];
-  const slots=[[3],[4,3],[1,6,3],[1,4,6,3],[1,4,6,3,0],[1,4,6,3,0,7]];
-  for(const f of m.floors){
-    const shops=m.levels[f];
-    shops.forEach((row,k)=>{
-      const [name,cat,slug]=row.split("|"),slot=slots[shops.length-1][k];
-      const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
-      m.places.push({id,name,cat,slot,floor:f,link:source(m,slug)});
-    });
-  }
-  const [a,b,c]=m.offset;
-  m.streets=[52,230+a,440+b,650+c,828];
-  m.x=m.streets.flatMap((x,i,arr)=>i===4?[x]:[x,Math.round((x+arr[i+1])/2)]);
-  m.byId=Object.fromEntries(m.places.map(p=>[p.id,p]));
-  m.defaultTo=m.places.find(p=>p.name===m.feature).id;
-}
-prepare(m);
-
-
-// Build two promenades, cross-aisles and vertical connections in model coordinates.
-// Costs are drawing units, not measured distances or real walking times.
-function graph(m,lifts){
-  const nodes=[],byId={},places={},links=[];
-  function node(floor,col,y,role){
-    const n={floor,col,x:m.x[col],y,role,i:nodes.length,links:[]};
-    nodes.push(n);byId[floor+"-"+col+"-"+y]=n;return n;
-  }
-  const at=(f,c,y)=>byId[f+"-"+c+"-"+y];
-  function join(a,b,cost=Math.abs(a.x-b.x)+Math.abs(a.y-b.y)){
-    a.links.push({n:b,cost});b.links.push({n:a,cost});links.push([a,b]);
-  }
-  const liftCol=6,escalatorCol=8-liftCol;
-  m.floors.forEach((f,i)=>{
-    for(const y of [135,385])for(let c=0;c<9;c++){
-      const n=node(f,c,y,"aisle");
-      if(c)join(at(f,c-1,y),n);
-    }
-    for(let c=0;c<=8;c+=2){
-      const role=c===liftCol?"lift":c===escalatorCol?"escalator":c===4?"atrium":c===0?"west":"east";
-      const n=node(f,c,260,role);
-      join(n,at(f,c,135));join(n,at(f,c,385));
-      if(i&&(role==="lift"||(!lifts&&role==="escalator"))){
-        join(n,at(m.floors[i-1],c,260),role==="lift"?115:85);
-      }
-    }
-  });
-  for(const p of m.places){
-    const n=p.entry?at("G",p.id==="west"?0:8,260):at(p.floor,2*(p.slot%4)+1,p.slot<4?135:385);
-    n.place=p;places[p.id]=n;
-  }
-  return {nodes,links,places,at,liftCol,escalatorCol};
-}
-function shortest(g,from,to){
-  const start=g.places[from],end=g.places[to],dist=g.nodes.map(()=>Infinity),prev=[],pool=new Set(g.nodes);
-  dist[start.i]=0;
-  while(pool.size){
-    let best=null;
-    for(const n of pool)if(!best||dist[n.i]<dist[best.i])best=n;
-    if(best===end||!isFinite(dist[best.i]))break;
-    pool.delete(best);
-    for(const {n,cost} of best.links){
-      const d=dist[best.i]+cost;
-      if(d<dist[n.i]){dist[n.i]=d;prev[n.i]=best;}
-    }
-  }
-  if(!isFinite(dist[end.i]))return [];
-  const path=[];
-  for(let n=end;n;n=prev[n.i])path.unshift(n);
-  return path;
-}
-function direction(a,b){
-  return a.floor!==b.floor?"ride":a.x<b.x?"east":a.x>b.x?"west":a.y<b.y?"south":"north";
-}
-function stepsFor(path){
-  const steps=[];let last=null;
-  for(let i=0;i<path.length-1;){
-    const a=path[i],d=direction(a,path[i+1]);let j=i+1;
-    while(j<path.length-1&&direction(path[j],path[j+1])===d)j++;
-    const b=path[j],ride=d==="ride";
-    let title,icon,detail;
-    if(ride){
-      icon=a.role;title=`Take the ${a.role} to ${b.floor}`;detail=`${a.floor} → ${b.floor} · ${b.role==="lift"?"Lift lobby":"Escalator landing"}`;last=null;
-    }else{
-      const dx=b.x-a.x,dy=b.y-a.y,turn=last?Math.sign(last.dx*dy-last.dy*dx):0;
-      const landmark=b.place?.name||({lift:"the lift",escalator:"the escalator",atrium:"the atrium"})[b.role]||(
-        dx===0?(b.y===135?"the north arcade":"the south arcade"):(b.col===0?"the west end":b.col===8?"the east end":b.col===4?"the centre aisle":`the ${path[j+1]?.role||"cross"} aisle`));
-      icon=turn<0?"left":turn>0?"right":"straight";
-      title=turn?`Turn ${icon} towards ${landmark}`:(landmark.startsWith("the "+d+" ")?`Walk to ${landmark}`:`Head ${d} towards ${landmark}`);
-      detail=`${a.floor} · ${dx===0?"Cross-aisle":a.y===135?"North arcade":"South arcade"}`;
-      last={dx,dy};
-    }
-    steps.push({title,detail,icon,floor:a.floor,line:path.slice(i,j+1),ride});i=j;
-  }
-  const n=path[path.length-1];
-  if(n)steps.push({title:"Arrive at "+n.place.name,detail:n.floor+" · "+n.place.cat,icon:"pin",floor:n.floor,line:[n]});
-  return steps;
-}
-
-
-const strokes={
-  heart:"M20.6 5.8A5.3 5.3 0 0 0 13 5.8L12 7l-1.1-1.2a5.3 5.3 0 0 0-7.5 7.5L12 21l8.6-7.7a5.3 5.3 0 0 0 0-7.5Z",
-  pin:"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
-  search:"M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5",
-  close:"M6 6l12 12M18 6 6 18",prev:"M15 5l-7 7 7 7",next:"M9 5l7 7-7 7",down:"M5 9l7 7 7-7",
-  flip:"M7 21V3L3 7m4-4 4 4M17 3v18l4-4m-4 4-4-4",
-  share:"M6 11v9h12v-9M12 14V2m-4 4 4-4 4 4",
-  play:"M6 4v16l13-8Z",pause:"M7 5v14M17 5v14",
-  lift:"M3 3h18v18H3ZM8 16V8m-3 3 3-3 3 3m5-3v8m-3-3 3 3 3-3",
-  escalator:"M2 16h4L16 6h6v4h-4L8 20H2ZM4 11l5-5M4 6h5v5",
-  straight:"M12 21V3M5 10l7-7 7 7",left:"M19 21V11a3 3 0 0 0-3-3H4m6 6L4 8l6-6",right:"M5 21V11a3 3 0 0 1 3-3h12m-6 6 6-6-6-6",
-  link:"M14 4h6v6M11 13l9-9M9 5H4v15h15v-5",
-  plus:"M4 12h16M12 4v16",minus:"M4 12h16",layers:"M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",
-  info:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 16v-5m0-4v.1",reset:"M4 8V4m0 0h4m8 0h4v4M4 16v4h4m8 0h4v-4",
-  store:"M4 11v10h16V11M2 10l2-7h16l2 7q-2 4-5 0-2.5 4-5 0-2.5 4-5 0-3 4-5 0M9 21v-6h6v6"
-};
-function ico(k,size=20,filled=false){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${k==="pause"?4:2}" fill="${filled?"currentColor":"none"}" aria-hidden="true"><path d="${strokes[k]}"/></svg>`;}
-function esc(t){return String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
-const shopColours={
-  Home:["#b0e2d6","#65ac9e","#306c67"],Fashion:["#ffcfac","#ee986e","#914f37"],Beauty:["#f7c0d8","#d88eac","#a65578"],Food:["#fee3a0","#e7ad50","#865934"],Tech:["#b7d7f8","#729ed9","#395882"],Sport:["#c9e7a5","#90b861","#526924"],Play:["#e2cff9","#ac89d7","#604184"],Cinema:["#a6c4f2","#547ec9","#304976"],Lifestyle:["#e1c6ac","#bb9471","#744f38"]
-};
-
-
-// Original orthographic miniature: one shared projection for meshes, doors and the route.
-function scene(m,g,from,to,path,steps,focus,floor,flat){
-  const xy=(x,y,z=0)=>flat?[x+40,y+72]:[280+.96*x-.46*y,97+.24*x+.665*y-z];
-  const point=(arr)=>arr.map(n=>+n.toFixed(1)).join(",");
-  const P=(x,y,z=0)=>point(xy(x,y,z));
-  const pos=n=>P(n.x,n.y);
-  const translate=(x,y,z)=>`translate(${P(x,y,z)})`;
-  const poly=(pts,col,stroke=col,w=.9)=>`<polygon points="${pts.map(p=>P(...p)).join(" ")}" fill="${col}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  const seg=(pts,col,w=2,opts="")=>`<polyline points="${pts.map(p=>P(...p)).join(" ")}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${opts}/>`;
-  const deck=(x,y,w,d,z,c,st=c,t=.9)=>poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],c,st,t);
-  function block(x,y,w,d,z,h,col,side,front){
-    const u=x+w,v=y+d,H=z+h;
-    return (flat?"":poly([[u,y,z],[u,v,z],[u,v,H],[u,y,H]],side)+poly([[x,v,z],[u,v,z],[u,v,H],[x,v,H]],front))+
-      deck(x,y,w,d,H,col);
-  }
-  const oval=(x,y,z,rx,ry,col)=>`<ellipse transform="${translate(x,y,z)}" rx="${rx}" ry="${ry}" fill="${col}"/>`;
-  const label=(x,y,z,txt,sz,c,weight=750)=>`<text transform="${translate(x,y,z)}" y="${sz*.33}" font-weight="${weight}" fill="${c}" font-size="${sz}" text-anchor="middle">${esc(txt)}</text>`;
-  function tree(x,y,s){
-    if(flat)return oval(x,y,0,s+2,s+2,"#c2dfc8")+oval(x,y,0,s,s,"#5eb88c")+oval(x-3,y-3,0,s*.7,s*.7,"#a5d595");
-    return oval(x+3,y,0,s+5,s*.6,"#d7dace")+block(x-8,y-8,16,16,0,10,"#aac9bc","#95a799","#bcc6af")+
-      seg([[x,y,9],[x,y,34]],"#826148",4)+oval(x,y,s+17,s,s*1.23,"#2a9679")+
-      oval(x-3,y,s+22,s*.86,s*1.03,"#65c497")+oval(x-6,y,s+30,s*.48,s*.54,"#a7db96");
-  }
-  function pool(x,y,w,d){
-    let s=block(x,y,w,d,0,7,"#d4e0d9","#a2b8b7","#a8c8bc")+deck(x+5,y+5,w-10,d-10,8,"#91d7e4");
-    const cx=x+w/2,cy=y+d/2;
-    for(let r of [26,20,13])s+=`<ellipse cx="0" cy="0" transform="${translate(cx,cy,9)}" rx="${Math.min(w*.385,r)}" ry="${flat?r:r*.65}" fill="none" stroke="#ecfdf8" stroke-width="2"/>`;
-    if(!flat)for(let a of [-1,1])s+=`<path d="M${P(cx,cy,13)} Q${P(cx+10*a,cy,77)} ${P(cx+20*a,cy,9)}" fill="none" stroke="white" stroke-width="3"/>`;
-    return s+oval(cx,cy,13,6,flat?6:4,"#f3ffff");
-  }
-  function garden(x,y,w,d,k){
-    if((k+m.theme)%4===1)return pool(x,y,w,d);
-    if((k+m.theme)%4===3){
-      let s=deck(x,y,w,d,1,"#f2dfbc","#fff5db",4);
-      for(let j=0;j<2;j++){
-        let a=x+w/2,b=y+d*(.25+j*.5);
-        for(let t of [-1,1])s+=block(a+t*22-5,b-8,10,16,1,8,"#eb875e","#aa462d","#c7643d");
-        s+=oval(a,b,7,14,flat?14:9,"#845742")+oval(a,b,13,16,flat?16:10,"#fffaf1");
-        if(!flat)s+=seg([[a,b,13],[a,b,40]],"#655346",2);
-        for(let q=0;q<8;q++){
-          const edge=ang=>[a+Math.cos(ang)*23,b+Math.sin(ang)*23,42];
-          s+=poly([[a,b,56],edge(q*Math.PI/4),edge((q+1)*Math.PI/4)],q%2?"#fff7dc":"#fb805f");
-        }
-      }
-      return s;
-    }
-    let s=block(x,y,w,d,0,8,"#c7e6b2","#8ba996","#9abd97");
-    for(let j=0;j<3;j++){
-      s+=tree(x+w*(j%2?.68:.3),y+23+j*(d-46)/2,14+(k+j)%3*2);
-      const a=x+w*(j%2?.18:.6),b=y+22+j*(d-46)/2;
-      s+=block(a,b,Math.min(w*.25,24),9,9,5,"#e2a672","#99664b","#b77855");
-      s+=seg([[a+2,b+4,15],[a+Math.min(w*.25,24)-2,b+4,15]],"#af7758",1.5);
-    }
-    return s;
-  }
-  const floorShops=m.places.filter(p=>!p.entry&&p.floor===floor);
-  let body="",labels="";
-  function shop(slot){
-    const p=floorShops.find(s=>s.slot===slot),i=slot%4,cx=m.x[2*i+1],y=slot<4?11:429;
-    const x=i===0?12:m.streets[i]+5,u=i===3?868:m.streets[i+1]-5,w=u-x,d=80;
-    const selected=p&&p.id===to,origin=p&&p.id===from;
-    const h=p?32+(slot*5+m.theme)%11:21;
-    const [top,wall,deep]=p?shopColours[p.cat]:["#e1e7e4","#cbd6d4","#adbfbe"];
-    let a=deck(x+4,y+4,w,d,0,"#d7d8cf")+block(x,y,w,d,0,h,top,deep,wall);
-    if(!flat){
-      for(let r=0;r<Math.floor(w/22);r++){
-        const j=x+5+r*22;
-        a+=poly([[j,y+d,4],[j+17,y+d,4],[j+17,y+d,h-7],[j,y+d,h-7]],r%3===1?"#56818a":"#80aeb2");
-        a+=seg([[j+3,y+d,8],[j+12,y+d,h-11]],"#bbd9d7",2);
-      }
-      for(let j=8;j<d-12;j+=20)a+=poly([[u,y+j,5],[u,y+j+15,5],[u,y+j+15,h-7],[u,y+j,h-7]],"#517580");
-      a+=seg([[x,y+d,h-4],[u,y+d,h-4],[u,y,h-4]],"#fff9e7",3);
-    }
-    a+=deck(x+3,y+3,w-6,d-6,h+.5,top,selected?"#f0542e":origin?"#087564":"#fffcf4",selected||origin?5:2);
-    if(!p){
-      for(let j of [0,1])a+=block(x+w*.4+j*24,y+24,16,27,h,5,"#f1f4f0","#a2b8bb","#b7c8c9")+oval(x+w*.4+8+j*24,y+37,h+6,5,5,"#bed1d0");
-      return a;
-    }
-    const doorY=slot<4?y+d+4:y-4;
-    a+=seg([[cx-15,doorY,0],[cx+15,doorY,0]],selected?"#f0542e":origin?"#087564":deep,6);
-    const c=selected?"#a32d0c":origin?"#006a54":"#173d44";
-    let name=({"Starbucks Reserve":"Starbucks","LEGO Concept Store":"LEGO","Popular Bookstore":"Popular"})[p.name]||p.name;
-    const sz=Math.max(16,Math.min(flat?24:26,(w-10)*1.62/name.length));
-    labels+=`<g data-shop="${p.id}" role="button" tabindex="0" aria-label="Route to ${esc(p.name)}"><title>${esc(p.name)} · ${floor}</title>`+
-      deck(x+2,y+3,w-4,d-6,h,"#fff").replace("<polygon",`<polygon opacity="0" pointer-events="all"`)+
-      label(cx,y+d/2,h+1,name,sz,c)+`</g>`;
-    return `<g data-shop="${p.id}">${a}</g>`;
-  }
-  function transport(col){
-    const x=m.x[col],lift=col===g.liftCol,end=path.find(n=>n.floor===floor&&n.col===col&&n.y===260);
-    const colr=end?"#0e5950":"#637d88";
-    let a=lift?block(x-24,238,48,44,0,42,"#d3e5ef","#63899b","#a8cdd7")+block(x-13,282,26,2,0,31,"#91b5c1","#546d7d","#608a99"):
-       block(x-17,214,34,91,0,4,"#d4e3e5","#8db2bb","#a2b3ba");
-    if(!lift)for(let i=0;i<10;i++)a+=block(x-13,218+i*8,26,7,4,(10-i)*3,"#c2d2d8","#6a889c","#7492a5");
-    const [px,py]=xy(x,260,flat?0:43);
-    a+=`<g transform="translate(${px},${py})"><rect x="-22" y="-22" width="44" height="44" rx="12" fill="${colr}" stroke="white" stroke-width="3"/><g transform="translate(-14,-14)" color="white">${ico(lift?"lift":"escalator",28)}</g></g>`;
-    
-    return a;
-  }
-  const vb=flat?"0 0 960 665":"0 0 1160 725";
-  body+=`<defs><filter id="shadow" x="-25%" y="-40%" width="150%" height="190%"><feGaussianBlur stdDeviation="16"/></filter></defs>`;
-  body+=`<g filter="url(#shadow)" opacity=".22" transform="translate(0 24)">${deck(0,0,880,520,-11,"#355467")}</g>`;
-  body+=block(0,0,880,520,-25,19,"#fff","#84a39d","#a5bbb5")+block(-2,-2,884,524,-6,6,"#fffdf5","#d8e5dc","#ebf1e8");
-  for(let x=15;x<=880;x+=25)body+=seg([[x,5,0],[x,515,0]],"#edece4",.9);
-  for(let y=10;y<=520;y+=25)body+=seg([[6,y,0],[874,y,0]],"#edece4",.9);
-  for(const y of [135,385])body+=seg([[52,y],[828,y]],"#ecece3",8);
-  for(const x of m.streets)body+=seg([[x,135],[x,385]],"#ecece3",8);
-  for(let i=0;i<4;i++)body+=shop(i);
-  for(let i=0;i<4;i++)body+=garden(m.streets[i]+40,186,m.streets[i+1]-m.streets[i]-80,148,i);
-  for(let i=4;i<8;i++)body+=shop(i);
-  body+=transport(g.liftCol)+transport(g.escalatorCol);
-  for(const [x,y,s] of [[20,185,10],[23,337,12],[856,195,12],[856,333,11]])body+=tree(x,y,s);
-  body+=labels;
-  const current=steps[focus],line=path.filter(n=>n.floor===floor);
-  if(line.length>1){
-    const pts=line.map(pos).join(" ");
-    body+=`<polyline points="${pts}" stroke="#fff" stroke-width="23" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" stroke="#f6592d" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline class="track" points="${pts}" stroke="white" stroke-width="5" stroke-dasharray="1 28" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-  }
-  const first=path[0],last=path.at(-1);
-  if(first.floor===floor)body+=oval(first.x,first.y,0,23,23,"#fff")+oval(first.x,first.y,0,18,18,"#05715d")+label(first.x,first.y,0,"A",23,"#fff");
-  if(last.floor===floor){
-    const side=last.y===135?1:-1;
-    body+=`<g transform="${translate(last.x,last.y,0)}"><circle r="13" fill="#fc5b2b" stroke="#fff" stroke-width="5"/><path d="M0 0 Q-25 ${side*23} -25 ${side*39}a25 25 0 1 ${side<0?1:0} 50 0 Q25 ${side*23} 0 0Z" stroke="white" stroke-width="4" fill="#e44519"/><text fill="white" text-anchor="middle" y="${side*39+9}" font-size="27" font-weight="850">B</text></g>`;
-  }
-  if(current&&current.floor===floor){
-    const tip=current.line.at(-1);
-    body+=`<g transform="${translate(tip.x,tip.y,0)}"><circle class="ping" r="26" stroke="#ee4920" stroke-width="4" fill="none"/></g>`;
-    if(current.line.length>1&&!current.ride){
-      const d="M"+current.line.map(pos).join(" L");
-      body+=`<path d="${d}" stroke="#c83409" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle r="11" fill="white" stroke="#b63212" stroke-width="5" class="traveller"><animateMotion dur="2.2s" fill="freeze" path="${d}"/></circle>`;
-    }
-  }
-  for(const n of line.filter(n=>n.role==="lift"||n.role==="escalator")){
-    const p=path.indexOf(n),other=path[p+1]?.floor!==n.floor?path[p+1]:path[p-1];
-    if(!other||other.floor===floor)continue;
-    const goal=path[p+1]===other?last:first,text=n.role==="lift"?"Lift":"Esc.";
-    const [x,y]=xy(n.x,n.y,0);
-    body+=`<g transform="translate(${x},${y})" data-floor="${goal.floor}" role="button" tabindex="0" aria-label="View ${goal.floor}"><rect x="-63" y="-21" rx="16" width="126" height="42" fill="#173e42" stroke="white" stroke-width="4"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="750" fill="white">${text} → ${goal.floor}</text></g>`;
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" class="scene" role="group" aria-label="Illustrative ${esc(m.title)} level ${floor}, ${flat?"flat":"perspective"} view">${body}</svg>`;
-}
-
-
-const $=id=>document.getElementById(id);
-const press=(id,on)=>$(id).setAttribute("aria-pressed",String(on));
-const on=(id,act)=>$(id).addEventListener("click",act);
-let from,to,lifts=false,g,path,steps,floor,focus=-1,flat=false,zoom=1,timer=0,playing=false,toastTimer=0;
-let choosing="to",filter="All",matches=[],stars=new Set();
-try{stars=new Set(JSON.parse(localStorage.getItem("mallway.v1."+m.id)||"[]"));}catch{}
-const saved=p=>stars.has(m.id+"/"+p.id);
-function toast(msg){
-  $("toast").textContent=msg;$("toast").hidden=false;
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2300);
-}
-function favorite(p){
-  const key=m.id+"/"+p.id;
-  if(saved(p))stars.delete(key);else stars.add(key);
-  try{localStorage.setItem("mallway.v1."+m.id,JSON.stringify([...stars]));}
-  catch{if(!$("directory").open)toast("Favourites are available for this visit only.");}
-  drawStar();
-}
-function drawStar(){
-  const p=m.byId[to];$("star").hidden=!!p.entry;
-  $("star").innerHTML=ico("heart",17,saved(p))+(saved(p)?"Saved":"Save shop");
-  press("star",saved(p));
-}
-function readRoute(){
-  const args=new URLSearchParams(location.hash.slice(1));
-  from=m.places.find(p=>p.id===args.get("from"))?.id||m.origin;
-  to=m.places.find(p=>p.id===args.get("to"))?.id||m.defaultTo;
-  if(from===to)from=to==="west"?"east":"west";
-  lifts=args.get("lift")==="1";flat=args.get("view")==="2d";
-  plan();
-}
-function writeRoute(){
-  const hash=new URLSearchParams({from,to});
-  if(lifts)hash.set("lift","1");if(flat)hash.set("view","2d");
-  try{history.replaceState(null,"","#"+hash.toString());}catch{}
-}
-function plan(){
-  stop();focus=-1;zoom=1;
-  g=graph(m,lifts);path=shortest(g,from,to);steps=stepsFor(path);
-  const start=m.byId[from],dest=m.byId[to];
-  floor=start.floor;
-  
-  $("mallName").textContent=m.title;$("city").textContent=m.city;
-  $("shopCount").textContent=`${m.places.length-2} sample destinations · ${m.floors.length} levels`;
-  document.title=dest.name+" · "+m.title+" | Mallway";
-  function endpoint(id,p,letter,label){
-    $(id).innerHTML=`<span class="letter">${letter}</span><span class="grow"><span class="eyebrow">${label} · ${p.floor}</span><span class="value">${esc(p.name)}</span></span>${ico("search",18)}`;
-    $(id).setAttribute("aria-label",`${label}: ${p.name}, ${p.floor}. Search to change.`);
-  }
-  endpoint("changeFrom",start,"A","From");endpoint("changeTo",dest,"B","To");
-  $("lift").setAttribute("aria-checked",String(lifts));drawStar();
-  $("stepCount").textContent=`${steps.length} steps · ${start.floor===dest.floor?"Same floor":start.floor+" → "+dest.floor}`;
-  $("steps").innerHTML=steps.map((s,i)=>`<button class="step" data-step="${i}"><span class="stepIcon">${ico(s.icon,18)}</span><span class="grow"><strong>${esc(s.title)}</strong><span class="small">${esc(s.detail)}</span></span><span class="stepIndex">${i+1}</span></button>`).join("");
-  const listed=dest.entry?start:dest;
-  $("source").innerHTML=`<a href="${esc(listed.link||m.url)}" target="_blank" rel="noopener noreferrer">${listed.link?esc(listed.name)+" · "+listed.floor+" · Listing source":"Mall website"} ${ico("link",14)}</a>`;
-  if(start.link&&dest.link&&start.link!==dest.link){
-    $("source").innerHTML+=`<a href="${esc(start.link)}" target="_blank" rel="noopener noreferrer">${esc(start.name)} · ${start.floor} · Listing source ${ico("link",14)}</a>`;
-  }
-  writeRoute();draw();
-}
-function draw(){
-  const s=steps[focus],dest=m.byId[to],start=m.byId[from],ride=steps.find(x=>x.ride);
-  press("flat",flat);press("iso",!flat);
-  $("north").style.transform=flat?"rotate(0)":"rotate(34.7deg)";
-  $("floorLabel").textContent=" · "+(floor==="G"?"Ground floor":floor==="3M"?"3M · Mezzanine":"Level "+floor.replace("F",""));
-  $("floors").innerHTML='<span class="eyebrow">Level</span>'+m.floors.map(f=>`<button class="${f===start.floor||f===dest.floor?"onPath":""}" data-floor="${f}" aria-label="View floor ${f}" aria-pressed="${floor===f}">${f}</button>`).join("");
-  $("canvas").innerHTML=scene(m,g,from,to,path,steps,focus,floor,flat);
-  setZoom(zoom,s?.line.at(-1));
-  const active=floor===start.floor||floor===dest.floor;
-  $("instruction").textContent=s?s.title:active?(floor===dest.floor?"Find "+dest.name:dest.name+" · "+dest.floor):"Explore "+floor;
-  $("detail").textContent=s?`${focus+1} / ${steps.length} · ${s.detail}`:
-    !active?`Select a shop or play the route`:
-    `${start.floor===dest.floor?"Same floor":start.floor+" → "+dest.floor+" via "+ride?.line[0].role} · ${steps.length} steps`;
-  $("progress").innerHTML=steps.map((_,i)=>`<i class="${i<=focus?"active":""}"></i>`).join("");
-  $("prev").disabled=focus<0;$("next").disabled=focus===steps.length-1;
-  for(const item of $("steps").children){
-    const current=Number(item.dataset.step)===focus;
-    item.classList.toggle("active",current);
-    if(current){
-      item.setAttribute("aria-current","step");
-      const list=$("steps");
-      if(list.scrollHeight>list.clientHeight)list.scrollTop=item.offsetTop-list.firstElementChild.offsetTop-40;
-    }else item.removeAttribute("aria-current");
-  }
-  controls();
-}
-function controls(){
-  const text=playing?"Pause preview":focus===steps.length-1?"Replay route":focus>=0?"Resume preview":"Play route";
-  const symbol=playing?ico("pause",18):ico("play",18,true);
-  $("play").innerHTML=symbol+text;
-  $("quickPlay").innerHTML=symbol;$("quickPlay").setAttribute("aria-label",text);$("quickPlay").title=text;
-}
-function stop(){clearTimeout(timer);playing=false;if(steps)controls();}
-function go(index){
-  focus=Math.min(steps.length-1,Math.max(-1,index));floor=steps[focus]?.floor||m.byId[from].floor;draw();
-}
-function advance(){
-  if(!playing)return;
-  if(focus===steps.length-1){stop();return;}
-  go(focus+1);
-  if(focus===steps.length-1){stop();return;}
-  timer=setTimeout(advance,steps[focus].ride?2450:2850);
-}
-function play(){
-  if(playing){stop();return;}
-  if(focus===steps.length-1)focus=-1;
-  playing=true;
-  if(focus<0)advance();
-  else{controls();timer=setTimeout(advance,1200);}
-}
-function choose(id){
-  if(!m.byId[id])return;
-  if(choosing==="from"){
-    if(id===to)to=from;from=id;
-  }else{
-    if(id===from)from=to;to=id;
-  }
-  if($("directory").open)$("directory").close();
-  plan();
-}
-function directory(mode,favs=false){
-  stop();choosing=mode;filter=favs?"Saved":"All";
-  $("query").value="";$("dialogTitle").textContent=mode==="from"?"Choose a starting point":"Find a destination";
-  const filters=["All","Saved",...new Set(m.places.map(p=>p.cat))];
-  $("filters").innerHTML=filters.map(f=>`<button data-filter="${esc(f)}">${esc(f)}</button>`).join("");
-  $("filters").scrollLeft=0;filterPlaces();$("directory").showModal();$("query").focus();
-}
-const normal=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
-function findPlaces(q,mode,f){
-  const terms=q.trim().split(/\s+/).map(normal);
-  return m.places.filter(p=>(f==="All"||f===p.cat||f==="Saved"&&saved(p))&&
-    terms.every(t=>normal([p.name,p.cat,p.floor,p.cat==="Cinema"&&p.id!=="gsc"?"cinema film movies theatre":aliases[p.cat]||""].join(" ")).includes(t)))
-    .sort((a,b)=>{
-      const score=p=>(p.entry?(mode==="from"?-4:4):0)+(normal(q)&&normal(p.name).startsWith(normal(q))?-3:0)+(saved(p)?-2:0);
-      return score(a)-score(b)||a.name.localeCompare(b.name);
-    });
-}
-function filterPlaces(){
-  for(const el of $("filters").children)el.setAttribute("aria-pressed",String(el.dataset.filter===filter));
-  matches=findPlaces($("query").value,choosing,filter);
-  $("matches").textContent=`${m.title} · ${matches.length} ${matches.length===1?"place":"places"}`;
-  $("results").innerHTML=matches.map(p=>`<div class="result">
-    <button class="choice" data-pick="${p.id}">
-      <span class="floorCode" style="background:${shopColours[p.cat]?.[0]||"#e1ede4"}">${p.floor}</span>
-      <span class="grow"><strong>${esc(p.name)}</strong><span class="small">${esc(p.cat)}${p.id===from?" · Start":p.id===to?" · Selected":""}</span></span>
-    </button>
-    ${p.entry?"":`<button data-save="${p.id}" aria-pressed="${saved(p)}" aria-label="Save ${esc(p.name)}" class="icon save">${ico("heart",19,saved(p))}</button>`}
-  </div>`).join("")||`<p class="empty">${filter==="Saved"&&!$("query").value?"No saved shops in this mall yet. Choose All, then tap a heart to save a shop.":"No matches in this sample directory. Try a different shop, floor or category."}</p>`;
-  $("results").scrollTop=0;
-}
-function setZoom(value,node){
-  zoom=Math.max(1,Math.min(2.5,value));
-  const el=$("canvas"),svg=el.firstElementChild;
-  const fx=(el.scrollLeft+el.clientWidth/2)/(el.scrollWidth||1),fy=(el.scrollTop+el.clientHeight/2)/(el.scrollHeight||1);
-  svg.style.width=svg.style.height=zoom*100+"%";el.classList.toggle("zoomed",zoom>1);
-  $("minus").disabled=zoom===1;$("plus").disabled=zoom===2.5;$("zoomReset").textContent=Math.round(zoom*100)+"%";
-  let cx=fx*el.scrollWidth,cy=fy*el.scrollHeight;
-  if(node&&zoom>1){
-    const [w,h,x,y]=flat?[960,665,node.x+40,node.y+72]:[1160,725,280+.96*node.x-.46*node.y,97+.24*node.x+.665*node.y];
-    const scale=Math.min(svg.clientWidth/w,svg.clientHeight/h);
-    cx=(svg.clientWidth-w*scale)/2+x*scale;cy=(svg.clientHeight-h*scale)/2+y*scale;
-  }
-  el.scrollLeft=cx-el.clientWidth/2;el.scrollTop=cy-el.clientHeight/2;
-}
-function browse(f){
-  if(!m.floors.includes(f))return;
-  stop();floor=f;focus=-1;zoom=1;draw();
-}
-let drag=null,moved=false;
-$("canvas").addEventListener("pointerdown",e=>{
-  moved=false;
-  if(zoom>1&&e.pointerType==="mouse")drag=[e.clientX,e.clientY,$("canvas").scrollLeft,$("canvas").scrollTop];
-});
-$("canvas").addEventListener("pointermove",e=>{
-  if(!drag||!e.buttons)return;
-  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
-  if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
-  if(moved){$("canvas").scrollLeft=drag[2]-dx;$("canvas").scrollTop=drag[3]-dy;}
-});
-window.addEventListener("pointerup",()=>drag=null);
-function selectMap(e){
-  if(moved&&e.type==="click"){moved=false;return;}
-  const tag=e.target.closest("[data-shop],[data-floor]");if(!tag)return;
-  if(tag.dataset.floor){browse(tag.dataset.floor);return;}
-  if(tag.dataset.shop===from){directory("from");return;}
-  choosing="to";choose(tag.dataset.shop);
-}
-async function share(){
-  const url=location.href;
-  try{
-    if(navigator.share){await navigator.share({title:"Mallway",text:`${m.title}: ${m.byId[from].name} to ${m.byId[to].name} · Illustrative demo only`,url});return;}
-    await navigator.clipboard.writeText(url);toast("Route link copied");return;
-  }catch(err){if(err.name==="AbortError")return;}
-  $("routeLink").value=url;$("copyDialog").showModal();$("routeLink").select();
-}
-document.querySelectorAll("[data-icon]").forEach(i=>i.innerHTML=ico(i.dataset.icon,i.closest("#warning")?15:18));
-on("changeFrom",()=>directory("from"));on("changeTo",()=>directory("to"));on("saved",()=>directory("to",true));
-on("close",()=>$("directory").close());on("closeShare",()=>$("copyDialog").close());
-on("share",share);on("swap",()=>{[from,to]=[to,from];plan();});on("star",()=>favorite(m.byId[to]));
-on("lift",()=>{lifts=!lifts;plan();if(m.byId[to].floor===m.byId[from].floor)toast("Same floor. No transfer needed.");});
-on("floors",e=>{const b=e.target.closest("[data-floor]");if(b)browse(b.dataset.floor);});
-on("iso",()=>{flat=false;zoom=1;writeRoute();draw();});on("flat",()=>{flat=true;zoom=1;writeRoute();draw();});
-on("play",play);on("quickPlay",play);on("prev",()=>{stop();go(focus-1);});on("next",()=>{stop();go(focus+1);});
-on("steps",e=>{const b=e.target.closest("[data-step]");if(!b)return;stop();go(+b.dataset.step);
-  if(window.matchMedia("(max-width:810px)").matches)document.querySelector(".map").scrollIntoView({block:"nearest"});
-});
-on("minus",()=>setZoom(zoom-.5));on("plus",()=>setZoom(zoom+.5));on("zoomReset",()=>setZoom(1));
-on("canvas",selectMap);
-$("canvas").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectMap(e);}});
-$("query").addEventListener("input",filterPlaces);
-$("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&matches.length)choose(matches[0].id);});
-on("filters",e=>{const b=e.target.closest("[data-filter]");if(b){filter=b.dataset.filter;filterPlaces();}});
-on("results",e=>{
-  const b=e.target.closest("[data-pick],[data-save]");if(!b)return;
-  if(b.dataset.pick){choose(b.dataset.pick);return;}
-  const y=$("results").scrollTop;
-  favorite(m.byId[b.dataset.save]);filterPlaces();$("results").scrollTop=y;
-});
-window.addEventListener("hashchange",readRoute);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
-readRoute();
-
-})();
-</script>
+<dialog id="detail" class="detail" aria-labelledby="detailTitle"><div class="detailInner">
+  <div class="dialogTop"><span class="label" id="detailType"></span><button class="iconBtn" id="closeDetail" aria-label="Close details"><i data-ico="close"></i></button></div>
+  <div id="detailMain" class="detailMain"></div>
+</div></dialog>
+<dialog class="detail" id="config" aria-labelledby="configTitle"><form method="dialog" class="detailInner" id="configForm">
+  <div class="dialogTop"><span class="label">OPTIONAL SETTINGS</span><button class="iconBtn" aria-label="Close settings" value="cancel"><i data-ico="close"></i></button></div>
+  <h2 id="configTitle">Live Google ratings</h2>
+  <p class="configText">Optional for demo owners. Use a browser key restricted to this site with Maps JavaScript API and Places API (New) enabled. The key is kept only in this tab’s memory until reload. A Places request is triggered only when viewing a shop’s details with ratings enabled. Usage can count toward Google API quotas or billing.</p>
+  <label class="configLabel" for="key">Browser key</label>
+  <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key here, not in chat">
+  <p id="configStatus" class="configText" role="status"></p>
+  <div class="configBtns"><button type="submit" id="deleteKey" class="chip" value="disable" formnovalidate>Disable ratings</button><button type="submit" id="saveKey" class="chip solid" value="enable">Enable in this tab</button></div>
+  <div class="configLinks"><a href="https://developers.google.com/maps/documentation/javascript/get-api-key" target="_blank" rel="noopener noreferrer">Google setup guide</a><a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Terms</a><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy</a></div>
+</form></dialog>
+<dialog class="officialDialog" id="mapDialog" aria-labelledby="mapTitle"><div class="detailInner">
+<div class="dialogTop"><div><span class="label">PUBLISHED BY MID VALLEY MEGAMALL</span><h2 id="mapTitle">Official floor plans</h2></div><button id="closeMap" class="iconBtn" aria-label="Close official floor plans"><i data-ico="close"></i></button></div>
+<div class="mapActions"><a class="chip solid" href="https://www.midvalley.com.my/pdf/shop-mall-map.pdf" target="_blank" rel="noopener noreferrer"><i data-ico="external"></i> Open PDF in new tab</a><p>On a phone, use this link if the preview doesn’t display.</p></div>
+<iframe id="officialFrame" title="Mid Valley Megamall’s official floor-plans PDF" referrerpolicy="no-referrer"></iframe>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><p class="shell">Enable JavaScript for this directory, or use the <a href="https://www.midvalley.com.my/shop/directory/">official mall directory</a>.</p></noscript>
 </body>
 </html>
