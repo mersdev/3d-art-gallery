@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sungai Petani • A small city, a long story</title>
+<meta name="description" content="Explore Sungai Petani, Kedah in an interactive 3D miniature. Visit the old clock tower, mural lanes, green spaces and nearby Kuala Muda heritage.">
+<meta name="theme-color" content="#222a23">
+<style>
+:root{--ink:#242f26;--paper:#f6efdb;--light:#fff9e9;--muted:#665e51;--line:#d9ccb2;--red:#8b3926;--green:#263c30;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}button,a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #c76e36;outline-offset:3px}a{text-underline-offset:4px}.wrap{width:min(1450px,calc(100% - 60px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);gap:12px}.top a{font-size:.83rem;text-decoration:none;font-weight:700}.brand{font-size:.7rem;letter-spacing:.16em;font-weight:800;text-align:center}.lang{border:1px solid var(--line);background:var(--light);border-radius:6px;padding:7px 12px;font-size:.76rem;font-weight:800}.intro{display:flex;gap:20px;justify-content:space-between;align-items:end;padding:22px 0 20px}.eyebrow,.tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;font-weight:850;color:var(--red)}h1,h2,h3,p{margin:0}h1{font:500 clamp(3rem,7vw,7.2rem)/.94 Georgia,serif;letter-spacing:-.065em}h2{font:500 clamp(1.7rem,3vw,2.8rem)/1.01 Georgia,serif;letter-spacing:-.035em}.intro p{max-width:34ch;color:var(--muted);line-height:1.4}.intro strong{display:block;color:var(--ink);margin-bottom:6px;font-weight:800}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,310px);gap:15px}.scene{position:relative;display:grid;grid-template-rows:1fr auto;min-width:0;min-height:560px;overflow:hidden;border-radius:16px;background:#e7d7ad;border:1px solid #cdbf9f}.view{position:relative;height:100%;min-height:480px;overflow:hidden}.view canvas,.pins{position:absolute;inset:0;width:100%;height:100%}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.pins{pointer-events:none}.pin{position:absolute;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid #fff5de;background:#2c4134;color:white;font-weight:850;transform:translate(-50%,-97%);pointer-events:auto;box-shadow:0 3px 8px #352b2350}.pin[aria-pressed=true]{background:#8b3926;color:white}.pin[hidden]{display:none}.chip{position:absolute;top:14px;left:14px;background:#fff9e9ec;border-radius:5px;padding:6px 9px;font-size:.65rem;letter-spacing:.12em;font-weight:850;pointer-events:none}.toolrow{z-index:2;background:var(--green);color:#fff4d7;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:8px 10px}.toolrow button{color:inherit;border:1px solid #c3c6a363;background:transparent;border-radius:5px;padding:7px 10px;min-height:40px;font-size:.76rem;font-weight:750}.toolrow button:hover,.toolrow button[aria-pressed=true]{background:#fff1c9;color:#29382d}.hint{margin-left:auto;font-size:.7rem}.panel{border:1px solid var(--line);border-radius:16px;background:var(--light);padding:17px;display:flex;flex-direction:column;gap:14px}.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.stops button{min-height:43px;border-radius:5px;border:1px solid var(--line);background:transparent;font-weight:800}.stops button[aria-pressed=true]{background:#8b3926;color:white;border-color:#8b3926}.info{min-height:205px}.info h2{margin:7px 0 9px}.info p{font-size:.9rem;color:var(--muted)}.info a{display:inline-block;margin-right:9px;margin-top:9px;font-size:.77rem;font-weight:750}.next{display:flex;gap:7px;flex-wrap:wrap}.next button{min-height:42px;border:1px solid var(--line);border-radius:5px;background:transparent;padding:6px 10px;font-weight:760;font-size:.8rem}.next #tour{background:var(--green);color:#fff6de}.panel details{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;font-size:.76rem;color:var(--muted)}summary{cursor:pointer;font-weight:790}.foot{padding:18px 0 28px;color:var(--muted);font-size:.78rem}.fallback{position:absolute;left:17px;bottom:14px;background:#fff9e9;padding:6px 10px;border-radius:4px;font-size:.8rem}.key{display:flex;gap:13px;flex-wrap:wrap;margin-top:9px;font-size:.73rem;color:var(--muted)}.key span:before{content:"";width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:5px;background:#a35036}.key span:nth-child(2):before{background:#517156}.key span:nth-child(3):before{background:#467d85}@media(max-width:900px){.wrap{width:calc(100% - 28px)}.grid{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.view{min-height:420px}.scene{min-height:0}.info{min-height:0}.panel{gap:11px}.hint{display:none}}@media(max-width:460px){.intro{gap:12px;padding:15px 0}.top{padding:10px 0}.brand{letter-spacing:.06em}.view{min-height:325px}.scene{border-radius:10px}.toolrow button{padding:5px 8px}.chip{top:8px;left:8px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main class="wrap">
+<header class="top"><a href="../" id="back">← 3D Art Gallery</a><span class="brand" id="brand">KUALA MUDA FIELD GUIDE</span><button id="lang" class="lang" aria-label="Bahasa Melayu">EN / BM</button></header>
+<section class="intro"><div><div class="eyebrow" id="region">KEDAH, MALAYSIA · VISITOR EDITION</div><h1>Sungai Petani</h1></div><p><strong id="line1">A small city, a long story.</strong><span id="line2">Start at the old clock tower. Follow the shophouses, then go beyond town to mangroves and ancient Kedah.</span></p></section>
+<div class="grid"><section class="scene" aria-label="Interactive miniature">
+<div class="view"><canvas tabindex="0" aria-label="3D miniature. Arrow keys rotate, plus and minus zoom, and 1 through 5 choose stops."></canvas><div class="pins" aria-label="Landmark markers"></div><div class="chip" id="chip">◆ ILLUSTRATED MINIATURE</div><div id="fallback" class="fallback" hidden>Use the numbered stops to explore the guide.</div><noscript><p style="padding:4rem 1rem">Enable JavaScript for the miniature. Visit <a href="https://webpdt.kedah.gov.my/lokasi-pelancongan-2/">the Kedah visitor directory</a> for local attractions.</p></noscript></div>
+<div class="toolrow"><button id="overview">⌂ Overview</button><button id="rotate" aria-label="Rotate view">↻ Rotate</button><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="light" aria-pressed="false">◐ Dusk</button><span id="hint" class="hint">Drag to orbit · scroll or pinch to zoom</span></div></section>
+<aside class="panel"><div><div class="tag" id="guide">YOUR FIELD GUIDE</div><div class="key"><span id="k1">Town</span><span id="k2">Green space</span><span id="k3">Nearby trips</span></div></div><div class="stops" aria-label="Tour stops"></div>
+<div id="info" class="info" aria-live="polite"><div id="type" class="tag"></div><h2 id="place"></h2><p id="copy"></p><a id="map" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a><a id="source" target="_blank" rel="noopener noreferrer">Visitor source ↗</a></div>
+<div class="next"><button id="tour" aria-pressed="false">▶ Play tour</button><button id="prev" aria-label="Previous stop">←</button><button id="next" aria-label="Next stop">→</button></div>
+<details><summary id="about">About the miniature</summary><p id="note">Original illustrated scene, not to scale or for navigation. Use the Maps links for real locations. The mangroves and museum are nearby excursions, not part of the town centre.</p><p><a href="https://april-zhu.com/pocketcity">Creative reference: Pocket City ↗</a></p></details></aside></div>
+<footer class="foot" id="footer">An independent visitor guide. Check local opening hours and conditions before visiting.</footer></main>
+<script>
+const $=s=>document.querySelector(s), el=s=>document.getElementById(s);
+const places=[
+{p:[12,11,15],name:'Menara Jam Besar',e:'01 · OLD TOWN · JALAN IBRAHIM',b:'01 · BANDAR LAMA · JALAN IBRAHIM',en:'Start at Sungai Petani’s historic kilometre zero. The 1936 clock tower marks Jalan Ibrahim and makes a natural meeting point before a walk through the old town.',ms:'Mulakan di kilometer sifar Sungai Petani. Menara jam dari tahun 1936 ini menjadi mercu tanda Jalan Ibrahim dan tempat bertemu sebelum berjalan-jalan di bandar lama.',q:'Menara Jam Besar Sungai Petani Kedah',s:'https://pbt.kedah.gov.my/wp-content/uploads/2024/09/KEDAH-TOURISM-DIRECTORY.pdf#page=22'},
+{p:[30,5,13],name:'Laman Seni',e:'02 · OLD TOWN · MURAL LANE',b:'02 · BANDAR LAMA · LORONG MURAL',en:'Look for colourful murals tucked into the old streets. Take a slow photo walk and look up at the shophouse façades between the painted walls.',ms:'Cari mural berwarna-warni di celah jalan bandar lama. Berjalan santai sambil mengambil gambar mural dan melihat rupa rumah kedai.',q:'Laman Seni Sungai Petani Kedah',s:'https://pbt.kedah.gov.my/wp-content/uploads/2024/09/KEDAH-TOURISM-DIRECTORY.pdf#page=19'},
+{p:[33,6,-23],name:'Taman Jubli Perak',e:'03 · SUNGAI PETANI · CITY PARK',b:'03 · SUNGAI PETANI · TAMAN BANDAR',en:'Trade street corners for a green break in the city. Add the park to a slower visit and leave time to linger under the trees.',ms:'Berehat seketika di taman bandar. Luangkan masa untuk berjalan santai dan berteduh di bawah pokok.',q:'Taman Jubli Perak Sungai Petani Kedah',s:'https://pbt.kedah.gov.my/index.php/rekreasi-mpsp/'},
+{p:[-31,6,14],name:'Jeti Semeling',e:'04 · NEARBY · MERBOK MANGROVES',b:'04 · DESTINASI BERDEKATAN · BAKAU MERBOK',en:'Head out of town towards the Merbok River. At Semeling, the landscape opens into a tidal river with mangrove-lined banks. Check access and local conditions before going.',ms:'Keluar dari bandar menuju Sungai Merbok. Di Semeling, lihat sungai pasang surut dengan tebing hutan bakau. Semak akses dan keadaan setempat sebelum berkunjung.',q:'Jeti Semeling Sungai Merbok Kedah',s:'https://www.malaysia.travel/explore/sungai-merbok'},
+{p:[-29,8,-24],name:'Muzium Lembah Bujang',e:'05 · NEARBY · MERBOK HERITAGE',b:'05 · DESTINASI BERDEKATAN · WARISAN MERBOK',en:'Continue to Merbok for the Lembah Bujang Archaeological Museum. Artefacts and reconstructed candi tell the story of ancient Kedah and its trading connections.',ms:'Teruskan ke Merbok dan kunjungi Muzium Arkeologi Lembah Bujang. Artifak serta candi yang dibina semula menceritakan sejarah Kedah Tua dan hubungan perdagangannya.',q:'Muzium Arkeologi Lembah Bujang Merbok Kedah',s:'https://www.jmm.gov.my/en/museum/lembah-bujang-archaeological-museum'}];
+let lang='en',index=0,dusk=false,play=false,timer,focus=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, canvas=$('canvas'),ctx=canvas.getContext('2d'), root=$('.view');
+let camera={yaw:-.56,pitch:.61,zoom:1,x:0,y:0,z:0}, goal={...camera}, dirty=true,w=0,h=0,dpr=1, last=0;
+const ctl=[],pins=[];
+places.forEach((p,i)=>{for(const [where,arr,c] of [[$('.stops'),ctl,''],[$('.pins'),pins,'pin']]){const b=document.createElement('button');b.className=c;b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label',p.name);b.title=p.name;b.onclick=()=>{stop();choose(i)};where.append(b);arr.push(b)}});
+function say(en,ms){return lang==='en'?en:ms}
+function txt(k,en,ms){el(k).textContent=say(en,ms)}
+function labels(){
+document.documentElement.lang=lang;el('lang').setAttribute('aria-label',say('Switch to Bahasa Melayu','Switch to English'));
+txt('brand','KUALA MUDA FIELD GUIDE','PANDUAN KUALA MUDA');txt('region','KEDAH, MALAYSIA · VISITOR EDITION','KEDAH, MALAYSIA · EDISI PELAWAT');txt('line1','A small city, a long story.','Bandar kecil, kisah panjang.');
+txt('line2','Start at the old clock tower. Follow the shophouses, then go beyond town to mangroves and ancient Kedah.','Bermula di menara jam lama, susuri rumah kedai, kemudian terokai hutan bakau dan sejarah Kedah Tua.');
+txt('chip','◆ ILLUSTRATED MINIATURE','◆ MINIATUR ILUSTRASI');txt('guide','YOUR FIELD GUIDE','PANDUAN LAWATAN');txt('k1','Town','Bandar');txt('k2','Green space','Ruang hijau');txt('k3','Nearby trips','Destinasi berdekatan');
+txt('overview','⌂ Overview','⌂ Pandangan luas');txt('rotate','↻ Rotate','↻ Putar');txt('light',dusk?'☀ Daylight':'◐ Dusk',dusk?'☀ Siang':'◐ Senja');txt('hint','Drag to orbit · scroll or pinch to zoom','Seret untuk putar · cubit untuk zum');
+txt('about','About the miniature','Tentang miniatur');txt('note','Original illustrated scene, not to scale or for navigation. Use the Maps links for real locations. The mangroves and museum are nearby excursions, not part of the town centre.','Ilustrasi asli, bukan mengikut skala atau untuk navigasi. Gunakan pautan peta untuk lokasi sebenar. Hutan bakau dan muzium terletak di luar pusat bandar.');
+txt('footer','An independent visitor guide. Check local opening hours and conditions before visiting.','Panduan pelawat bebas. Semak waktu operasi dan keadaan setempat sebelum berkunjung.');txt('fallback','Use the numbered stops to explore the guide.','Pilih hentian bernombor untuk meneroka panduan.');txt('map','Open in Maps ↗','Buka peta ↗');txt('source','Visitor source ↗','Sumber pelawat ↗');
+txt('tour',play?'■ Stop tour':'▶ Play tour',play?'■ Henti lawatan':'▶ Mula lawatan');el('tour').setAttribute('aria-pressed',String(play));}
+function article(){let p=places[index];el('place').textContent=p.name;el('copy').textContent=say(p.en,p.ms);el('type').textContent=say(p.e,p.b);el('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);el('source').href=p.s;
+for (const list of [ctl,pins])list.forEach((e,i)=>e.setAttribute('aria-pressed',String(i===index)));}
+function choose(i){index=(i+places.length)%places.length;let [x,y,z]=places[index].p;goal.x=x;goal.y=y*.35;goal.z=z;goal.zoom=w<500?1.65:1.9;focus=true;dirty=true;article();}
+function overview(){stop();focus=false;Object.assign(goal,{yaw:-.56,pitch:.61,zoom:1,x:0,y:0,z:0});dirty=true;}
+function stop(){play=false;clearInterval(timer);labels();}
+el('overview').onclick=overview;el('next').onclick=()=>{stop();choose(index+1)};el('prev').onclick=()=>{stop();choose(index-1)};el('tour').onclick=()=>{if(play){stop();return}play=true;choose(0);labels();timer=setInterval(()=>{if(index===places.length-1)stop();else choose(index+1)},5200)};
+el('lang').onclick=()=>{lang=lang==='en'?'ms':'en';labels();article()};
+el('light').onclick=()=>{dusk=!dusk;el('light').setAttribute('aria-pressed',String(dusk));dirty=true;labels()};
+el('rotate').onclick=()=>{goal.yaw+=Math.PI/4;dirty=true};function zoom(f){goal.zoom=Math.max(.68,Math.min(4.2,goal.zoom*f));dirty=true};
+el('out').onclick=()=>zoom(.82);el('in').onclick=()=>zoom(1.21);
+labels();article();
+if(!ctx){el('fallback').hidden=false;for(const id of ['overview','rotate','out','in','light'])el(id).disabled=true;}else{
+const scene=[];let seed=41;
+const rand=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+const pick=a=>a[Math.floor(rand()*a.length)];
+function face(v,c,k=1,lit=false){scene.push({v,c,k,lit})}
+function box(x,y,z,w,h,d,c,lit=false){
+ const X=x+w,Y=y+h,Z=z+d;
+ face([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],c,1,lit);
+ face([[X,y,z],[x,y,z],[x,Y,z],[X,Y,z]],c,.73,lit);
+ face([[X,y,Z],[X,y,z],[X,Y,z],[X,Y,Z]],c,.83,lit);
+ face([[x,y,z],[x,y,Z],[x,Y,Z],[x,Y,z]],c,.90,lit);
+ face([[x,Y,Z],[X,Y,Z],[X,Y,z],[x,Y,z]],c,1.12,lit);
+}
+function disk(x,y,z,r,c,plane='xz',n=14,lit=false){let v=Array.from({length:n},(_,i)=>{let t=i/n*Math.PI*2,u=Math.cos(t)*r,b=Math.sin(t)*r;return plane==='xz'?[x+u,y,z+b]:[x+u,y+b,z]});if(plane==='xz')v.reverse();face(v,c,1,lit)}
+function peak(x,y,z,w,d,h,c,hip=.28){const X=x+w,Z=z+d,m=z+d/2,a=x+w*hip,b=X-w*hip,H=y+h;
+face([[x,y,Z],[X,y,Z],[b,H,m],[a,H,m]],c,1);
+face([[X,y,z],[x,y,z],[a,H,m],[b,H,m]],c,.76);
+face([[x,y,z],[x,y,Z],[a,H,m]],c,.88);
+face([[X,y,Z],[X,y,z],[b,H,m]],c,.82);
+}
+function tree(x,z,s=1,palm=false){box(x-.19*s,.15,z-.19*s,.38*s,2.1*s,.38*s,'#8e6244');
+let n=palm?7:5;for(let i=0;i<n;i++){let t=i/n*6.283,r=palm?1.3:.62,j=x+Math.cos(t)*r*s,k=z+Math.sin(t)*r*s;let a=palm?.55:.79;box(j-a*s,1.6*s+(i%3)*.25*s,k-a*s,2*a*s,(palm?.35:.85)*s,2*a*s,pick(['#66824d','#81a05d','#547752','#a6aa62']));}
+if(!palm)box(x-.63*s,2.65*s,z-.57*s,1.26*s,.75*s,1.14*s,'#799757');}
+function ribbon(points,width,y,c){for(let i=0;i<points.length-1;i++){let [a,b]=points[i],[x,z]=points[i+1],m=Math.hypot(x-a,z-b),u=(z-b)/m*width/2,v=-(x-a)/m*width/2;face([[a+u,y,b+v],[x+u,y,z+v],[x-u,y,z-v],[a-u,y,b-v]],c);face([[a-u,y,b-v],[x-u,y,z-v],[x+u,y,z+v],[a+u,y,b+v]],c);}}
+box(-49,-5,-39,98,3,78,'#7e5844');box(-49,-2,-39,98,2,78,'#a89763');
+box(-48,0,-38,96,.24,76,'#a9a572');
+box(-7,.25,-32,52,.15,65,'#d4b98a');box(24,.43,-33,20,.12,22,'#a8b880');
+for(let j=0;j<4;j++)for(let i=0;i<8;i++){box(-45+i*3.6,.29,-37+j*3.6,3.25,.08,3.25,(i+j)%2?'#76874c':'#9ba15b')}
+for(let i=0;i<17;i++){let x=-44+i*5.4;box(x,.28,35,2.1,.08,.16,'#a89667');box(x,.28,-36.1,2.1,.08,.16,'#a89667');}
+const water=[[-50,22],[-43,21],[-35,24],[-26,26],[-20,23],[-16,14],[-18,6],[-24,0],[-30,-4],[-42,-5],[-48,-9]];
+/* Make the river a continuous polygon using an expanded turn-aware strip. */
+function river(pts,width,y,c){let sides=pts.map(([x,z],i)=>{let a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1]);return [x,z,(b[1]-a[1])/d*width/2,(a[0]-b[0])/d*width/2]});for(let i=1;i<sides.length;i++){let [x,z,u,v]=sides[i-1],[X,Z,U,V]=sides[i];face([[x+u,y,z+v],[X+U,y,Z+V],[X-U,y,Z-V],[x-u,y,z-v]],c);face([[x-u,y,z-v],[X-U,y,Z-V],[X+U,y,Z+V],[x+u,y,z+v]],c)}}
+river(water,12,.32,'#679694');river(water,9.7,.37,'#46848a');
+for(let i=0;i<28;i++){let k=Math.floor(rand()*water.length),[x,z]=water[k],off=(rand()-.5)*2.6;x+=off;z+=(rand()-.5)*2.4;if(x>-47&&x<-17)box(x,.4,z,.6+rand()*1.3,.024,.055,'#92b7a5')}
+for(let i=0;i<39;i++){const [x,z]=water[Math.min(water.length-2,Math.floor(rand()*water.length))];let a=x+(rand()-.5)*5,b=z+(rand()>.5?1:-1)*(6+rand()*2);if(a>-47&&a<-11&&Math.abs(b)<36&&!(Math.abs(a+30)<8&&b< -13))tree(a,b,.65+rand()*.65);}
+box(-35,.49,12,9,.27,2.8,'#a97755');for(let j=0;j<7;j++)box(-35+j*1.3,.63,12,.11,.23,2.8,'#785742');
+for(let i=0;i<4;i++)box(-34+i*2.4,.36,12,.22,1.25,.22,'#6c4c39');
+box(-32,.74,12,4.1,.25,2.8,'#dcb280');for(const x of [-32,-28.1])for(const z of [12,14.6])box(x,.8,z,.2,1.65,.2,'#8d5841');peak(-32.5,2.43,11.6,5.1,3.6,1.4,'#714e40');
+box(-35,.32,-31,14,.16,13,'#b6a376');for(let i=0;i<3;i++){let a=11-i*2;box(-30-a/2,.55+i*.46,-24-a*.36,a,.48,a*.72,'#ae6650');}
+box(-32.3,1.97,-25.7,4.6,1.65,3.4,'#b87657');for(let i=0;i<4;i++){let a=4.4-.78*i;box(-30-a/2,3.62+i*.43,-24-a*.36,a,.45,a*.72,'#985742');}
+box(-30.75,2,-22.25,1.5,1.32,.05,'#574131');for(const x of [-36,-25])tree(x,-29,1.05);
+ribbon([[-10,31],[-5,21],[0,12],[6,5],[12,-3],[19,-16],[25,-29]],6.4,.48,'#a9947a');
+ribbon([[0,14],[16,15],[29,17],[45,18]],5.5,.50,'#a9947a');ribbon([[5,-9],[20,-8],[43,-6]],4.4,.50,'#a9947a');
+for(let i=0;i<24;i++){let z=-25+i*2.25,x=10-z*.55;disk(x,.53,z,.10,'#e9d9b7','xz',6)}
+const wall=['#edcf99','#e6ae83','#c1ad7c','#e5caa1','#b9c7a3','#d99a7f'];
+function shop(x,z,w,d,h,mural=false){let c=pick(wall);box(x,.52,z,w,h,d,c);box(x-.13,h+.28,z-.13,w+.26,.39,d+.26,'#b67b5a');peak(x-.11,h+.66,z-.1,w+.22,d+.2,.87,pick(['#a9634c','#9d644c','#9b6a52','#bb7558']),.14);
+for(let i=0;i<3;i++){let u=x+.34+i*(w-.5)/3;box(u,1.02,z+d+.017,.50,.93,.035,'#4f594d',true);box(u,2.34,z+d+.025,.48,.69,.037,'#6c7865',true)}
+box(x-.06,2.03,z+d-.04,w+.12,.18,.67,pick(['#3e756f','#ad5142','#d5a259']));
+if(mural)for(let i=0;i<8;i++){let a=x+.2+(i%4)*.62,b=.8+Math.floor(i/4)*1.2;face([[a,b,z+d+.074],[a+.6,b+.18,z+d+.074],[a+.54,b+1.02,z+d+.074],[a+.1,b+.76,z+d+.074]],pick(['#b64846','#d99051','#4b8d88','#e4bd61','#5a7569']));}}
+for(let i=0;i<6;i++){shop(15+i*4.8,4.9,4.35,4.9,3.6+rand()*.75,i===2||i===3||i===4);shop(15+i*4.8,21.8,4.32,5.8,3.55+rand()*.7);if(i<5)shop(-6+i*4.1,-21,3.8,5.3,3.25+rand()*.7);}
+for(let i=0;i<4;i++)shop(-13+i*3.7,-9.2,3.4,3.8,3.3+rand()*.7);
+for(let i=0;i<20;i++){let x=25+rand()*18,z=-32+rand()*19;if(z>-26&&z<-19&&x>29&&x<36)continue;tree(x,z,.73+rand()*.38,i%5===0)}
+ribbon([[25,-21],[31,-26],[39,-26],[42,-18],[32,-15],[25,-21]],.65,.61,'#e2cc9a');
+disk(33,.60,-22,4,'#8aa5a4','xz',18);disk(33,.625,-22,3.16,'#6d9b97','xz',18);box(33,.63,-22,.25,.64,.25,'#f8d2a9');
+for(const [x,z] of [[-2,22],[2,24],[7,22],[42,14],[45,15],[18,30],[10,-11],[-2,-30],[11,28]])tree(x,z,1,true);
+const tx=12,tz=15;
+box(tx-4,.54,tz-3.7,8,.18,7.4,'#e3c992');
+for(let i=0;i<4;i++){const m=3.35-i*.33;box(tx-m/2,.73+i*.24,tz-m/2,m,.24,m,'#c5a97b')}
+box(tx-1.23,1.69,tz-1.23,2.46,6.35,2.46,'#e2c9a2');
+for(const x of [-1.23,.98])for(const z of [-1.23,.98])box(tx+x,1.69,tz+z,.25,6.7,.25,'#f0dbc0');
+box(tx-1.5,6.32,tz-1.5,3,.34,3,'#f1d6ae');box(tx-1.43,8.15,tz-1.43,2.86,.37,2.86,'#dfc9a9');box(tx-1.10,8.52,tz-1.1,2.2,.34,2.2,'#bf9a74');
+peak(tx-1.28,8.86,tz-1.28,2.56,2.56,1.47,'#93664d',.44);box(tx-.058,10.23,tz-.058,.116,.50,.116,'#68534d');
+for(const z of [tz+1.246,tz-1.246]){disk(tx,7.41,z,.72,'#8a6d56','xy',18);disk(tx,7.41,z+(z>tz?.013:-.013),.60,'#faf1d7','xy',18,true);box(tx-.037,7.4,z-.023,.075,.36,.046,'#54483b');box(tx,7.36,z-.026,.30,.075,.052,'#54483b');}
+for(const x of [tx+1.249,tx-1.249]){let ring=Array.from({length:18},(_,i)=>[x,7.41+.65*Math.sin(i*6.283/18),tz+.65*Math.cos(i*6.283/18)]);face(ring,'#f9ebcb',.96,true);box(x-.026,7.4,tz-.035,.052,.35,.071,'#605240')}
+box(tx-.29,1.7,tz+1.239,.58,.99,.06,'#7e5c47');
+for(let i=0;i<10;i++){let z=32-i*5.7,x=z>10?-.3+(10-z)*.47:8-z*.49;box(x,.55,z,.12,2.08,.12,'#6a6450');box(x-.12,2.52,z-.12,.36,.29,.36,'#f5d598',true)}
+for(let i=0;i<9;i++){let z=31-i*4.4;box(-10,.48,z,.7,.11,.8,'#c8b389')}
+function project([x,y,z]){x-=camera.x;y-=camera.y;z-=camera.z;
+const c=Math.cos(camera.yaw),s=Math.sin(camera.yaw),u=x*c-z*s,v=x*s+z*c,k=Math.sin(camera.pitch),l=Math.cos(camera.pitch),scale=Math.min(w/117,h/87)*camera.zoom;
+return [w*.50+u*scale,h*.54+(v*k-y*l)*scale,v*l+y*k];}
+const cache=new Map();
+function shade(hex,k,lit){let key=hex+k+'|'+lit+'|'+dusk;if(cache.has(key))return cache.get(key);let n=parseInt(hex.slice(1),16),rgb=[n>>16,(n>>8)&255,n&255];let cols=rgb.map((v,i)=>Math.min(255,Math.round(v*k*(dusk?(lit?[1.24,1.04,.67][i]:[.68,.72,.91][i]):1)+(dusk&&!lit?[6,11,17][i]:0))));let a='rgb('+cols.join(',')+')';cache.set(key,a);return a;}
+function path(a){ctx.beginPath();ctx.moveTo(a[0][0],a[0][1]);for(let i=1;i<a.length;i++)ctx.lineTo(a[i][0],a[i][1]);ctx.closePath()}
+function draw(now){if(!w||!h)return;let bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,dusk?'#273749':'#f8ead0');bg.addColorStop(1,dusk?'#4b484b':'#d9cba5');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ctx.strokeStyle=dusk?'#78819036':'#998b6839';ctx.lineWidth=1;for(let i=15;i<w;i+=15)for(let j=15;j<h;j+=15){ctx.beginPath();ctx.moveTo(i,j);ctx.lineTo(i+.65,j+.65);ctx.stroke()}
+ctx.save();ctx.shadowBlur=20;ctx.shadowColor='#24231650';ctx.shadowOffsetY=12;path([[-49,-4,-39],[49,-4,-39],[49,-4,39],[-49,-4,39]].map(project));ctx.fillStyle=dusk?'#263940':'#9c8f70';ctx.fill();ctx.restore();
+let oldLen=scene.length;
+const road=[[-8,30],[-4,22],[.7,15],[6,7],[13,-3],[22,-19],[25,-29]];
+function along(a,t){let v=(a.length-1)*((t+1)%1),i=Math.floor(v),f=v-i;return a[i].map((p,k)=>p+(a[i+1][k]-p)*f)}
+for(let i=0;i<3;i++){let [x,z]=along(road,(reduced?0:now/25000)+i*.31);box(x-.52,.55,z-.72,1.04,.46,1.43,['#d87753','#f3c47c','#547c79'][i]);box(x-.42,1.01,z-.45,.84,.27,.86,'#e1c4a6');}
+let [bx,bz]=along(water.slice(1,-1),(reduced?0:now/38000)+.19);box(bx-1.25,.42,bz-.39,2.5,.22,.78,'#9d5941');box(bx-.58,.65,bz-.34,1.16,.15,.64,'#f0bc73');
+for(let i=0;i<5;i++){let x=14+(reduced?i*5:(now/640+i*5)%25),z=13.60+(i%2)*1.17;box(x,.55,z,.21,.6,.22,['#b95d4d','#486e71','#f3ce7e'][i%3]);box(x-.005,1.15,z+.02,.22,.24,.19,'#d8a474');}
+const surfaces=[],base=[],ground=[];for(const f of scene){let a=f.v.map(project);
+let area=0;for(let i=0;i<a.length;i++){let b=a[(i+1)%a.length];area+=a[i][0]*b[1]-b[0]*a[i][1];}
+if(area>.0001&&f.v.length===4)continue;
+let depth=a.reduce((s,p)=>s+p[2],0)/a.length;const low=f.v.every(p=>p[1]<=.64),flat=f.v.every(p=>Math.abs(p[1]-f.v[0][1])<.0001); (f.v.some(p=>p[1]<0)?base:low&&flat?ground:surfaces).push([depth,a,f]);}
+base.sort((a,b)=>a[0]-b[0]);ground.sort((a,b)=>a[2].v[0][1]-b[2].v[0][1]);surfaces.sort((a,b)=>a[0]-b[0]);for(const [,a,f] of [...base,...ground,...surfaces]){path(a);ctx.fillStyle=shade(f.c,f.k,f.lit);ctx.fill();}
+scene.length=oldLen;
+for(let i=0;i<places.length;i++){let [x,y]=project(places[i].p);const on=x>22&&x<w-22&&y>51&&y<h-14;pins[i].hidden=!on;pins[i].style.left=x+'px';pins[i].style.top=y+'px';}
+}
+function resize(){let b=root.getBoundingClientRect();w=b.width;h=b.height;dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;}
+new ResizeObserver(resize).observe(root);resize();
+function frame(now){let animate=false;if(now-last>=27||dirty){for(const k in goal){const d=goal[k]-camera[k];if(Math.abs(d)>.0002){camera[k]+=d*(reduced?1:.13);animate=true}else camera[k]=goal[k];}if(dirty||animate||(!reduced&&!document.hidden)){draw(now);last=now;}dirty=false;}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const pointers=new Map();
+canvas.onpointerdown=e=>{if(e.button>0)return;canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);};
+canvas.onpointermove=e=>{let p=pointers.get(e.pointerId);if(!p)return;const q=[e.clientX,e.clientY];if(pointers.size===2){let other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];let a=Math.hypot(p[0]-other[0],p[1]-other[1]),b=Math.hypot(q[0]-other[0],q[1]-other[1]);if(a>12&&b>12)zoom(b/a);}else{goal.yaw-=(q[0]-p[0])*.009;goal.pitch=Math.max(.25,Math.min(1.29,goal.pitch+(q[1]-p[1])*.008));dirty=true;}pointers.set(e.pointerId,q);};
+for(const e of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(e,e=>pointers.delete(e.pointerId));
+canvas.addEventListener('wheel',e=>{if(document.activeElement!==canvas&&!e.ctrlKey)return;e.preventDefault();zoom(Math.exp(-e.deltaY*.002));},{passive:false});
+canvas.onkeydown=e=>{let k=e.key;if(/^[1-5]$/.test(k)){stop();choose(Number(k)-1);}else if(k==='ArrowLeft'||k==='ArrowRight'){goal.yaw+=(k==='ArrowLeft'?-1:1)*.19;dirty=true;}else if(k==='ArrowUp'||k==='ArrowDown'){goal.pitch=Math.max(.25,Math.min(1.29,goal.pitch+(k==='ArrowUp'?1:-1)*.10));dirty=true;}else if(k==='+'||k==='=')zoom(1.18);else if(k==='-')zoom(.85);else if(k==='Home')overview();else return;e.preventDefault();};
+}
+</script></body></html>
