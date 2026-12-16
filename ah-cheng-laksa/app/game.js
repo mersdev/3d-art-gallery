@@ -1,5 +1,5 @@
 import * as T from '../vendor/three.module.js'
-import {buildScenery,explorerHeight,explorerSole,makeExplorer,makeFarmCow,makeMarker,roadWidth} from './scenery.js'
+import {buildScenery,explorerHeight,explorerSole,makeExplorer,makeFarmCow,makeMarker,roadWidth,landmarkHeights} from './scenery.js?v=real-city-1'
 import {distance,makeNavigation} from './navigation.js'
 import {withLandmarkLayouts,worldPoint} from './landmark-layouts.js'
 import {createStory} from './story.js'
@@ -160,16 +160,21 @@ async function main(){
   const map=withLandmarkLayouts(await response.json())
   const {landmarks}=map
   const nav=makeNavigation(map)
-  const renderer=new T.WebGLRenderer({canvas:$('world'),antialias:true})
+  const touchProfile=matchMedia('(pointer: coarse), (max-width: 680px)').matches
+  const renderer=new T.WebGLRenderer({canvas:$('world'),antialias:!touchProfile,powerPreference:'high-performance'})
+  renderer.outputColorSpace=T.SRGBColorSpace
+  renderer.toneMapping=T.ACESFilmicToneMapping
+  renderer.toneMappingExposure=1.14
   renderer.shadowMap.enabled=true
+  renderer.shadowMap.type=T.PCFSoftShadowMap
   renderer.shadowMap.autoUpdate=false
   const scene=new T.Scene()
-  const sky=0xa7d5e3
+  const sky=0x9bc7da
   scene.background=new T.Color(sky)
-  scene.fog=new T.Fog(sky,130,740)
-  scene.add(new T.HemisphereLight(0xfff7e7,0xa2aa8c,1.65))
-  scene.add(new T.AmbientLight(0xfffcf4,.30))
-  const sun=new T.DirectionalLight(0xffe5c3,2.1)
+  scene.fog=new T.Fog(sky,190,850)
+  scene.add(new T.HemisphereLight(0xf1f8ff,0xc7b399,1.65))
+  scene.add(new T.AmbientLight(0xfff8e9,.19))
+  const sun=new T.DirectionalLight(0xffe9d3,2.65)
   sun.castShadow=true
   sun.shadow.mapSize.set(1024,1024)
   Object.assign(sun.shadow.camera,{left:-105,right:105,top:105,bottom:-105,far:420})
@@ -184,14 +189,49 @@ async function main(){
     const {marker}=makeMarker(scene)
     marker.position.set(lm.spot[0],nav.groundHeight(lm.spot),lm.spot[1])
   }
-  const camera=new T.PerspectiveCamera(59,1,.07,1350)
+  const camera=new T.PerspectiveCamera(59,1,.10,1480)
   const tower=landmarks.find(lm=>lm.kind==='tower').site
   const player=worldPoint(tower,tower.doorX,tower.photo+12), region=1.45
   let eye=nav.groundHeight(player)+explorerHeight-.08
   let yaw=tower.angle+Math.PI, pitch=.035, guided, path=[], active, focus, nextStop, saving=false, cameraOpen=false
   let rideYaw=yaw, walkYaw=yaw, alignWalkToView=false, followWalk=false
   explorer.rotation.y=walkYaw
-  let w=0,h=0,dirtyMap=true,lastHudState
+  let w=0,h=0,dirtyMap=true,lastHudState,renderAgain=true;
+  let orbiting=true,orbitAngle=.38,orbitElevation=.46,orbitZoom=1,streetZoom=1;
+  const shortNames=['Menara Alor Setar','Masjid Zahir','Balai Besar','Pekan Rabu','Mahathir’s Birthplace'];
+  const destinationButtons=landmarks.map((lm,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label','Ride to '+shortNames[i]);
+    const n=document.createElement('span'),name=document.createElement('span');
+    n.setAttribute('aria-hidden','true');n.textContent=String(i+1);name.textContent=shortNames[i];b.append(n,name);
+    b.onclick=()=>select(lm);
+    $('destination-buttons').append(b);
+    return b;
+  });
+  function zoomRange(){return orbiting?[.65,1.85]:[.82,1.48]}
+  function syncView(){
+    $('game').classList.toggle('lookout-mode',orbiting);
+    const b=$('look-toggle'),label=orbiting?'Walk view':'Landmark view';
+    b.textContent=label;b.setAttribute('aria-label',orbiting?'Switch to walk view':'Switch to landmark view');b.removeAttribute('aria-pressed');
+    $('look-label').textContent=orbiting?'Landmark view':guided?'On a cow ride':'Street view';
+    const [lo,hi]=zoomRange(),amount=orbiting?orbitZoom:streetZoom;
+    $('view-minus').disabled=amount<=lo+.02;$('view-plus').disabled=amount>=hi-.02;
+  }
+  function setLookout(value){
+    if(orbiting===value)return;
+    orbiting=value;renderAgain=true;
+    if(orbiting){orbitAngle=.38;orbitElevation=.46;orbitZoom=1}
+    syncView();
+  }
+  function magnify(factor){
+    const [lo,hi]=zoomRange();
+    if(orbiting)orbitZoom=Math.max(lo,Math.min(hi,orbitZoom*factor));
+    else streetZoom=Math.max(lo,Math.min(hi,streetZoom*factor));
+    renderAgain=true;syncView();
+  }
+  $('look-toggle').onclick=()=>setLookout(!orbiting);
+  $('view-plus').onclick=()=>magnify(1.2);$('view-minus').onclick=()=>magnify(1/1.2);
+  syncView();
   const shutter=$('shutter')
   const guide=$('guide')
   const openCamera=$('open-camera'), closeCamera=$('close-camera'), postcardChoice=$('postcard-choice')
@@ -491,8 +531,22 @@ async function main(){
     updateCameraControls()
   }).catch(()=>say('Couldn’t load your passport. Try reloading this page.',5600))
 
+  const warmedPostcards=new Set()
+  function warmPostcard(landmark){
+    const network=navigator.connection
+    if(network?.saveData||/2g/.test(network?.effectiveType||''))return
+    const options=landmarkCards.get(landmark.id)||[]
+    const card=options.find(x=>x.id===photos.get(landmark.id)?.card)||options[0]
+    if(!card||warmedPostcards.has(card.id))return
+    warmedPostcards.add(card.id)
+    const img=new Image()
+    img.decoding='async'
+    img.src=postcardUrl(card)
+    img.onerror=()=>warmedPostcards.delete(card.id)
+  }
   function select(landmark) {
     if(saving) return
+    setLookout(false)
     if(distance(player,landmark.spot)<=region){
       startCamera(landmark)
       syncHud()
@@ -507,6 +561,7 @@ async function main(){
     followWalk=false
     if(!guided){rideYaw=yaw;pitch=.035}
     guided=landmark
+    warmPostcard(landmark)
     path=next
     dirtyMap=true
     syncHud()
@@ -521,6 +576,7 @@ async function main(){
     stopGuide()
     followWalk=false
     active=landmark
+    setLookout(false)
     pressed.clear()
     releaseStick()
     cameraOpen=true
@@ -550,7 +606,10 @@ async function main(){
     guide.setAttribute('aria-label',guided?'Dismount and cancel the ride':`Guide me to ${postcardLandmark(focus)}`)
     openCamera.hidden=!active||cameraOpen||!!guided
     openCamera.textContent=done?'Retake photo':'Open camera'
-    $('camera-controls').hidden=!cameraOpen
+    cameraControls.hidden=!cameraOpen
+    if(cameraOpen&&!cameraControls.open)cameraControls.showModal()
+    if(!cameraOpen&&cameraControls.open)cameraControls.close()
+    syncView()
     if(cameraOpen && pickerLandmark!==active.id){
       showPicker(active)
       postcardChoice.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
@@ -564,6 +623,9 @@ async function main(){
     $('game').classList.toggle('ride-mode',!!guided)
     for(const [i,lm] of landmarks.entries()){
       minimap.pins[i].setAttribute('aria-pressed',String(guided===lm))
+      const stop=destinationButtons[i];
+      stop.classList.toggle('done',photos.has(lm.id));
+      stop.setAttribute('aria-pressed',String(guided===lm));
     }
   }
 
@@ -578,6 +640,7 @@ async function main(){
     if(cameraOpen) return
     if((!moves[event.code]&&!turns[event.code]) || paused() || event.altKey || event.metaKey || event.ctrlKey) return
     event.preventDefault()
+    if(moves[event.code])setLookout(false)
     pressed.add(event.code)
     if(guided){stopGuide();syncHud()}
   })
@@ -597,7 +660,7 @@ async function main(){
     const strength=Math.max(1,Math.hypot(x,z))
     stick=[x/strength,z/strength]
     $('stick').style.transform=`translate(${stick[0]*radius}px,${stick[1]*radius}px)`
-    if(guided && Math.hypot(...stick)>.13){stopGuide();syncHud()}
+    if(Math.hypot(...stick)>.13){setLookout(false);if(guided){stopGuide();syncHud()}}
   }
   joystick.onpointerdown=event=>{
     if (pointer!==null) return
@@ -610,31 +673,53 @@ async function main(){
     joystick.addEventListener(type,event=>{if(event.pointerId===pointer) releaseStick()})
   window.addEventListener('blur',()=>{pressed.clear();releaseStick()})
   const world=$('world')
-  let lookPointer=null, lookX=0, lookY=0
+
+  let lookPointer=null,lastGap=0;
+  const pointers=new Map();
   function turnView(amount){
-    yaw+=amount
-    if(amount) alignWalkToView=true
-    followWalk=false
-    dirtyMap=true
+    if(orbiting){orbitAngle+=amount;renderAgain=true;return;}
+    yaw+=amount;
+    if(amount)alignWalkToView=true;
+    followWalk=false;dirtyMap=true;renderAgain=true;
   }
+  const dist=()=>{const [a,b]=[...pointers.values()];return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;};
   world.onpointerdown=event=>{
-    if(cameraOpen||lookPointer!==null||event.button!==0) return
-    lookPointer=event.pointerId
-    lookX=event.clientX
-    lookY=event.clientY
-    world.setPointerCapture(lookPointer)
-  }
+    if(cameraOpen||paused()||event.button!==0)return;
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,type:event.pointerType});
+    if(lookPointer===null)lookPointer=event.pointerId;
+    if(pointers.size>=2)lastGap=dist();
+    try{world.setPointerCapture(event.pointerId)}catch{}
+  };
   world.onpointermove=event=>{
-    if(event.pointerId!==lookPointer) return
-    turnView(-(event.clientX-lookX)*.006)
-    pitch=Math.max(-1.15,Math.min(1.15,pitch-(event.clientY-lookY)*.006))
-    lookX=event.clientX
-    lookY=event.clientY
+    const p=pointers.get(event.pointerId);if(!p)return;
+    const dx=event.clientX-p.x,dy=event.clientY-p.y;
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,type:p.type});
+    if(pointers.size>=2){
+      const gap=dist();if(gap>10&&lastGap>10)magnify(gap/lastGap);
+      lastGap=gap;return;
+    }
+    if(p.type==='touch'&&Math.abs(dx)<Math.abs(dy)*.6)return;
+    turnView(-dx*.007);
+    if(p.type!=='touch'){
+      if(orbiting)orbitElevation=Math.max(.14,Math.min(.84,orbitElevation-dy*.004));
+      else pitch=Math.max(-1.15,Math.min(1.15,pitch-dy*.006));
+    }
+    renderAgain=true;
+  };
+  function endLook(event){
+     pointers.delete(event.pointerId);
+     lookPointer=pointers.keys().next().value??null;lastGap=0;
   }
-  world.onlostpointercapture=()=>{lookPointer=null}
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(name,endLook);
+  document.addEventListener('visibilitychange',()=>{
+     if(document.hidden){pointers.clear();lookPointer=null;lastGap=0;pressed.clear();releaseStick()}
+     renderAgain=true;
+  });
+
   guide.onclick=()=>{if(guided){stopGuide();syncHud()}else if(focus) select(focus)}
   openCamera.onclick=()=>{if(active) select(active)}
   closeCamera.onclick=()=>{if(!saving){cameraOpen=false;syncHud();openCamera.focus()}}
+  cameraControls.addEventListener('cancel',event=>{event.preventDefault();closeCamera.click()})
   for(const [button,dialog] of [[$('passport-toggle'),passport],[$('guide-toggle'),quickGuide],[$('campaign-toggle'),campaign],[$('voucher-toggle'),voucherDialog]]){
     button.onclick=()=>{
       pressed.clear()
@@ -649,7 +734,6 @@ async function main(){
       passport.showModal()
     }
   }
-  const guideSeenKey='pakat-mai-guide-seen'
 
   shutter.onclick=async()=>{
     if(!cameraOpen||!active||!readyCard||!archiveIds||saving||distance(player,active.spot)>region) return
@@ -749,6 +833,18 @@ async function main(){
   }
 
   function cameraPose(seconds=0){
+    if(orbiting){
+      const lm=focus||landmarks[0],height=landmarkHeights[lm.kind],angle=lm.site.angle+orbitAngle;
+      const radius=Math.max(31,lm.site.width*1.62,height*(lm.kind==='tower'?1.66:1.81))/orbitZoom;
+      const aimHeight=height*(lm.kind==='tower'?.44:.38);
+      const x=lm.center[0]+radius*Math.cos(orbitElevation)*Math.sin(angle);
+      const z=lm.center[1]+radius*Math.cos(orbitElevation)*Math.cos(angle);
+      camera.position.set(x,Math.max(8,aimHeight+radius*Math.sin(orbitElevation)*.56),z);
+      camera.lookAt(lm.center[0],aimHeight,lm.center[1]);
+      camera.fov=camera.aspect<1?61:49;camera.updateProjectionMatrix();
+      return;
+    }
+    camera.fov=(camera.aspect<.88?68:59)/streetZoom;camera.updateProjectionMatrix();
     const targetEye=nav.groundHeight(player)+explorerHeight-.08
     eye+=(targetEye-eye)*(1-Math.exp(-seconds*20))
     const x=Math.sin(yaw), z=Math.cos(yaw)
@@ -772,8 +868,9 @@ async function main(){
   cameraPose()
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   let shadowX=Infinity, shadowZ=Infinity
-  let rendered=false
+  let rendered=false,lastRender=0
   function tick(now){
+    if(document.hidden){previous=now;requestAnimationFrame(tick);return}
     const elapsed=(now-previous)/1000
     const seconds=Math.min(.28,elapsed)
     previous=now
@@ -781,7 +878,8 @@ async function main(){
     if(width!==w||height!==h){
       w=width
       h=height
-      renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
+      renderer.setPixelRatio(Math.min(devicePixelRatio,touchProfile?1.25:1.65))
+      renderAgain=true
       renderer.setSize(w,h,false)
       camera.aspect=w/Math.max(1,h)
       camera.fov=camera.aspect<.88?68:59
@@ -833,16 +931,14 @@ async function main(){
       sun.position.set(shadowX-94,155,shadowZ+83)
       renderer.shadowMap.needsUpdate=true
     }
-    renderer.render(scene,camera)
+    if((dirtyMap||renderAgain||!rendered||moving||moved>.001)&&(!touchProfile||now-lastRender>=24||!rendered)){
+      renderer.render(scene,camera)
+      lastRender=now;renderAgain=false
+    }
     if(dirtyMap){minimap.draw(player,yaw,path);dirtyMap=false}
     if(rendered && !loading.hidden){
       loading.hidden=true
-      let guideSeen
-      try{guideSeen=localStorage.getItem(guideSeenKey)}catch{}
-      if(!guideSeen && !paused()){
-        $('guide-toggle').click()
-        try{localStorage.setItem(guideSeenKey,'1')}catch{}
-      }
+
     }
     rendered=true
     requestAnimationFrame(tick)

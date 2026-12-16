@@ -7,11 +7,10 @@
   <title>Pakat Mai Alor Setar · Ah Cheng Laksa</title>
   <link rel="icon" href="asset/logo.png" type="image/png">
   <link rel="preload" href="asset/postcard-icons.png" as="image">
-  <link rel="stylesheet" href="app/style.css">
+  <link rel="stylesheet" href="app/style.css?v=real-city-1">
 </head>
 <body>
   <main id="game" aria-label="Pakat Mai Alor Setar photo walk">
-    <canvas id="world" aria-label="3D view of Alor Setar’s streets and landmarks"></canvas>
     <header class="masthead">
       <div class="brand">
         <img class="brand-seal" src="asset/logo.png" alt="Ah Cheng Laksa" width="768" height="768">
@@ -23,6 +22,21 @@
       </div>
     </header>
 
+    <section class="world-stage" id="world-stage" aria-label="Live 3D city">
+    <canvas id="world" aria-label="3D view of Alor Setar’s streets and landmarks"></canvas>
+      <div class="look-label"><strong id="look-label">Landmark view</strong><span>Illustrated Alor Setar</span></div>
+      <div class="view-tools" role="group" aria-label="Camera view controls">
+        <button id="look-toggle" class="view-button" type="button" aria-pressed="true">Walk view</button>
+        <button id="view-minus" class="view-button zoom" type="button" aria-label="Zoom out">−</button>
+        <button id="view-plus" class="view-button zoom" type="button" aria-label="Zoom in">+</button>
+      </div>
+    <div class="lower-controls">
+      <p id="keys"><kbd>W</kbd><kbd>S</kbd> Walk <kbd>A</kbd><kbd>D</kbd> Turn <span>Drag to look</span> / <kbd>Q</kbd><kbd>E</kbd></p>
+    </div>
+    <div id="joystick" aria-label="Walk and turn" role="group"><div id="stick"></div></div>
+      <p class="gesture-tip" id="gesture-tip">Drag to orbit · pinch or use + / −</p>
+    <div class="loading" id="loading"><img class="brand-seal" src="asset/logo.png" alt="Ah Cheng Laksa" width="768" height="768"><p>Getting the streets ready…</p></div>
+    </section>
     <section class="mission" aria-labelledby="mission-name">
       <div class="mission-copy">
         <p id="mission-label">Nearby landmark</p>
@@ -35,7 +49,7 @@
       </div>
     </section>
 
-    <section id="camera-controls" class="camera-controls" aria-label="Postcard camera" hidden>
+    <dialog id="camera-controls" class="camera-controls" aria-label="Postcard camera" hidden>
       <div class="viewfinder">
         <img id="postcard-preview" alt="" width="1600" height="1000" hidden>
         <p id="preview-status" role="status"></p>
@@ -46,22 +60,26 @@
         <button id="shutter" class="primary" type="button"><span class="camera-icon" aria-hidden="true"></span> Take Photo</button>
         <button id="close-camera" class="quiet" type="button" aria-label="Close camera">×</button>
       </div>
-    </section>
+    </dialog>
     <div id="flash" aria-hidden="true"></div>
 
-    <section class="map" aria-label="North-up minimap">
+    <section class="destination-tray" aria-labelledby="stops-title">
+      <div class="stops-row"><h2 id="stops-title">Landmarks</h2><span>Tap a stop to ride</span></div>
+      <div id="destination-buttons" class="destination-buttons"></div>
+      <details class="city-map-details" id="city-map-details">
+        <summary><span>City route map</span><span aria-hidden="true">↗</span></summary>
+        <section class="map" aria-label="North-up minimap">
       <div class="map-head"><span>City map</span><span class="north" aria-label="North">▲ N</span></div>
       <div id="map-face">
         <canvas id="mini" aria-hidden="true"></canvas>
         <div id="pins"></div>
       </div>
-      <div class="map-foot"><span>Tap a pin to ride</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+      <div class="map-foot"><span>Tap a pin to ride</span><span>North-up view</span></div>
+        </section>
+      </details>
+      <p class="world-credit">An illustrated photo walk · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
     </section>
 
-    <div class="lower-controls">
-      <p id="keys"><kbd>W</kbd><kbd>S</kbd> Walk <kbd>A</kbd><kbd>D</kbd> Turn <span>Drag to look</span> / <kbd>Q</kbd><kbd>E</kbd></p>
-    </div>
-    <div id="joystick" aria-label="Walk and turn" role="group"><div id="stick"></div></div>
     <p id="notice" role="status"></p>
     <aside id="coach" aria-label="Control tips" hidden>
       <div aria-live="polite" aria-atomic="true">
@@ -71,7 +89,6 @@
       <button id="coach-close" class="close" type="button" aria-label="Hide control tips">×</button>
     </aside>
 
-    <div class="loading" id="loading"><img class="brand-seal" src="asset/logo.png" alt="Ah Cheng Laksa" width="768" height="768"><p>Getting the streets ready…</p></div>
 
     <dialog id="passport" aria-labelledby="passport-title">
       <div class="dialog-head">
@@ -127,7 +144,7 @@
         <li><strong>Take a postcard</strong><p>At the gold marker, choose a postcard and tap Take Photo to earn a chop.</p></li>
         <li><strong>Complete your passport</strong><p>Open Passport to see your postcards. Collect five chops to share them and try claiming a voucher.</p></li>
       </ol>
-      <p class="guide-controls">Use W/S or ↑/↓ to walk and A/D or ←/→ to turn. The joystick works the same way. Drag the view to look around.</p>
+      <p class="guide-controls">Swipe the landmark view to orbit, or pinch to zoom. Switch to Walk view to use the joystick. On a keyboard, use W/S to walk and A/D to turn.</p>
       <div class="guide-actions">
         <button id="campaign-toggle" class="quiet" type="button">About the campaign</button>
         <button id="coach-start" class="primary" type="button" autofocus>Try the controls</button>
@@ -145,6 +162,6 @@
     </dialog>
   </main>
   <script src="data/postcards.js"></script>
-  <script type="module" src="app/game.js"></script>
+  <script type="module" src="app/game.js?v=real-city-1"></script>
 </body>
 </html>

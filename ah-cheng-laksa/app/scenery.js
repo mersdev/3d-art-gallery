@@ -69,6 +69,126 @@ export const landmarkHeights={tower:165.5,mosque:30,hall:21,market:22,house:12}
 export const explorerHeight=1.70
 export const explorerSole=.22
 
+
+const archTiles=new T.LatheGeometry([
+ new T.Vector2(1,0),new T.Vector2(1.03,.12),new T.Vector2(1.04,.25),new T.Vector2(.98,.44),
+ new T.Vector2(.84,.60),new T.Vector2(.62,.75),new T.Vector2(.35,.89),new T.Vector2(.12,.99),new T.Vector2(0,1.04)
+],26);
+function detailRod(parent,color,x,y,z,u,v,w,r=.06){
+ const delta=new T.Vector3(u-x,v-y,w-z),h=delta.length();
+ if(h<.01)return;
+ const item=disk(parent,color,(x+u)*.5,(y+v)*.5,(z+w)*.5,r,h);
+ item.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize());
+ return item;
+}
+function trimRoof(parent,x,y,z,width,rise,depth,fill,highlight){
+ // A second layer of standing seams and ridge trim; underside geometry remains separate.
+ for(let n=0;n<=Math.floor(depth/1.6);n++){
+   const Z=z-depth/2+.36+n*1.6;
+   for(const sign of [-1,1])detailRod(parent,fill,x,y+rise*.5,Z,x+sign*width/2,y-rise*.5,Z,.035);
+ }
+ for(const sign of [-1,1])box(parent,highlight,x+sign*width/2,y-rise*.5,z,.13,.16,depth+.35);
+ box(parent,highlight,x,y+rise*.5,z,.31,.24,depth+.5);
+}
+function bandPanels(parent,cx,y,cz,radius,count,width,height,colors,stud='#f0e5bb'){
+ for(let i=0;i<count;i++){
+   const t=i/count*Math.PI*2,x=Math.sin(t),z=Math.cos(t);
+   const cell=box(parent,colors[i%colors.length],cx+radius*x,y,cz+radius*z,width,height,.17);
+   cell.rotation.y=t;
+   if(i%2===0)box(parent,stud,cx+(radius+.10)*x,y-height*.37,cz+(radius+.10)*z,width*.98,.09,.11).rotation.y=t;
+ }
+}
+function detailLandmark(model,kind,site) {
+ const {width,front,back,floor,doorX,doorWidth}=site;
+ const sand=0xc9ad91, ivory=0xf0dcc5, shadow=0x9c8174, timber=0x5c4132, steel=0x636e6a;
+ if(kind==='tower'){
+   for(const [Y,R,H,color] of [[6.33,11.45,.26,0xab8f80],[53,4.15,.53,ivory],[71,4.36,.64,0xd3bba6],[77.95,12.7,.68,ivory],[82.85,14.25,.64,ivory],[88.1,16.16,.62,0xd3bba6],[95.0,16.32,.5,ivory],[104,16.85,.36,0xdad0c0],[112.5,7.0,.68,0x756863]]){
+     disk(model,color,0,Y,0,R,H);
+   }
+   bandPanels(model,0,91.55,0,15.15,30,2.85,5.8,[0x426370,0x65818c,0x8ea4ad,0x516f79,0x72909b]);
+   bandPanels(model,0,101.5,0,16.43,24,3.5,2.05,[0xdcc7aa,0xeedbbf,0xcebaa8]);
+   for(let i=0;i<3;i++){
+     const q=i*Math.PI*2/3,x=Math.sin(q),z=Math.cos(q);
+     detailRod(model,ivory,x*10,4,z*10,x*3.45,70,z*3.45,1.13);
+     detailRod(model,0xb3a29a,x*10.5,4,z*10.5,x*3.86,69,z*3.86,.18);
+   }
+   for(let n=122;n<163;n+=4.35)disk(model,n%2?0xf1e2d7:0xc86c4b,0,n,0,.89,.5);
+ }else if(kind==='mosque'){
+   for(const [x,z,r] of [[0,-3,10],[-15,-6,4],[15,-6,4],[-14,9,4],[14,9,4],[0,12,3.4]]){
+     const y=(r===10?14:12)+2;
+     disk(model,0xc3a48a,x,y+.17,z,r*1.055,.23);
+     disk(model,ivory,x,y-.65,z,r*1.049,.22);
+     bandPanels(model,x,y-.44,z,r*.983,r>5?20:12,r*.14,.52,[0x62716e,0x90938a,0x4c5f5e],ivory);
+     for(let j=0;j<(r>5?12:7);j++){
+       const φ=j*2*Math.PI/(r>5?12:7),a=Math.sin(φ),b=Math.cos(φ);
+       detailRod(model,0xb4a092,x+a*r*.94,y-.45,z+b*r*.94,x+a*r*.98,y+.22,z+b*r*.98,.053);
+     }
+   }
+   for(const z of [back-.23,front+.41]){
+     box(model,0xd5b499,0,8.55,z,width+.4,.17,.25);
+     box(model,ivory,0,9.77,z,width+.50,.26,.31);
+     for(let x=-20;x<=20;x+=2.15)box(model,0xb0937e,x,8.91,z,.55,.55,.23);
+   }
+   for(const x of [-21,21]){
+     for(const [y,r] of [[8.8,2.18],[14.4,2.23],[19.6,2.54],[21.1,2.25],[25.3,1.86]])disk(model,ivory,x,y,9,r,.28);
+     bandPanels(model,x,19.85,9,2.4,12,1.14,.42,[0x6e6a60,0x9a8574],ivory);
+   }
+ }else if(kind==='hall'){
+   trimRoof(model,0,10.2,1,40,6.2,34,0x84766d,0xbb9770);
+   trimRoof(model,0,13.8,0,29,6.0,23,0x997f73,0xba966c);
+   box(model,0x474b3d,0,8.72,site.porch+.12,38,.43,.41);
+   box(model,0xd9b06d,0,8.5,site.porch+.41,38,.11,.11);
+   for(const {x,z} of site.columns){
+      box(model,ivory,x,floor+.18,z,.63,.36,.61);
+      box(model,0xb28962,x,floor+.43,z,.49,.14,.51);
+      box(model,0xd4ab70,x,7.11,z,.46,.13,.46);
+   }
+   for(const x of [-15.3,-12.6,-10.9,-4.9,-2.6,2.6,11.05,13.3,15.8]){
+     if(site.stairs.some(y=>Math.abs(y-x)<2.6))continue;
+     box(model,timber,x,2.88,site.porch+.08,.14,1.39,.13);
+     box(model,0xb59569,x,3.1,site.porch+.21,1.25,.10,.12);
+   }
+ }else if(kind==='market'){
+   for(const a of [-1,1]){
+     const z=a*(front+.4);
+     box(model,0x967c64,0,14.25,z,width-.5,.25,.47);
+     box(model,0xe5d6be,0,7.68,z,width-1.4,.35,.51);
+     for(let i=-11;i<=11;i++){
+       const x=i*4.18,gap=Math.abs(x)<6.5;
+       if(!gap){
+         box(model,ivory,x,3.35,z,.34,5.62,.54);
+         box(model,i%3?0x677f7c:0x7a7468,x+1.31,2.66,z+ a*.14,1.72,3.85,.12);
+         box(model,shadow,x+1.31,4.64,z+a*.19,1.8,.10,.12);
+       }
+       box(model,ivory,x,16.75,z,1.04,.34,.32);
+     }
+   }
+   const panels=[0x4e7264,0x688d7d,0x7b9e8e,0x9aad95];
+   for(let i=-17;i<=17;i++){
+     for(const side of [-1,1])box(model,panels[(i+17)%panels.length],i*1.82,17.19,side*(front+.34),.32,1.54,.38);
+   }
+ }else{
+   trimRoof(model,0,7.45,-.15,13.3,4.55,22,0x77523a,0x957055);
+   trimRoof(model,0,6,8.62,12.65,2.16,6.1,0x775742,0x805843);
+   for(const side of [-1,1]){
+     for(let j=1;j<11;j++)box(model,0x8c6345,side*5.48,floor+.23+j*.31,(front+back)/2,.08,.027,front-back);
+     box(model,0x9e7959,side*(doorWidth/2+.49),floor+1.42,front+.28,.10,2.44,.14);
+     for(let j=0;j<8;j++)box(model,0x664638,side*3.48,floor+.72+j*.168,front+.41,1.61,.044,.046);
+   }
+   for(const x of [-4.7,0,4.7])for(const z of [-8,-2,5,10])box(model,0x9b9080,x,.14,z,.52,.28,.52);
+ }
+ // Paving relief and planters sit beside the apron, not on the walking line.
+ const outer=kind==='market'?12:Math.min(9,width*.43);
+ for(const x of [-outer,outer]){
+   const z=front+1.13;
+   if(kind!=='hall'&&kind!=='house'){
+      box(model,sand,x,.14,z,1.8,.28,1.06);
+      for(let j=-1;j<=1;j++)ball(model,j%2?0x748d53:0x63864e,x+j*.53,.51,z,.50,.48,.52);
+   }
+   for(let j=0;j<6;j++)box(model,0xe1ceaf,x+(j-2.5)*.39,.027,front+3.15,.377,.045,.78);
+ }
+}
+
 function landmark(parent,info,signs) {
   const {kind,site}=info
   const {width,back,front,porch,floor,height,doorX,doorWidth,doorHeight,apron,body}=site
@@ -142,14 +262,14 @@ function landmark(parent,info,signs) {
     for(const [cx,cz,r] of [[0,-3,10],[-15,-6,4],[15,-6,4],[-14,9,4],[14,9,4],[0,12,3.4]]){
       const base=r===10?14:12
       disk(model,white,cx,base,cz,r,4)
-      ball(model,iron,cx,base+2,cz,r,r*.9,r)
+      mesh(model,archTiles,0x344552,cx,base+1.9,cz,r,r*.99,r)
       disk(model,gold,cx,base+r,cz,.3,2)
     }
     for(const cx of [-21,21]){
       disk(model,white,cx,11,9,1.9,20)
       disk(model,cream,cx,20,9,3,1)
       disk(model,white,cx,23,9,1.65,6)
-      ball(model,iron,cx,27,9,2.1,2.1,2.1)
+      mesh(model,archTiles,0x354956,cx,26.9,9,2.1,2.45,2.1)
       cone(model,gold,cx,29.4,9,.85,2)
     }
     for(let i=-4;i<=4;i++){
@@ -221,12 +341,26 @@ function landmark(parent,info,signs) {
     sign(labels,'RUMAH KELAHIRAN',0,5.88,front+.42,7.4,.72)
   }
 
+  detailLandmark(model,kind,site)
   box(model,0xd5b791,apron.x,apron.height-.027,apron.z,apron.w,.062,apron.d)
   for(let z=site.exit+.45;z<site.photo+1;z+=.88) box(model,0xbda17d,apron.x,apron.height+.006,z,apron.w,.008,.022)
   for(const side of [-1,1]) box(model,cream,apron.x+side*(apron.w/2-.09),apron.height+.013,apron.z,.13,.025,apron.d)
 }
 
-const mergedMaterial=new T.MeshLambertMaterial({vertexColors:true})
+const mergedMaterial=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,metalness:.035})
+// Subtle object-space grit on nearby concrete/paving. No remote textures or heavy post-processing.
+mergedMaterial.onBeforeCompile=shader=>{
+ shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vGrainPoint;')
+   .replace('#include <begin_vertex>','#include <begin_vertex>\nvGrainPoint = position;')
+ shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vGrainPoint;\nfloat grainHash(vec3 s) { s=fract(s*.1031); s+=dot(s,s.yzx+33.33); return fract((s.x+s.y)*s.z); }')
+   .replace('#include <color_fragment>',`#include <color_fragment>
+      vec3 cell = vGrainPoint * 12.0;
+      float fade = 1.0 - smoothstep(.25,1.22,length(fwidth(cell)));
+      float large = grainHash(floor(vGrainPoint * 1.75));
+      float fine = grainHash(floor(cell));
+      diffuseColor.rgb *= .97 + large*.05 + (fine-.5)*fade*.105;
+   `)
+}
 
 function mergeStatic(group) {
   group.updateMatrixWorld(true)
@@ -383,7 +517,7 @@ export function buildScenery(scene,map,openGround) {
     const p=map.nodes[a],q=map.nodes[b]
     if(Math.hypot(q[0]-p[0],q[1]-p[1])<.15) continue
     line(staticWorld,bridge?0xd7bb8d:0xe8d9b3,p,q,width+2.1,bridge?.25:.08)
-    line(staticWorld,bridge?0xb29a7b:path?0xdcd0a7:0xa7a29a,p,q,width,bridge?.39:.20)
+    line(staticWorld,bridge?0xb29a7b:path?0xdcd0a7:0x888c88,p,q,width,bridge?.39:.20)
     if(bridge){
       const len=Math.hypot(q[0]-p[0],q[1]-p[1])
       const dx=(q[1]-p[1])/len*(width/2+.3),dz=(p[0]-q[0])/len*(width/2+.3)
@@ -401,7 +535,7 @@ export function buildScenery(scene,map,openGround) {
   for(const [width,points] of map.waters){
     for(let i=1;i<points.length;i++){
       line(staticWorld,0x91b888,points[i-1],points[i],width+3,.16)
-      line(staticWorld,width>25?0x68b9c4:0x72bfc1,points[i-1],points[i],width,.245)
+      line(staticWorld,width>25?0x548f94:0x639b9a,points[i-1],points[i],width,.245)
     }
   }
   const walls=[0xe3b78e,0xe4caa1,0xf2d8b5,0xdab79e,0xc2c7a3,0xe0cbab,0xf0d6c7,0xcdbbab]
