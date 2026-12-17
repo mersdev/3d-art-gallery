@@ -1,5 +1,5 @@
 // Teater kertas • Melaka. Motion, cut pieces and staging are drawn locally at play time.
-// The photographic plates in the journal are never used as a backdrop.
+// No illustrated backdrops are loaded: all scenery is drawn as paper layers.
 import {campaign} from './campaign.js';
 const TAU=Math.PI*2, {sin,cos,abs,min,max}=Math;
 const unit=v=>max(0,min(v,1)), mix=(a,b,f)=>a+(b-a)*f;
@@ -11,11 +11,10 @@ const $=id=>document.getElementById(id);
 const cast=['parameswara','orang-laut','merchant','merchant','orang-laut','alya','orang-laut','alya'];
 const tips=['Sentuh pelanduk','Tarik layar ke atas','Gerakkan pemberat ke kiri','Selak dari kiri ke kanan','Hantar ke kapal di kanan','Turunkan ke dalam peti','Tarik kapal ke kanan','Sentuh tanglung'];
 const vectors=[[0,0],[0,-103],[-63,0],[115,0],[145,4],[0,88],[164,0],[0,0]];
-const taglines=['Muara','Dermaga','Pasar','Istana','Utusan','Kota','Johor','Warisan'];
 const focuses=[[-51,2],[4,48],[18,0],[14,0],[8,8],[22,5],[10,23],[0,15]];
-export function makeTheatre(imgs,quiet,exit){
+export function makeTheatre(imgs,quiet,events){
  const panel=$('cinema'),stage=$('film'),ink=stage.getContext('2d',{alpha:false});
- let c=ink,W,H,D,s,ox,oy,i=0,shot,at=0,t=0,wait=false,end=false,paused=false,go=false,drag=null,u=0,held=null,elapsed=0,zoom=1,brightness=1,lastCaption='',tx=0,ty=0,last=-1,grain;
+ let c=ink,W,H,D,s,ox,oy,i=0,shot,at=0,t=0,wait=false,end=false,paused=false,go=false,drag=null,u=0,elapsed=0,zoom=1,brightness=1,lastCaption='',tx=0,ty=0,last=-1,grain;
  let horizon,settlement,frame=-1,night=0,release=0;
  const group=(x,y,f,k=1,a=0,ky=k)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(k,ky);f();c.restore()};
  function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
@@ -436,7 +435,7 @@ export function makeTheatre(imgs,quiet,exit){
   $('era').textContent=(i+1)+' / 8 · '+shot.era+' · '+shot.tag;
   $('actTitle').textContent=shot.title;
   $('perform').textContent=shot.action;
-  $('advance').textContent=i===7?'Tamat · Peta':'Ke '+taglines[i+1]+'  →';
+  $('advance').textContent=i===7?'Tamat · Lihat babak':'Seterusnya →';
   $('gesture').textContent=tips[i];
   if(!panel.open)panel.showModal();
   panel.focus();setPhase('before');caption(shot.before[0]);fit();
@@ -452,7 +451,7 @@ export function makeTheatre(imgs,quiet,exit){
   if(W!==stage.clientWidth||H!==stage.clientHeight)fit();
   if(frame>=0&&ms-frame<31)return true;
   const dt=last<0?0:min(.15,(ms-last)/1000);frame=last=ms;
-  if(paused||document.hidden)return true;
+  if(paused||document.hidden||events.overlay())return true;
   if(!quiet)t+=dt;
   if(!go){
    if(!wait)at=min(7.85,at+dt);
@@ -461,25 +460,25 @@ export function makeTheatre(imgs,quiet,exit){
   }else{
    elapsed=min(8.5,elapsed+dt);
    if(elapsed>=4.13)caption(shot.after[1]);
-   if(elapsed>=8.5&&!end){end=true;setPhase('done');$('advance').focus({preventScroll:true});exit(i,'seen')}
+   if(elapsed>=8.5&&!end){end=true;setPhase('done');$('advance').focus({preventScroll:true});events.seen(i)}
   }
   painted();return true
  }
  function skip(){
   paused=false;
   if(wait){act();return}
-  if(end){finish('next');return}
+  if(end){next();return}
   if(go)elapsed=8.5;else at=7.85;
   frame=-1;frameTick(performance.now());$('pause').textContent='Jeda'
  }
- function finish(kind){drag=null;panel.close();exit(i,kind)}
+ function next(){if(i===campaign.length-1)events.chapters(i);else begin(i+1)}
  $('jump').onclick=skip;$('perform').onclick=act;
  $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Sambung':'Jeda'};
- $('roam').onclick=()=>finish('walk');$('book').onclick=()=>finish('journal');
- $('repeat').onclick=()=>begin(i);$('advance').onclick=()=>finish('next');
- panel.oncancel=e=>{e.preventDefault();finish('walk')};
+ $('chapters').onclick=()=>events.chapters(i);$('book').onclick=()=>events.note(i);
+ $('repeat').onclick=()=>begin(i);$('advance').onclick=next;
+ panel.oncancel=e=>{e.preventDefault();events.chapters(i)};
  panel.onkeydown=e=>{
-  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||events.overlay())return;
   if(e.key.toLowerCase()==='e'||(e.key===' '||e.key==='Enter')&&e.target===panel){e.preventDefault();e.stopPropagation();skip()}
  };
  stage.onpointerdown=e=>{

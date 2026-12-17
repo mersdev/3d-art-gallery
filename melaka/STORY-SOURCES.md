@@ -1,5 +1,5 @@
 # Melaka: Dari Muara ke Warisan
-Permainan cerita untuk pelajar. Dunia kertas menyatukan beberapa zaman dan lokasi dalam satu laluan pembelajaran; susun atur, pakaian dan rupa bangunan ialah tafsiran seni, bukan rekonstruksi. Alya dan watak latar ialah rekaan.
+Cerita interaktif dalam lapan babak untuk pelajar. Susun atur, pakaian dan rupa bangunan ialah tafsiran seni, bukan rekonstruksi. Alya dan watak latar ialah rekaan.
 
 ## Rujukan sejarah
 - [Majlis Bandaraya Melaka Bersejarah: Info Bandaraya Melaka](https://www.mbmb.gov.my/ms/pelancongan/info-bandaraya-melaka)
@@ -9,9 +9,9 @@ Permainan cerita untuk pelajar. Dunia kertas menyatukan beberapa zaman dan lokas
 - [Library of Congress: Sulalatus Salatin](https://www.loc.gov/item/2021668040/)
 
 ## Papercraft
-Built with the [Papercraft kit](https://github.com/xikhar/papercraft), at upstream commit `0419b9c` (MIT; see PAPERCRAFT-LICENSE.txt). The browser runtime uses the kit's WalkField and motion helpers. The installed upstream [script pack](https://github.com/xikhar/papercraft/tree/main/skills/papercraft/scripts) is build tooling, not required on a player's device.
+The [Papercraft kit](https://github.com/xikhar/papercraft), at upstream commit `0419b9c` (MIT; see PAPERCRAFT-LICENSE.txt), informed the paper materials and staging. The current story draws and animates layered paper scenery directly in Canvas. It does not use the walkable world or its movement code. The upstream [script pack](https://github.com/xikhar/papercraft/tree/main/skills/papercraft/scripts) is build tooling and does not run in the browser.
 
-We ran `paper_textures.py` to generate the included 256 px cardstock material (preset `cardstock`, seed `720`, base color `#c6ae7d`, albedo output). The material measured a seam ratio of 1.02 in the tool's tiling check. We used `measure.py` on the estuary artwork for a visual check, not as an automatic criterion for historical accuracy. Scene and character art is original ImageGen work.
+We ran `paper_textures.py` to generate the 256 px cardstock material used in the story (preset `cardstock`, seed `720`, base color `#c6ae7d`, albedo output; seam ratio 1.02 in the tool's tiling check). The character standees and the separate illustrated reader use original ImageGen art. The current scenes use original drawn paper shapes, not the reader's illustrations as backgrounds. We used `measure.py` on the reader's estuary artwork for a visual check, not as a measure of historical accuracy.
 
 ## Panduan adegan dan kurikulum
 
