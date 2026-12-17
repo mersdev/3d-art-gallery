@@ -1,5 +1,5 @@
 import {story} from './story.js?v=paper-key-1';
-import {buildStage} from './garage.js?v=paper-key-2';
+import {buildStage} from './garage.js?v=paper-key-3';
 import {createStorySound} from './sound.js?v=paper-key-1';
 
 const $=id=>document.getElementById(id);
