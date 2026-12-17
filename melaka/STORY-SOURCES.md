@@ -27,3 +27,6 @@ We ran `paper_textures.py` to generate the 256 px cardstock material used in the
 | 8. Cahaya di tebing | Epilog di luar Bab 5. Ringkasan zaman selepas kesultanan merujuk MBMB dan penyenaraian bersama George Town merujuk UNESCO. |
 
 Perbuatan pemain, barang yang dipegang dan gerak watak ialah dramatisasi. Urutan pasar, istana dan hubungan luar menunjukkan beberapa aspek kehidupan dalam zaman yang sama, bukan susunan tarikh peristiwa.
+
+## Audio
+Narasi Bahasa Melayu Malaysia dijana dengan suara sintetik. Ia membaca kapsyen asal, dengan sebutan tahun ditulis penuh untuk rakaman. Muzik latar ialah instrumental asal yang dibuat untuk cerita ini. Kedua-dua trek disimpan bersama aplikasi; semasa bermain, tiada teks dihantar ke perkhidmatan suara.

@@ -14,6 +14,7 @@ const vectors=[[0,0],[0,-103],[-63,0],[115,0],[145,4],[0,88],[164,0],[0,0]];
 const focuses=[[-51,2],[4,48],[18,0],[14,0],[8,8],[22,5],[10,23],[0,15]];
 export function makeTheatre(imgs,quiet,events){
  const panel=$('cinema'),stage=$('film'),ink=stage.getContext('2d',{alpha:false});
+ const {sound}=events;
  let c=ink,W,H,D,s,ox,oy,i=0,shot,at=0,t=0,wait=false,end=false,paused=false,go=false,drag=null,u=0,elapsed=0,zoom=1,brightness=1,lastCaption='',tx=0,ty=0,last=-1,grain;
  let horizon,settlement,frame=-1,night=0,release=0;
  const group=(x,y,f,k=1,a=0,ky=k)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(k,ky);f();c.restore()};
@@ -377,7 +378,7 @@ export function makeTheatre(imgs,quiet,events){
   }
  }
  function painted(){
-  const p=go?elapsed:0;
+  const p=go?quiet?Math.max(elapsed,1.72):elapsed:0;
   const warm=i===0?smooth(at,.1,5.3):i===5?.16:i===7?.1+.72*smooth(p,0,3.9):.91;
   brightness=warm;
   zoom=quiet?1:1+.13*smooth(at,0,5.9)+.09*smooth(p,0,1.5)-.15*smooth(p,2.3,6.4);
@@ -433,6 +434,7 @@ export function makeTheatre(imgs,quiet,events){
  function caption(v){if(lastCaption!==v){$('caption').textContent=v;lastCaption=v}}
  function begin(j){
   i=j;shot=campaign[i];go=wait=paused=end=false;elapsed=at=t=u=0;drag=null;
+  events.chapter(i);sound.sync(i,null,0);
   $('era').textContent=(i+1)+' / 8 · '+shot.era+' · '+shot.tag;
   $('actTitle').textContent=shot.title;
   $('perform').textContent=shot.action;
@@ -445,36 +447,40 @@ export function makeTheatre(imgs,quiet,events){
  }
  function act(){
   if(!wait)return;
-  release=u;drag=null;wait=false;go=true;u=1;elapsed=quiet?1.72:0;setPhase('after');caption(shot.after[0]);panel.focus();painted()
+  release=u;drag=null;wait=false;go=true;u=1;elapsed=0;
+  setPhase('after');caption(shot.after[0]);panel.focus();painted()
  }
  function frameTick(ms){
   if(!panel.open)return false;
   if(W!==stage.clientWidth||H!==stage.clientHeight)fit();
   if(frame>=0&&ms-frame<31)return true;
-  const dt=last<0?0:min(.15,(ms-last)/1000);frame=last=ms;
-  if(paused||document.hidden||events.overlay())return true;
+  const dt=last<0?0:max(0,min(.15,(ms-last)/1000));frame=last=ms;
+  if(paused||document.hidden||events.overlay()){sound.silence();return true}
   if(!quiet)t+=dt;
   if(!go){
-   if(!wait)at=min(7.85,at+dt);
-   if(at>=7.85&&!wait){wait=true;setPhase('action');$('perform').focus({preventScroll:true})}
-   if(at>=3.85)caption(shot.before[1])
+   const timing=sound.timing(i,'before'),step=at===0&&sound.holding(i)?0:dt;
+   if(!wait)at=min(timing.total,at+step);
+   if(at>=timing.total&&!wait){wait=true;setPhase('action');$('perform').focus({preventScroll:true})}
+   if(at>=timing.mark)caption(shot.before[1])
   }else{
-   elapsed=min(8.5,elapsed+dt);
-   if(elapsed>=4.13)caption(shot.after[1]);
-   if(elapsed>=8.5&&!end){end=true;setPhase('done');$('advance').focus({preventScroll:true});events.seen(i)}
+   const timing=sound.timing(i,'after'),step=elapsed===0&&sound.holding(i)?0:dt;
+   elapsed=min(timing.total,elapsed+step);
+   if(elapsed>=timing.mark)caption(shot.after[1]);
+   if(elapsed>=timing.total&&!end){end=true;setPhase('done');$('advance').focus({preventScroll:true});events.seen(i)}
   }
+  sound.sync(i,wait||end?null:go?'after':'before',go?elapsed:at);
   painted();return true
  }
  function skip(){
   paused=false;
   if(wait){act();return}
   if(end){next();return}
-  if(go)elapsed=8.5;else at=7.85;
+  if(go)elapsed=sound.timing(i,'after').total;else at=sound.timing(i,'before').total;
   frame=-1;frameTick(performance.now());$('pause').textContent='Berhenti sekejap'
  }
  function next(){if(i===campaign.length-1)events.chapters(i);else begin(i+1)}
  $('jump').onclick=skip;$('perform').onclick=act;
- $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Sambung':'Berhenti sekejap'};
+ $('pause').onclick=()=>{paused=!paused;if(paused)sound.silence();$('pause').textContent=paused?'Sambung':'Berhenti sekejap'};
  $('chapters').onclick=()=>events.chapters(i);$('book').onclick=()=>events.note(i);
  $('repeat').onclick=()=>begin(i);$('advance').onclick=next;
  panel.oncancel=e=>{e.preventDefault();events.chapters(i)};
