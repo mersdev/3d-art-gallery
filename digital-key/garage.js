@@ -87,7 +87,7 @@ export function buildStage(el,quiet){
    if(kind==='owner'){dot(-26,-1,9,9,col);dot(-26,-1,4,4,'#335247');stroke([[-16,-1],[-7,-1],[-7,4]],col,3)}
    else{card(rRect(-39,-12,25,22,4),col,'#d3e8bf',1);stroke([[-34,-3],[-19,-3]],active?'#335547':'#802d32',2);stroke([[-33,3],[-21,3]],'#486150',2)}
    mono(-2,-7,kind==='owner'?'OWNER':'FRIEND',col,10);
-   mono(-2,7,active?'KEY':'ENDED','#eff0cf',10)
+   mono(-2,7,active?'KEY':kind==='owner'?'PENDING':'ENDED','#eff0cf',10)
   },k)
  }
  function server(x,y,k,active){
