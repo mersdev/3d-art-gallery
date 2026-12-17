@@ -2,14 +2,17 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101919">
+<meta name="theme-color" content="#141517">
 <title>Who holds the key? · A Digital Key Handover</title>
 <meta name="description" content="A five-scene papercraft story about server-based ownership and a fictional Mercedes-Benz fleet rental. An independent simulation.">
-<link rel="stylesheet" href="stage.css?v=paper-key-1">
+<link rel="stylesheet" href="stage.css?v=paper-key-4">
 </head><body>
 <main id="shell">
  <header class="bar">
-  <div class="identity"><i aria-hidden="true"></i><div><b>WHO HOLDS THE KEY?</b><span>A digital key handover</span></div></div>
+  <div class="identity"><svg class="marque" viewBox="0 0 100 100" aria-hidden="true">
+   <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5"/>
+   <path fill="currentColor" d="M50 7 56.1 46.5 87.2 71.5 50 57 12.8 71.5 43.9 46.5Z"/>
+  </svg><div><b>Mercedes-Benz</b><span>Independent Digital Key story</span></div></div>
   <div class="tools"><button id="chapters" aria-haspopup="dialog">Chapters <span id="progress">0 / 5</span></button><button id="audio" type="button" aria-pressed="false" aria-label="Sound" title="Turn sound on"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M3 8h4l5-4v16l-5-4H3z"/><path class="wave" d="M15.2 8a6 6 0 0 1 0 8l1.5 1.3a8 8 0 0 0 0-10.6zm3.2-3a10 10 0 0 1 0 14l1.5 1.4a12 12 0 0 0 0-16.8z"/><path class="off" d="m16 8 7 7-1.4 1.4-7-7zm5.6 0 1.4 1.4-7 7-1.4-1.4z"/></svg></button></div>
  </header>
  <section class="board" aria-labelledby="chapter-title">
@@ -32,13 +35,13 @@
    <button id="retry" type="button" hidden>Retry access</button><button id="next" class="main" type="button" hidden>Next chapter →</button>
   </div>
  </section>
- <footer><span>INDEPENDENT SIMULATION</span><span>Browser only · No vehicle connection</span></footer>
+ <footer><span>UNOFFICIAL DEMO · NOT AFFILIATED</span><span>Browser only · No vehicle connection</span></footer>
 </main>
 <dialog id="sound-intro" class="sheet" aria-labelledby="intro-title">
  <div class="kicker">PAPER GARAGE · 01</div>
  <h2 id="intro-title">Who holds the key?</h2>
  <p>A fictional Mercedes-Benz rental, from fleet desk to return bay. Five small interactions show who has access, and when they lose it.</p>
- <p class="subtle">An independent demo, not an official Mercedes-Benz product.</p>
+ <p class="subtle disclaimer">Not affiliated with Mercedes-Benz. This fictional simulation isn’t an official product and does not connect to a vehicle.</p>
  <div class="choices"><button id="play-voice" class="main" type="button">Play with narration</button><button id="play-silent" type="button">Read without sound</button></div>
 </dialog>
 <dialog id="chapter-menu" class="sheet" aria-labelledby="menu-title">
@@ -50,5 +53,5 @@
  <dl id="status-grid"></dl><p id="chapter-note"></p><a href="README.md">Public sources and scope</a>
 </dialog>
 <noscript><p class="noscript">Enable JavaScript to play the story. No login or vehicle connection is needed.</p></noscript>
-<script type="module" src="app.js?v=paper-key-3"></script>
+<script type="module" src="app.js?v=paper-key-4"></script>
 </body></html>
