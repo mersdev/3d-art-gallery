@@ -12,3 +12,18 @@ Permainan cerita untuk pelajar. Dunia kertas menyatukan beberapa zaman dan lokas
 Built with the [Papercraft kit](https://github.com/xikhar/papercraft), at upstream commit `0419b9c` (MIT; see PAPERCRAFT-LICENSE.txt). The browser runtime uses the kit's WalkField and motion helpers. The installed upstream [script pack](https://github.com/xikhar/papercraft/tree/main/skills/papercraft/scripts) is build tooling, not required on a player's device.
 
 We ran `paper_textures.py` to generate the included 256 px cardstock material (preset `cardstock`, seed `720`, base color `#c6ae7d`, albedo output). The material measured a seam ratio of 1.02 in the tool's tiling check. We used `measure.py` on the estuary artwork for a visual check, not as an automatic criterion for historical accuracy. Scene and character art is original ImageGen work.
+
+## Panduan adegan dan kurikulum
+
+[Perincian DSKP dan Buku Teks Sejarah Tingkatan 2, hlm. 3](https://ipim.jmm.gov.my/sites/default/files/dockokurikulum/T2_DSKP%20VS%20BUKU%20TEKS_ZAR.pdf#page=3) memadankan Standard Kandungan 6.1 dengan Bab 5. Ini penceritaan ringkas tentang tema utama, bukan salinan atau pengganti setiap halaman buku teks.
+
+| Adegan | Rujukan dan skop |
+| --- | --- |
+| 1. Si kecil di tebing | [Perbadanan Muzium Melaka, Pembukaan Melaka](https://icaption.perzim.gov.my/gm-pembukaan-melaka/). Menurut legenda, pelanduk putih menendang anjing buruan ke sungai. Pokok tempat Parameswara bersandar memberi ilham kepada nama negeri. Legenda ini berbeza daripada penjelasan geografi dalam 5.1. |
+| 2. Layar pertama | [5.1, hlm. 72–73](https://ipim.jmm.gov.my/sites/default/files/file1p1m/Buku%20Teks%20Sejarah%20Tingkatan%202.pdf#page=81), SP 6.1.1. Parameswara dan kelebihan muara Sungai Bertam: kedudukan di laluan dagang, bukit, bakau dan perlindungan daripada monsun. |
+| 3–5. Dacing, naskhah dan warkah | [5.2, hlm. 74–89](https://ipim.jmm.gov.my/sites/default/files/file1p1m/Buku%20Teks%20Sejarah%20Tingkatan%202.pdf#page=83), SP 6.1.2. Kepemimpinan, pembesar dan undang-undang; empayar, Islam, perdagangan, pengurusan pelabuhan dan hubungan luar. Perutusan Ryukyu dirujuk pada hlm. 89. |
+| 6. Kota bertukar tangan | [5.3, bermula hlm. 90](https://ipim.jmm.gov.my/sites/default/files/file1p1m/Buku%20Teks%20Sejarah%20Tingkatan%202.pdf#page=99), SP 6.1.3. Perpecahan dalaman, persaingan perdagangan rempah, penawanan kota oleh Portugis, pengunduran dan usaha Sultan Mahmud Shah. Menyelamatkan naskhah ialah rekaan simbolik, bukan peristiwa yang didokumentasikan. |
+| 7. Sungai yang baharu | Sambungan ke Bab 6.1: Raja Ali dan pengasasan Johor Riau. Gelaran Sultan Alauddin Riayat Shah I mengikut buku teks KSSM. |
+| 8. Cahaya di tebing | Epilog di luar Bab 5. Ringkasan zaman selepas kesultanan merujuk MBMB dan penyenaraian bersama George Town merujuk UNESCO. |
+
+Perbuatan pemain, barang yang dipegang dan gerak watak ialah dramatisasi. Urutan pasar, istana dan hubungan luar menunjukkan beberapa aspek kehidupan dalam zaman yang sama, bukan susunan tarikh peristiwa.

@@ -1,4 +1,6 @@
 import {WalkField,Spring} from './paper-motion.mjs';
+import {makeTheatre} from './cinematic.js';
+import {campaign} from './campaign.js';
 import {primePapers,createPaperWorld} from './paper-world.js';
 const $=id=>document.getElementById(id),el=$('world'),g=el.getContext('2d',{alpha:false}),info=window.MELAKA_STORIES;
 const artNames=['sungai','pelabuhan','pasar','istana','utusan','sunyi','pelayaran','warisan'],imgs={},keys=new Set(),joy={x:0,z:0};
@@ -48,7 +50,8 @@ for(const o of world.props){
 const hero={x:-112,y:0,z:10},camera={x:hero.x,z:hero.z};
 let W,H,D,s,base,small,last=performance.now(),ticks=0,worldReady=false,near=null,goal=null,phase=0,dir=1,moving=false,stickId=null,routeFrame=null,seen=new Set(),active=null,toastUntil=0,signature='';
 const ripples=[];
-try{const a=JSON.parse(localStorage.getItem('jejak-melaka-v1')||'[]');if(Array.isArray(a))seen=new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<8))}catch{}
+const filmKey='melaka-teater-v1';
+try{const a=JSON.parse(localStorage.getItem(filmKey)||'[]');if(Array.isArray(a))seen=new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<8))}catch{}
 function image(n){return new Promise(resolve=>{const im=new Image();imgs[n]=im;im.onload=im.onerror=()=>resolve();im.src='./assets/'+n+'.webp'})}
 function fit(){
  W=el.clientWidth;H=el.clientHeight;D=Math.min(2,devicePixelRatio||1);
@@ -100,7 +103,7 @@ function refresh(){
  $('count').textContent=seen.size+' / 8';
  $('location').textContent=(near?.title)||(goal?.obj?'Menuju '+goal.obj.title:info[i].short);
  $('hint').textContent=near?(small?'Sentuh objek atau guna butang':'Tekan E atau klik objek'):(goal?'Alya sedang berjalan…':small?'Seret kayu bedik · Sentuh objek':'WASD / anak panah · Klik untuk berjalan');
- $('action').textContent=near?(near.type==='story'&&seen.has(near.i)?'Baca lagi':near.target?near.off||'Tutup':near.action):goal?'Berhenti':n<0?'Buka peta':'Ikut jejak';
+ $('action').textContent=near?(near.type==='story'&&seen.has(near.i)?'Main lagi':near.target?near.off||'Tutup':near.action):goal?'Berhenti':n<0?'Buka peta':'Ikut jejak';
 }
 function resetKeys(){keys.clear();joy.x=joy.z=0;$('knob').style.transform='translate(-50%,-50%)'}
 function stop(){goal=null;resetKeys();moving=false}
@@ -109,19 +112,30 @@ function note(o){
  $('noteTitle').textContent=o.title;$('noteText').textContent=o.fact;$('note').hidden=false;
  toastUntil=ticks+6.5;
 }
+const theatre=makeTheatre(imgs,quiet,(index,mode)=>{
+ if(mode==='seen'){
+  seen.add(index);try{localStorage.setItem(filmKey,JSON.stringify([...seen]))}catch{}
+  refresh();return;
+ }
+ if(mode==='journal'){readAt(world.stops[index]);return}
+ if(mode==='next'){
+  if(index===7)mapOpen();else travel(world.stops[index+1]);
+  return
+ }
+ refresh();el.focus()
+});
 function readAt(o){
- if(!near||dist(hero,{x:o.ax,z:o.az})>54||openDialog())return;
- stop();clearToast();seen.add(o.i);
- try{localStorage.setItem('jejak-melaka-v1',JSON.stringify([...seen]))}catch{}
+ stop();clearToast();
  const c=info[o.i];$('period').textContent=c.label;$('title').textContent=c.title;$('art').src='./assets/'+artNames[o.i]+'.webp';$('found').textContent='Jejak '+(o.i+1)+' · '+seen.size+' / 8';
  $('text').replaceChildren(...c.story.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));
+ const clue=document.createElement('p');clue.textContent=campaign[o.i].note;$('text').append(clue);
  if(c.detail){const box=document.createElement('details'),sum=document.createElement('summary'),p=document.createElement('p');sum.textContent='Lihat '+c.artifact;p.textContent=c.detail;box.append(sum,p);$('text').append(box)}
  $('travel').textContent=seen.size===8?'Lengkap · Buka peta':'Ikut jejak seterusnya';refresh();$('story').showModal();$('story').scrollTop=0
 }
 function activate(o){
  if(!o||openDialog())return;const d=dist(hero,{x:o.ax,z:o.az});
  if(d> (o.type==='story'?53:o.type==='building'?41:45)){travel(o);return}
- if(o.type==='story'){readAt(o);return}
+ if(o.type==='story'){stop();clearToast();theatre.begin(o.i);return}
  stop();o.target=1-o.target;active=o;
  if(o.target)note(o);else clearToast();refresh()
 }
@@ -165,7 +179,7 @@ function mapOpen(){
  $('map').showModal();$('map').scrollTop=0
 }
 function interact(){if(near)activate(near);else if(goal){stop();refresh()}else{const i=nextMissing();if(i<0)mapOpen();else travel(world.stops[i])}}
-function openDialog(){return $('story').open||$('map').open}
+function openDialog(){return $('story').open||$('map').open||$('cinema').open}
 $('journal').onclick=mapOpen;$('action').onclick=interact;
 $('travel').onclick=()=>{$('story').close();const i=nextMissing();if(i<0)mapOpen();else travel(world.stops[i])};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -224,6 +238,7 @@ function step(dt){
 }
 function loop(t){
  const dt=Math.min(.048,Math.max(0,(t-last)/1000));last=t;ticks=t*.001;
+ if(theatre.frameTick(t)){requestAnimationFrame(loop);return}
  step(dt);for(const o of world.props){o.spring.set(o.target);if(o.spring.settled){o.open=o.target;continue}o.open=quiet?o.target:clamp(o.spring.step(dt),0,1)}
  if(toastUntil&&ticks>toastUntil)clearToast();
  draw(ticks);requestAnimationFrame(loop)
@@ -235,8 +250,10 @@ Object.defineProperty(window,'__papercraft',{value:Object.freeze({
  get rippleCount(){return ripples.filter(r=>ticks-r.t<1.1).length}
 })});
 async function start(){
- fit();addEventListener('resize',fit);await Promise.all(['alya','tebing-cardstock'].map(image));
+ fit();addEventListener('resize',fit);await Promise.all(['alya','tebing-cardstock','parameswara','merchant','orang-laut'].map(image));
  primePapers(g,imgs['tebing-cardstock']);const ink=imgs['tebing-cardstock'];if(ink.naturalWidth)document.documentElement.style.setProperty('--grain','url("assets/tebing-cardstock.webp")');
- $('loading').hidden=true;worldReady=true;refresh();last=performance.now();requestAnimationFrame(loop)
+ const first=Math.max(0,nextMissing()),opening=world.stops[first];
+ hero.x=camera.x=opening.ax;hero.z=camera.z=opening.az;
+ $('loading').hidden=true;worldReady=true;refresh();theatre.begin(first);last=performance.now();requestAnimationFrame(loop)
 }
 start().catch(e=>{console.error('Melaka:',e);$('loading').textContent='Dunia kertas tidak dapat dibuka. Muat semula untuk cuba lagi.'});
