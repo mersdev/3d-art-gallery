@@ -424,10 +424,11 @@ export function makeTheatre(imgs,quiet,events){
  }
  function setPhase(v){
   panel.dataset.phase=v;
+  $('jump').textContent=v==='after'?'Terus ke akhir babak':'Terus ke aksi';
   $('perform').hidden=$('gesture').hidden=v!=='action';
   $('advance').hidden=$('book').hidden=v!=='done';
   $('jump').hidden=$('pause').hidden=v==='done'||v==='action';
-  $('pause').textContent=paused?'Sambung':'Jeda';
+  $('pause').textContent=paused?'Sambung':'Berhenti sekejap';
  }
  function caption(v){if(lastCaption!==v){$('caption').textContent=v;lastCaption=v}}
  function begin(j){
@@ -469,11 +470,11 @@ export function makeTheatre(imgs,quiet,events){
   if(wait){act();return}
   if(end){next();return}
   if(go)elapsed=8.5;else at=7.85;
-  frame=-1;frameTick(performance.now());$('pause').textContent='Jeda'
+  frame=-1;frameTick(performance.now());$('pause').textContent='Berhenti sekejap'
  }
  function next(){if(i===campaign.length-1)events.chapters(i);else begin(i+1)}
  $('jump').onclick=skip;$('perform').onclick=act;
- $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Sambung':'Jeda'};
+ $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Sambung':'Berhenti sekejap'};
  $('chapters').onclick=()=>events.chapters(i);$('book').onclick=()=>events.note(i);
  $('repeat').onclick=()=>begin(i);$('advance').onclick=next;
  panel.oncancel=e=>{e.preventDefault();events.chapters(i)};

@@ -1,5 +1,5 @@
 // Story-only entry point. The only interactions are those within the paper scenes.
-import {makeTheatre} from './cinematic.js?v=cerita-1';
+import {makeTheatre} from './cinematic.js?v=cerita-2';
 import {campaign} from './campaign.js';
 
 const $=id=>document.getElementById(id);
