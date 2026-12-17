@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101919">
+<title>Who holds the key? · A Digital Key Handover</title>
+<meta name="description" content="A five-scene papercraft story about server-based ownership and a fictional Mercedes-Benz fleet rental. An independent simulation.">
+<link rel="stylesheet" href="stage.css?v=paper-key-1">
+</head><body>
+<main id="shell">
+ <header class="bar">
+  <div class="identity"><i aria-hidden="true"></i><div><b>WHO HOLDS THE KEY?</b><span>A digital key handover</span></div></div>
+  <div class="tools"><button id="chapters" aria-haspopup="dialog">Chapters <span id="progress">0 / 5</span></button><button id="audio" type="button" aria-pressed="false" aria-label="Sound" title="Turn sound on"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M3 8h4l5-4v16l-5-4H3z"/><path class="wave" d="M15.2 8a6 6 0 0 1 0 8l1.5 1.3a8 8 0 0 0 0-10.6zm3.2-3a10 10 0 0 1 0 14l1.5 1.4a12 12 0 0 0 0-16.8z"/><path class="off" d="m16 8 7 7-1.4 1.4-7-7zm5.6 0 1.4 1.4-7 7-1.4-1.4z"/></svg></button></div>
+ </header>
+ <section class="board" aria-labelledby="chapter-title">
+  <div class="mast">
+   <div id="eyebrow">01 / 05 &nbsp;—&nbsp; THE FLEET DESK</div>
+   <h1 id="chapter-title">The key that stays behind</h1>
+   <div class="extent" id="beats" aria-hidden="true"></div>
+  </div>
+  <canvas id="paper-world" aria-label="Interactive papercraft model of fleet ownership, a mock driver’s phone and a car. You can also use the action button below."></canvas>
+  <div class="figure-label" aria-hidden="true"><i></i><span id="figure">FLEET GARAGE</span></div>
+  <div id="figure-state" aria-hidden="true">No Owner Key</div>
+ </section>
+ <section class="narrative" aria-label="Story and controls">
+  <div class="copy">
+   <p id="prompt" hidden></p><p id="caption" aria-live="polite">Loading the garage…</p><p id="notice" role="status" aria-live="polite"></p>
+  </div>
+  <div class="controls">
+   <button id="replay" type="button" aria-label="Replay chapter" title="Replay chapter">↻</button><button id="pause" type="button">Pause</button><button id="skip" type="button">Skip to action</button>
+   <button id="perform" class="main" type="button" hidden></button><button id="inspect" type="button" aria-haspopup="dialog" hidden>Inspect state</button>
+   <button id="retry" type="button" hidden>Retry access</button><button id="next" class="main" type="button" hidden>Next chapter →</button>
+  </div>
+ </section>
+ <footer><span>INDEPENDENT SIMULATION</span><span>Browser only · No vehicle connection</span></footer>
+</main>
+<dialog id="sound-intro" class="sheet" aria-labelledby="intro-title">
+ <div class="kicker">PAPER GARAGE · 01</div>
+ <h2 id="intro-title">Who holds the key?</h2>
+ <p>A fictional Mercedes-Benz rental, from fleet desk to return bay. Five small interactions show who has access, and when they lose it.</p>
+ <p class="subtle">An independent demo, not an official Mercedes-Benz product.</p>
+ <div class="choices"><button id="play-voice" class="main" type="button">Play with narration</button><button id="play-silent" type="button">Read without sound</button></div>
+</dialog>
+<dialog id="chapter-menu" class="sheet" aria-labelledby="menu-title">
+ <div class="sheet-top"><div><div class="kicker">FIVE CHAPTERS</div><h2 id="menu-title">The handover</h2></div><button type="button" data-close>Close</button></div>
+ <p class="subtle" id="menu-progress"></p><div id="chapter-list"></div>
+</dialog>
+<dialog id="inspection" class="sheet" aria-labelledby="inspect-title">
+ <div class="sheet-top"><div><div class="kicker">LOCAL / READ ONLY</div><h2 id="inspect-title">Simulation state</h2></div><button type="button" data-close>Close</button></div>
+ <dl id="status-grid"></dl><p id="chapter-note"></p><a href="README.md">Public sources and scope</a>
+</dialog>
+<noscript><p class="noscript">Enable JavaScript to play the story. No login or vehicle connection is needed.</p></noscript>
+<script type="module" src="app.js?v=paper-key-1"></script>
+</body></html>
