@@ -1,6 +1,6 @@
 // Teater kertas • Melaka. Motion, cut pieces and staging are drawn locally at play time.
 // No illustrated backdrops are loaded: all scenery is drawn as paper layers.
-import {campaign} from './campaign.js';
+import {campaign} from './campaign.js?v=suara-bersih-1';
 const TAU=Math.PI*2, {sin,cos,abs,min,max}=Math;
 const unit=v=>max(0,min(v,1)), mix=(a,b,f)=>a+(b-a)*f;
 const smooth=(v,a=0,b=1)=>{const x=unit((v-a)/(b-a));return x*x*(3-2*x)};
@@ -434,7 +434,7 @@ export function makeTheatre(imgs,quiet,events){
  function caption(v){if(lastCaption!==v){$('caption').textContent=v;lastCaption=v}}
  function begin(j){
   i=j;shot=campaign[i];go=wait=paused=end=false;elapsed=at=t=u=0;drag=null;
-  events.chapter(i);sound.sync(i,null,0);
+  sound.reset();events.chapter(i);
   $('era').textContent=(i+1)+' / 8 · '+shot.era+' · '+shot.tag;
   $('actTitle').textContent=shot.title;
   $('perform').textContent=shot.action;
@@ -447,6 +447,7 @@ export function makeTheatre(imgs,quiet,events){
  }
  function act(){
   if(!wait)return;
+  sound.reset();
   release=u;drag=null;wait=false;go=true;u=1;elapsed=0;
   setPhase('after');caption(shot.after[0]);panel.focus();painted()
  }
@@ -458,23 +459,24 @@ export function makeTheatre(imgs,quiet,events){
   if(paused||document.hidden||events.overlay()){sound.silence();return true}
   if(!quiet)t+=dt;
   if(!go){
-   const timing=sound.timing(i,'before'),step=at===0&&sound.holding(i)?0:dt;
-   if(!wait)at=min(timing.total,at+step);
+   const timing=sound.timing(i,'before');
+   if(!wait&&at<timing.total)at=min(timing.total,sound.advance(i,'before',at,dt));
    if(at>=timing.total&&!wait){wait=true;setPhase('action');$('perform').focus({preventScroll:true})}
    if(at>=timing.mark)caption(shot.before[1])
   }else{
-   const timing=sound.timing(i,'after'),step=elapsed===0&&sound.holding(i)?0:dt;
-   elapsed=min(timing.total,elapsed+step);
+   const timing=sound.timing(i,'after');
+   if(elapsed<timing.total)elapsed=min(timing.total,sound.advance(i,'after',elapsed,dt));
    if(elapsed>=timing.mark)caption(shot.after[1]);
    if(elapsed>=timing.total&&!end){end=true;setPhase('done');$('advance').focus({preventScroll:true});events.seen(i)}
   }
-  sound.sync(i,wait||end?null:go?'after':'before',go?elapsed:at);
+  if(wait||end)sound.interlude();
   painted();return true
  }
  function skip(){
   paused=false;
   if(wait){act();return}
   if(end){next();return}
+  sound.reset();
   if(go)elapsed=sound.timing(i,'after').total;else at=sound.timing(i,'before').total;
   frame=-1;frameTick(performance.now());$('pause').textContent='Berhenti sekejap'
  }

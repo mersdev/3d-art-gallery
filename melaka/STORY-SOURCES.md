@@ -29,4 +29,4 @@ We ran `paper_textures.py` to generate the 256 px cardstock material used in the
 Perbuatan pemain, barang yang dipegang dan gerak watak ialah dramatisasi. Urutan pasar, istana dan hubungan luar menunjukkan beberapa aspek kehidupan dalam zaman yang sama, bukan susunan tarikh peristiwa.
 
 ## Audio
-Narasi Bahasa Melayu Malaysia dijana dengan suara sintetik. Ia membaca kapsyen asal, dengan sebutan tahun ditulis penuh untuk rakaman. Muzik latar ialah instrumental asal yang dibuat untuk cerita ini. Kedua-dua trek disimpan bersama aplikasi; semasa bermain, tiada teks dihantar ke perkhidmatan suara.
+Narasi Bahasa Melayu Malaysia dijana dengan suara sintetik. Narasi dan kapsyen dipendekkan kepada satu idea pada satu masa. Butiran lanjut kekal dalam Catatan. Tahun disebut secara penuh dalam rakaman; muzik dihentikan ketika narator bercakap. Muzik latar ialah instrumental asal yang dibuat untuk cerita ini. Kedua-dua trek disimpan bersama aplikasi; semasa bermain, tiada teks dihantar ke perkhidmatan suara.

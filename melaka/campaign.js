@@ -4,106 +4,106 @@ export const campaign = [
   {
     title: 'Si kecil di tebing', era: 'Sekitar 1400', tag: 'Legenda',
     before: [
-      'Kononnya, Parameswara bersandar pada sebatang pokok di muara Sungai Bertam.',
-      'Anjing buruan baginda mengejar seekor pelanduk putih. Pelanduk itu terperangkap di tebing!'
+      'Kononnya, Parameswara berehat di bawah pokok.',
+      'Seekor anjing mengejar pelanduk putih.'
     ],
     action: 'Bantu pelanduk',
     after: [
-      'Pelanduk itu berpaling dan menendang anjing tadi. Gedebur! Anjing itu jatuh ke sungai.',
-      'Kagum akan keberaniannya, baginda menamakan negeri itu sempena pokok tempatnya bersandar: Melaka.'
+      'Pelanduk menendang anjing itu ke sungai.',
+      'Nama Melaka diambil daripada pokok tempat baginda berehat.'
     ],
     note: 'Kisah pelanduk ialah legenda tentang nama Melaka. Buku teks pula menerangkan kelebihan muara ini sebagai tapak kerajaan.'
   },
   {
     title: 'Layar pertama', era: 'Sekitar 1400', tag: 'Pengasasan',
     before: [
-      'Sekitar tahun 1400, Parameswara, putera dari Palembang, mengasaskan Melaka di kampung nelayan ini.',
-      'Dari laut, pelayar nampak bukit di pesisir. Itulah panduan mereka ke muara.'
+      'Parameswara membuka Melaka sekitar tahun 1400.',
+      'Bukit membantu pelayar mencari muara.'
     ],
     action: 'Naikkan layar',
     after: [
-      'Di muara yang terlindung daripada tiupan monsun, kapal dapat berlabuh dengan selamat.',
-      'Kapal dari India dan China singgah di sini. Kampung itu membesar menjadi pelabuhan.'
+      'Di muara, kapal terlindung daripada angin kuat.',
+      'Kampung nelayan itu menjadi pelabuhan.'
     ],
-    note: 'Sungai Bertam juga dikenali sebagai Sungai Melaka. Hutan bakau dan api-api melindungi pesisirnya secara semula jadi.'
+    note: 'Sungai Bertam juga dikenali sebagai Sungai Melaka. Hutan bakau dan api-api melindungi pesisirnya secara semula jadi. Parameswara ialah putera dari Palembang. Sungai ini terletak berhampiran laluan dagang.'
   },
   {
     title: 'Berat sebelah?', era: 'Abad ke-15', tag: 'Perdagangan',
     before: [
-      'Lada ini baru tiba dan bakal bertukar kapal. Tetapi berapa beratnya?',
-      'Lihat dacing itu. Syahbandar memeriksa alat timbang supaya kedua-dua pedagang yakin.'
+      'Pedagang membawa lada ke pasar.',
+      'Syahbandar memeriksa alat timbang.'
     ],
     action: 'Imbangkan dacing',
     after: [
-      'Seimbang! Lada boleh disimpan di gudang sementara menunggu kapal seterusnya.',
-      'Barang dikumpul dan dijual semula ke tempat lain. Itulah tugas pelabuhan entrepot.'
+      'Seimbang! Lada disimpan di gudang.',
+      'Kapal lain membawa lada itu ke tempat baharu.'
     ],
-    note: 'Pelabuhan menyediakan gudang dan mengenakan cukai mengikut peraturan. Bahasa Melayu memudahkan urusan antara pedagang.'
+    note: 'Pelabuhan menyediakan gudang dan mengenakan cukai mengikut peraturan. Bahasa Melayu memudahkan urusan antara pedagang. Pedagang Melayu menggunakan istilah dacing untuk alat timbang ini. Melaka ialah pelabuhan entrepot, tempat barang dikumpul dan diedarkan semula.'
   },
   {
     title: 'Dua naskhah', era: 'Zaman kesultanan', tag: 'Pemerintahan',
     before: [
-      'Sultan Mansur Shah berpesan kepada puteranya agar berlaku adil kepada rakyat.',
-      'Sultan dan pembesar menjaga keadilan. Peraturan mana yang terpakai jika kapal sudah belayar?'
+      'Sultan mentadbir Melaka bersama para pembesar.',
+      'Di balai ini ada dua naskhah undang-undang.'
     ],
     action: 'Buka naskhah',
     after: [
-      'Hukum Kanun Melaka menetapkan tugas pemerintah dan aturan hidup masyarakat.',
-      'Di laut pula, Undang-Undang Laut Melaka menjelaskan tugas nakhoda dan anak kapal.'
+      'Hukum Kanun Melaka menetapkan aturan hidup di darat.',
+      'Undang-Undang Laut Melaka menetapkan tugas di kapal.'
     ],
-    note: 'Dalam Sistem Pembesar Empat Lipatan, empat pembesar utama ialah Bendahara, Penghulu Bendahari, Temenggung dan Laksamana.'
+    note: 'Dalam Sistem Pembesar Empat Lipatan, empat pembesar utama ialah Bendahara, Penghulu Bendahari, Temenggung dan Laksamana. Sultan Mansur Shah berpesan kepada puteranya supaya berlaku adil.'
   },
   {
     title: 'Warkah di atas ombak', era: 'Abad ke-15', tag: 'Hubungan luar',
     before: [
-      'Empayar Melaka meluas hingga ke pantai timur Sumatera. Bagaimana pula dengan kerajaan jauh?',
-      'Sultan Mansur Shah mengirim warkah ke Ryukyu tentang pedagang yang melanggar undang-undang.'
+      'Pengaruh Melaka sampai ke Sumatera.',
+      'Sultan mengirim surat kepada kerajaan Ryukyu.'
     ],
     action: 'Kirim warkah',
     after: [
-      'Warkah merentas laut. Melaka juga menjalin hubungan dengan China pada zaman Dinasti Ming.',
-      'Dengan Pasai, ulama bertukar ilmu. Melaka menjadi pusat penyebaran Islam di Alam Melayu.'
+      'Melaka juga berhubung dengan China dan Pasai.',
+      'Melaka menjadi pusat penyebaran Islam.'
     ],
-    note: 'Warkah kertas ini melambangkan hubungan diplomatik. Ini bukan salinan surat sebenar. Ryukyu kini sebahagian daripada Jepun.'
+    note: 'Warkah kertas ini melambangkan hubungan diplomatik. Ini bukan salinan surat sebenar. Ryukyu kini sebahagian daripada Jepun. Warkah kepada Ryukyu dikaitkan dengan Sultan Mansur Shah. Ulama Melaka dan Pasai bertukar ilmu.'
   },
   {
     title: 'Kota bertukar tangan', era: '1511', tag: 'Kejatuhan kota',
     before: [
-      'Pertelingkahan pembesar melemahkan pentadbiran. Portugis mahu menguasai perdagangan rempah.',
-      'Pada tahun 1511, Portugis menawan kota Melaka. Bayangkan sebuah naskhah hampir hanyut.'
+      'Pertelingkahan pembesar melemahkan Melaka.',
+      'Portugis menawan kota Melaka pada tahun 1511.'
     ],
     action: 'Selamatkan naskhah',
     after: [
-      'Pemerintahan kesultanan di kota Melaka berakhir. Sultan Mahmud Shah berundur.',
-      'Baginda terus berusaha mengembalikan kedaulatan Melaka. Ke manakah perginya warisan itu?'
+      'Sultan Mahmud Shah terpaksa berundur.',
+      'Baginda terus berusaha mendapatkan semula Melaka.'
     ],
-    note: 'Perpecahan menjejaskan perpaduan di Melaka. Adegan menyelamatkan naskhah ialah rekaan yang melambangkan usaha menjaga warisan.'
+    note: 'Perpecahan menjejaskan perpaduan di Melaka. Adegan menyelamatkan naskhah ialah rekaan yang melambangkan usaha menjaga warisan. Portugis berminat menguasai perdagangan rempah.'
   },
   {
     title: 'Sungai yang baharu', era: '1528', tag: 'Kesinambungan',
     before: [
-      'Dari Bentan, Sultan Mahmud Shah berundur ke Kampar. Di sana baginda mangkat pada tahun 1528.',
-      'Kini ikuti jejak putera baginda, Raja Ali, ke Sungai Johor.'
+      'Sultan Mahmud Shah berundur ke Kampar.',
+      'Putera baginda, Raja Ali, menuju ke Johor.'
     ],
     action: 'Belayar ke Johor',
     after: [
-      'Pada tahun 1528, Raja Ali mengasaskan Kesultanan Johor Riau sebagai Sultan Alauddin Riayat Shah I.',
-      'Di Kota Kara, Pekan Tua, muncul pusat pemerintahan baharu yang mewarisi tradisi Melaka.'
+      'Raja Ali mengasaskan Johor Riau pada tahun 1528.',
+      'Tradisi Melaka diteruskan di Johor Riau.'
     ],
-    note: 'Pelayaran ini menyambungkan dua bab sejarah, bukan gambaran laluan sebenar. Kota Melaka masih di bawah kuasa Portugis ketika itu.'
+    note: 'Pelayaran ini menyambungkan dua bab sejarah, bukan gambaran laluan sebenar. Kota Melaka masih di bawah kuasa Portugis ketika itu. Raja Ali bergelar Sultan Alauddin Riayat Shah I. Pusat awalnya di Kota Kara, Pekan Tua.'
   },
   {
     title: 'Cahaya di tebing', era: '1957 hingga kini', tag: 'Epilog',
     before: [
-      'Selepas Portugis, Melaka melalui zaman Belanda, British dan pendudukan Jepun.',
-      'Pada tahun 1957, Melaka menjadi sebahagian daripada Persekutuan Tanah Melayu yang merdeka.'
+      'Melaka melalui beberapa zaman penjajahan.',
+      'Melaka merdeka bersama Tanah Melayu pada tahun 1957.'
     ],
     action: 'Nyalakan tanglung',
     after: [
-      'Pada tahun 2008, Melaka dan George Town disenaraikan bersama sebagai Tapak Warisan Dunia UNESCO.',
-      'Di tebing, Alya teringat pelanduk kecil itu. Kisah Melaka kini di tanganmu.'
+      'Melaka dan George Town diiktiraf sebagai Tapak Warisan Dunia.',
+      'Kisah Melaka terus hidup. Kini giliranmu untuk menceritakannya.'
     ],
-    note: 'Bangunan di tebing berasal daripada zaman yang berbeza. Stadthuys, misalnya, dibina pada zaman Belanda, bukan pada zaman Parameswara.'
+    note: 'Bangunan di tebing berasal daripada zaman yang berbeza. Stadthuys, misalnya, dibina pada zaman Belanda, bukan pada zaman Parameswara. Melaka dan George Town disenaraikan bersama oleh UNESCO pada tahun 2008.'
   }
 ];
 

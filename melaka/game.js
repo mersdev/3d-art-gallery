@@ -1,7 +1,7 @@
 // Story-only entry point. The only interactions are those within the paper scenes.
-import {makeTheatre} from './cinematic.js?v=cerita-suara-1';
-import {campaign} from './campaign.js';
-import {createStorySound} from './story-sound.js?v=cerita-suara-1';
+import {makeTheatre} from './cinematic.js?v=suara-bersih-1';
+import {campaign} from './campaign.js?v=suara-bersih-1';
+import {createStorySound} from './story-sound.js?v=suara-bersih-1';
 
 const $=id=>document.getElementById(id);
 const menu=$('chapter-menu'), note=$('chapter-note'), intro=$('sound-intro');
@@ -66,6 +66,8 @@ $('play-silent').onclick=()=>startWithSound(false);
 $('sound').onclick=()=>toggleSound($('sound').getAttribute('aria-pressed')!=='true');
 intro.oncancel=e=>{e.preventDefault();startWithSound(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.silence();else sound.refocus()});
+window.addEventListener('pagehide',sound.silence);
+window.addEventListener('pageshow',sound.refocus);
 
 function preload(name){
  return new Promise(resolve=>{
@@ -76,7 +78,7 @@ function preload(name){
 function draw(t){theatre.frameTick(t);requestAnimationFrame(draw)}
 async function launch(){
  const manifest=Promise.race([
-  import('./audio-cues.js?v=cerita-suara-1').then(m=>m.cues).catch(()=>[]),
+  import('./audio-cues.js?v=suara-bersih-1').then(m=>m.cues).catch(()=>[]),
   new Promise(resolve=>setTimeout(()=>resolve([]),1800))
  ]).then(value=>{if(Array.isArray(value))cues.push(...value)});
  await Promise.all([manifest,...['alya','tebing-cardstock','parameswara','merchant','orang-laut'].map(preload)]);
