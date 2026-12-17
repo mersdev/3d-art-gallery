@@ -16,7 +16,7 @@ const focuses=[[-51,2],[4,48],[18,0],[14,0],[8,8],[22,5],[10,23],[0,15]];
 export function makeTheatre(imgs,quiet,exit){
  const panel=$('cinema'),stage=$('film'),ink=stage.getContext('2d',{alpha:false});
  let c=ink,W,H,D,s,ox,oy,i=0,shot,at=0,t=0,wait=false,end=false,paused=false,go=false,drag=null,u=0,held=null,elapsed=0,zoom=1,brightness=1,lastCaption='',tx=0,ty=0,last=-1,grain;
- let horizon,settlement,frame=-1,night=0;
+ let horizon,settlement,frame=-1,night=0,release=0;
  const group=(x,y,f,k=1,a=0,ky=k)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(k,ky);f();c.restore()};
  function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
  function dot(x,y,rx,ry,fill){c.fillStyle=fill;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill()}
@@ -106,7 +106,7 @@ export function makeTheatre(imgs,quiet,exit){
     const x=j*139+25*rnd(j+2),y=-88+19*sin(j*1.7);
     if(i!==0||abs(x)>460)house(x,y,.72+.26*rnd(j+17),(j+10+i)%4,i===3||i===4||i===6);
     else if(j===1||j===2)house(x,y,.5,0);
-    if(j%2===0)palm(x-61,y+9,.91+rnd(j+82)*.34,j+9);else tree(x-51,y+4,1.15,j)
+    if(j%2===0)palm(x-70,y+8,.91+rnd(j+82)*.34,j+9);else tree(x-63,y+4,.92,j)
   }
   for(let j=-17;j<=17;j++){const x=j*78+9; if(abs(x)>270)(j%2?palm:tree)(x,-36+sin(j)*20,1+rnd(j+13)*.36,j+7)}
  }
@@ -128,6 +128,15 @@ export function makeTheatre(imgs,quiet,exit){
   }
   c.drawImage(horizon,-1500+tx*.46,-505-6*(zoom-1));
   c.drawImage(settlement,-1500+tx*.21,-505);
+  // The amber paper windows live behind the actors, not on a screen-space filter.
+  if(n>.15)for(let j=-4;j<=4;j++){
+   if(i===0&&j!==1&&j!==2)continue;
+   const x=139*j+25*rnd(j+2)+tx*.21,y=-88+19*sin(j*1.7),k=i===0?.5:.72+.26*rnd(j+17);
+   for(let l=1;l<4;l++){
+    const xx=x+(-51+l*26)*k,yy=y-56*k;
+    halo(xx,yy,27*k,'rgba(255,178,53,'+.78*n+')');rect(xx-3*k,yy-6*k,5*k,12*k,'#ffe297')
+   }
+  }
   for(let j=-4;j<=4;j++){
    if(i===0&&j!==1&&j!==2)continue;
    const x=139*j+25*rnd(j+2)+tx*.21,y=-88+19*sin(j*1.7),k=i===0?.5:.72+.26*rnd(j+17);
@@ -144,7 +153,8 @@ export function makeTheatre(imgs,quiet,exit){
   const strip=(h,color,l,lip,edge,move=0)=>{
    let p=[];const lo=-min(1800,W/s*.7+350),hi=-lo;
    for(let x=lo;x<hi;x+=13)p.push(x,bank(x+move)+h+sin(x*.021+h*.018)*h*.035);
-   p.push(hi,-84,lo,-84);card(p,color,lip,l,edge);
+   for(let x=hi;x>=lo;x-=24)p.push(x,-86+7*sin(x/78)+3*cos(x/33));
+   card(p,color,lip,l,edge);
   };
   rect(-2100,-72,4200,1700,grad(-30,470,'#71aaa3','#1d5660'));
   for(let j=6;j>=1;j--){
@@ -153,6 +163,11 @@ export function makeTheatre(imgs,quiet,exit){
   strip(3,'#875436',7,'#de995a','#4e3730');
   strip(-5,'#ba864e',6,'#f5cd82','#8b5434');
   strip(-14,grad(-116,184,'#6c8650','#adb25e'),5,'#e1c778','#6d663b');
+  for(let j=-18;j<=18;j++){
+   const x=j*47+rnd(j+21)*16,y=-85+7*sin(x/78)+3*cos(x/33);
+   if(j%5===0||j%7===0)continue;
+   group(x,y,()=>{for(let l=0;l<5;l++)blade(0,0,-2.9+l*.65,10+rnd(j+l*7)*14,4.4,'#a3ae54','#657c42')},.75+rnd(j+9)*.46)
+  }
   for(let j=0;j<46;j++){let x=1800*(rnd(j*3)-.5),y=bank(x)+32+rnd(200+j)*316;
    const l=8+30*rnd(j+1);x+=8*sin(t+j);stroke([x,y,x+l*.5,y+1,x+l,y-1],'#ebedc570',1.5)}
   for(let j=0;j<94;j++){let x=(rnd(j+114)-.5)*1570,y=mix(-77,bank(x)-27,rnd(j));stroke([x,y,x+9+rnd(j+57)*17,y-2],j%2?'#f0d88159':'#3d4d3440',1.7)}
@@ -160,7 +175,8 @@ export function makeTheatre(imgs,quiet,exit){
  function jetty(x,y,k){
   group(x,y,()=>{
    shape([-51,-33,155,31,182,42,102,45,-61,-8],'#28303966');
-   for(let j=0;j<6;j++){const X=j*26,Y=j*6;rect(X-11,Y-7,9,29,'#553427');rect(X-10,Y-5,3,26,'#a86e41')}
+   for(let j=0;j<6;j++){const X=-42+j*28,Y=-27+j*5.9;rect(X,Y,9,38,'#553427');rect(X+1,Y+2,3,35,'#a86e41')}
+   card([-49,-26,113,7,113,13,-49,-19],'#70412f','#ae6d44',1);
    for(let j=0;j<15;j++){const X=-50+j*11,Y=-25+j*2.3;
     card([X,Y,X+10,Y+2,X+39,Y-15,X+29,Y-17],j%2?'#a76943':'#bf8550','#e5b472',3);
     dot(X+8,Y-2,1.3,1,'#66422e')
@@ -250,13 +266,13 @@ export function makeTheatre(imgs,quiet,exit){
  function legend(p){
   melakaTree();person('parameswara',-136,0,167);
   const chase=smooth(at,1.05,6.35),leap=sin(unit((p-.03)/.72)*Math.PI),fall=smooth(p,.29,1.47);
-  const x=mix(-349,23,chase),y=-5-abs(sin(at*7))*9*sin(Math.PI*chase);
-  const bx=mix(-490,112,chase)+61*fall,by=5+86*fall-57*sin(fall*Math.PI)-abs(sin(at*6))*9*sin(Math.PI*chase);
+  const x=mix(371,23,chase),y=-5-abs(sin(at*7))*9*sin(Math.PI*chase);
+  const bx=mix(510,112,chase)+61*fall,by=5+86*fall-57*sin(fall*Math.PI)-abs(sin(at*6))*9*sin(Math.PI*chase);
   // Run along the bank; on the last beat the little deer turns and kicks backwards.
   const dx=x+18*leap-19*smooth(p,.7,1.8);
-  castShadow(dx,5,38,8);creature(dx,y-leap*30,true,at*6,chase<.92?1.05:-1.05,leap);
+  castShadow(dx,5,38,8);creature(dx,y-leap*30,true,at*6,-1.05,leap);
   if(fall<.83)castShadow(bx,12,44,8);
-  if(fall<1)group(bx,by,()=>creature(0,0,false,at*6,chase<.8?1.14:-1.14),1,fall*.85);
+  if(fall<1)group(bx,by,()=>creature(0,0,false,at*6,-1.14),1,fall*.85);
   if(fall>=.93){
    const swim=smooth(p,1.3,5.7);
    c.save();c.beginPath();c.rect(80,4,640,84+3*sin(t*3));c.clip();creature(170+206*swim,127+4*sin(t*2),false,t*3,1.03);c.restore();
@@ -265,7 +281,7 @@ export function makeTheatre(imgs,quiet,exit){
   splash(173,91,(p-1.16)/1.2)
  }
  function scale(p){
-  const f=go?1:u;
+  const f=go?mix(release,1,smooth(p,0,.56)):u;
   group(31,11,()=>{
    castShadow(0,0,103,17);
    card([-63,0,-52,-12,52,-12,65,0],wood,gold,4);card([-8,-9,-7,-132,0,-146,8,-130,7,-9],'#b67b3d');
@@ -319,7 +335,7 @@ export function makeTheatre(imgs,quiet,exit){
   },k,.045*sin(t*2+x))
  }
  function actionScene(p){
-  let f=go?smooth(p,0,.6):u,late=smooth(p,.6,4.45);
+  let f=go?mix(release,1,smooth(p,0,.6)):u,late=smooth(p,.6,4.45);
   if(i===0){legend(p);return}
   if(i===1||i===6){
    jetty(-211,60,.83);person(cast[i],-142,47,135);
@@ -348,7 +364,7 @@ export function makeTheatre(imgs,quiet,exit){
   person('alya',-118,3,169);
   stroke([-231,-154,4,-134,235,-153],dark,3);
   for(let j=-3;j<=3;j++)lantern(j*82,-75-7*abs(j),j===0?.94:.48,j===0?f:smooth(p,abs(j)*.33,abs(j)*.33+.49));
-  if(late>.3)creature(9+55*late,16,true,t*.9,.78)
+  if(late>.3){castShadow(9+55*late,16,29,6);creature(9+55*late,16,true,t*.9,.78)}
  }
  function front(){
   for(const side of [-1,1]){
@@ -374,21 +390,13 @@ export function makeTheatre(imgs,quiet,exit){
   c.setTransform(D*s,0,0,D*s,D*ox,D*oy);
   atmosphere();coast();
   if(i!==0&&i!==1&&i!==6){jetty(220,61,.95);boat(-305,104,.66,1,true)}
-  if(i===0){jetty(254,46,.86);boat(290-26*sin(t*.4),115,.66,1);boat(-315+20*cos(t*.32),164,.85,1,true)}
+  if(i===0){jetty(254,46,.86);boat(290-26*sin(t*.4),115,.66,1);boat(-101+22*cos(t*.32),164,.57,1,true)}
   actionScene(p);front();
   c.setTransform(D,0,0,D,0,0);
   night=1-warm;
   if(night>.01){
    rect(0,0,W,H,'rgba(9,31,67,'+night*.64+')');
    group(ox,oy,()=>{
-    for(let j=-5;j<=5;j++){
-     if(i===0&&j!==1&&j!==2)continue;
-     const x=139*j+25*rnd(j+2)+tx*.21,y=-88+19*sin(j*1.7),k=i===0?.5:.72+.26*rnd(j+17);
-     for(let l=0;l<4;l++){
-      const xx=x+(-51+l*26)*k,yy=y-56*k;
-      halo(xx,yy,23*k,'rgba(255,182,76,'+.48*night+')');rect(xx-3*k,yy-6*k,5*k,12*k,'#ffd176')
-     }
-    }
     if(i===7)for(let j=-3;j<=3;j++)if(go&&p>abs(j)*.33)halo(j*82,-75-7*abs(j),j?40:88,'#ffe58aad')
    },s)
   }
@@ -407,7 +415,7 @@ export function makeTheatre(imgs,quiet,exit){
   }
  }
  function target(){
-  const p=[[23,-38],[4,40],[124,-42],[-12,-48],[-36,-39],[32,-85],[-87,49],[0,-75]][i],v=vectors[i];
+  const p=[[23,-38],[4,40],[124,-42],[20,-48],[-36,-39],[32,-85],[-87,49],[0,-75]][i],v=vectors[i];
   return [ox+(p[0]+v[0]*u)*s,oy+(p[1]+v[1]*u)*s]
  }
  function fit(){
@@ -437,7 +445,7 @@ export function makeTheatre(imgs,quiet,exit){
  }
  function act(){
   if(!wait)return;
-  drag=null;wait=false;go=true;u=1;elapsed=quiet?1.72:0;setPhase('after');caption(shot.after[0]);panel.focus();painted()
+  release=u;drag=null;wait=false;go=true;u=1;elapsed=quiet?1.72:0;setPhase('after');caption(shot.after[0]);panel.focus();painted()
  }
  function frameTick(ms){
   if(!panel.open)return false;

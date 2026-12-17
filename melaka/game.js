@@ -1,5 +1,5 @@
 import {WalkField,Spring} from './paper-motion.mjs';
-import {makeTheatre} from './cinematic.js';
+import {makeTheatre} from './cinematic.js?v=teater-2';
 import {campaign} from './campaign.js';
 import {primePapers,createPaperWorld} from './paper-world.js';
 const $=id=>document.getElementById(id),el=$('world'),g=el.getContext('2d',{alpha:false}),info=window.MELAKA_STORIES;
