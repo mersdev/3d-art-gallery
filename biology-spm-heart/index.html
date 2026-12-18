@@ -185,21 +185,22 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
 }
 @media(max-height:530px) and (orientation:landscape){main.inspecting .mobileExplore{top:52px}}
 
-/* Keep encountered labels visible without covering the moving cell. */
-#chapterLabels{position:absolute;z-index:5;top:calc(94px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(780px,85vw);display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0}
+/* Discovered callouts remain inside the diagram, anchored to anatomy. */
+#chapterLabels{position:absolute;inset:0;z-index:5;pointer-events:none}
 #chapterLabels[hidden],main:not(.is-playing) #chapterLabels{display:none}
-main.inspecting #chapterLabels{top:calc(124px + env(safe-area-inset-top))}
-#chapterLabels button{min-height:36px;max-width:100%;padding:4px 9px;border:1px solid #a48697;border-radius:5px 10px 5px 10px;background:#35283ded;color:#f8e6d3;box-shadow:none;font:720 .78rem/1.2 system-ui;text-wrap:balance}
-#chapterLabels button:is(.current,[aria-expanded=true]){background:#fbe2b1;color:#392839;border-color:#ffe6be}
+#chapterLabels button{position:absolute;z-index:1;pointer-events:auto;touch-action:manipulation;width:max-content;max-width:min(154px,29%);min-height:40px;padding:4px 9px;border:1px solid #cdac9d;border-radius:5px 10px 5px 10px;background:#392a40f0;color:#fff2de;box-shadow:0 2px 4px #27162488;font:750 .81rem/1.13 system-ui;text-wrap:balance}
+#chapterLabels button:is(.current,[aria-expanded=true]){background:#ffe5b6;color:#36253a;border-color:#ffefd1;z-index:3}
 #chapterLabels button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#chapterLabels .chapterLeader{position:absolute;z-index:0;height:0;border-top:1px solid #ffdba7;transform-origin:left center;opacity:.65;pointer-events:none}
+#chapterLabels .chapterLeader.hot{border-top-width:2px;opacity:1}
+#chapterLabels .chapterLeader[hidden]{display:none}
+#chapterLabels button.off-frame{border-style:dashed}
+#chapterLabels button.off-frame::after{content:" ↗";color:inherit}
+#pointButtons.collected #focusOpen,#pointButtons.collected #focusLeader{display:none}
 @media(max-width:620px) and (orientation:portrait){
-  #chapterLabels,main.inspecting #chapterLabels{position:relative;inset:auto;transform:none;width:auto;justify-content:center;margin:8px 10px 0}
-  #chapterLabels button{min-height:44px;font-size:.76rem}
+  #chapterLabels button{max-width:30%;min-height:38px;padding:4px 5px;font-size:clamp(.65rem,2.8vw,.77rem)}
 }
-@media(max-height:530px) and (orientation:landscape){
-  #chapterLabels,main.inspecting #chapterLabels{top:86px;width:92vw}
-  #chapterLabels button{min-height:32px}
-}
+#chapterLabels.compact button{min-height:30px;padding-block:3px}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
@@ -423,8 +424,8 @@ main.inspecting #chapterLabels{top:calc(124px + env(safe-area-inset-top))}
 <button id="focusOpen" type="button" aria-controls="pointStory" aria-expanded="false" hidden><span id="focusName"></span></button>
 </div>
 <div class="key" id="key"><span id="artLow">Kurang oksigen</span><span id="artHigh">Kaya oksigen</span></div>
-</div>
 <div id="chapterLabels" role="group" aria-label="Parts shown in this chapter" hidden></div>
+</div>
 <div id="pointStory" role="status" hidden><h3 id="pointName"></h3><p id="pointFact"></p></div>
 <div class="caption"><p class="caption-text" id="caption">Tekan Main untuk mengikuti cerita dengan narasi Bahasa Melayu.</p></div>
 <div class="transport">
@@ -547,7 +548,8 @@ const lineParts={cave:"M349 91L350 136",pulmA:"M379 106Q399 108 414 122",pvein:"
   av:"M441 218L448 231 453 240",his:"M452 268L454 319",pur:"M488 318Q516 298 525 276"};
 const isRunning=()=>silentFallback?silentPlaying:!track.paused&&!track.ended;
 let labelChapter=-1;
-const discovered=new Map();
+const discovered=new Map(), labelLeaders=new Map();
+let labelFrame=0;
 function keepLabel(id){
   if(!id)return;
   const rail=$("chapterLabels"),name=poi[id][language==="ms"?4:5];
@@ -555,8 +557,14 @@ function keepLabel(id){
     const b=document.createElement("button");
     b.type="button";b.dataset.label=id;
     b.setAttribute("aria-controls","pointStory");
-    b.onclick=()=>openPoint(id);
-    discovered.set(id,b);rail.append(b);
+    b.onclick=()=>{
+      if(b.classList.contains("off-frame")&&portrait.matches)cameraWide=true;
+      openPoint(id);
+    };
+    const line=document.createElement("span");
+    line.className="chapterLeader";line.setAttribute("aria-hidden","true");line.hidden=true;
+    discovered.set(id,b);labelLeaders.set(id,line);rail.append(line,b);
+    scheduleLabelLayout();
   }
   const b=discovered.get(id);
   if(b.textContent!==name)b.textContent=name;
@@ -567,13 +575,74 @@ function markLabels(id){
   for(const [known,b] of discovered){
     b.classList.toggle("current",known===id);
     b.setAttribute("aria-expanded",String(known===selectedPoint));
+    labelLeaders.get(known).classList.toggle("hot",known===(selectedPoint||id));
+  }
+  $("pointButtons").classList.toggle("collected",discovered.has(selectedPoint||id));
+}
+function scheduleLabelLayout(){
+  if(!labelFrame&&discovered.size)labelFrame=requestAnimationFrame(layoutChapterLabels);
+}
+function layoutChapterLabels(){
+  labelFrame=0;
+  const rail=$("chapterLabels"),ctm=art.getScreenCTM(),box=stage.getBoundingClientRect();
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(!ctm||!w||!h||!discovered.size||rail.hidden)return;
+  const innerX=box.left+stage.clientLeft,innerY=box.top+stage.clientTop;
+  const project=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(ctm);return [p.x-innerX,p.y-innerY]};
+  const [leftLimit]=project(29,0),[rightLimit]=project(870,0);
+  const minY=portrait.matches?8:(h<550?56:84),maxY=h-(portrait.matches?24:(h<550?92:158));
+  const gap=4,pad=7,fit=(v,l,r)=>Math.max(l,Math.min(v,r));
+  const cols=[[],[]];
+  for(const [id,btn] of discovered){
+    const [x,y]=project(...poi[id].slice(0,2));
+    const side=leftLabelIds.has(id)?0:1;
+    const item={x,y,id,btn,side};
+    btn.classList.toggle("off-frame",x<2||x>w-2||y<2||y>h-2);
+    cols[side].push(item);
+  }
+  rail.classList.remove("compact");
+  const needed=col=>col.reduce((sum,t)=>sum+t.btn.offsetHeight+gap,0)-gap;
+  if(cols.some(c=>needed(c)>maxY-minY))rail.classList.add("compact");
+  for(const col of cols){
+    col.sort((a,b)=>a.y-b.y||a.x-b.x);
+    let top=minY;
+    for(const it of col){
+      const bw=it.btn.offsetWidth,bh=it.btn.offsetHeight;
+      const edge=it.side===0?fit(leftLimit,pad,Math.max(pad,w*.19-bw)):fit(rightLimit-bw,Math.min(w-bw-pad,w*.81),w-bw-pad);
+      const outer=it.id==="lungs"||it.id==="body"||portrait.matches||w<800;
+      const x=outer?edge:it.side===0?fit(Math.min(it.x-56,w/2-65)-bw,pad,w/2-bw-14):fit(Math.max(it.x+56,w/2+65),w/2+14,w-bw-pad);
+      it.left=x;it.w=bw;it.h=bh;
+      // Offset labels vertically if their anchor would otherwise sit under the paper tag.
+      let wanted=it.y-bh/2;
+      if(it.x>x-10&&it.x<x+bw+10)wanted=it.y<=(minY+maxY)/2?it.y+17:it.y-bh-17;
+      it.top=Math.max(top,wanted);
+      top=it.top+bh+gap;
+    }
+    let bottom=maxY;
+    for(let i=col.length-1;i>=0;i--){
+      const it=col[i];it.top=Math.min(it.top,bottom-it.h);bottom=it.top-gap;
+    }
+    top=minY;
+    for(const it of col){
+      const {btn,left,w:bw,h:bh,x,y,id}=it;
+      it.top=Math.max(top,it.top);top=it.top+bh+gap;
+      btn.style.left=left+"px";btn.style.top=it.top+"px";
+      const line=labelLeaders.get(id);
+      const sx=fit(x,left,left+bw),sy=fit(y,it.top,it.top+bh);
+      const dx=x-sx,dy=y-sy,len=Math.hypot(dx,dy);
+      line.hidden=btn.classList.contains("off-frame")||len<7;
+      line.style.left=sx+"px";line.style.top=sy+"px";
+      line.style.width=Math.max(0,len-4)+"px";line.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
+    }
   }
 }
+const leftLabelIds=new Set(["lungs","cave","ra","tri","rv","pulmA","sa","his","sep"]);
 function resetChapterLabels(id){
   const rail=$("chapterLabels");
   rail.setAttribute("aria-label",language==="ms"?"Bahagian dalam babak ini":"Parts shown in this chapter");
-  if(labelChapter!==id){labelChapter=id;discovered.clear();rail.replaceChildren();rail.hidden=true;}
+  if(labelChapter!==id){labelChapter=id;discovered.clear();labelLeaders.clear();rail.replaceChildren();rail.hidden=true;$("pointButtons").classList.remove("collected");}
   for(const [known,b] of discovered)b.textContent=poi[known][language==="ms"?4:5];
+  scheduleLabelLayout();
 }
 function rebuildInspect(){
   const ns="http://www.w3.org/2000/svg",layer=$("inspectLayer");
@@ -637,7 +706,7 @@ function updateCamera(){
       b.classList.toggle("offstage",bx<x+5||bx>x+w-5||by<y+5||by>y+h-5);
     }
   }
-  syncPoints();
+  syncPoints();scheduleLabelLayout();
 }
 $("cameraView").onclick=()=>{cameraWide=stage.dataset.camera!=="wide";updateCamera();};
 portrait.addEventListener("change",updateCamera);
@@ -733,9 +802,9 @@ function closePoint(resume=false,focus=false){
 $("returnStory").onclick=()=>closePoint(true,true);
 $("focusOpen").onclick=$("activePoint").onclick=()=>{const id=inspectMode?selectedPoint:activeId;if(id)openPoint(id);};
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&selectedPoint){ev.preventDefault();closePoint(true,true);}});
-const pointResize=new ResizeObserver(syncPoints);
+const pointResize=new ResizeObserver(()=>{syncPoints();scheduleLabelLayout();});
 pointResize.observe(stage);pointResize.observe(art);
-art.addEventListener("transitionend",syncPoints);
+art.addEventListener("transitionend",()=>{syncPoints();scheduleLabelLayout();});
 function render(t){
 
   t=Math.max(sceneStarts[chapterLock]??0,Math.min(t,limit()));
