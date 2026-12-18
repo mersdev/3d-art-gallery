@@ -201,9 +201,19 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
   #chapterLabels button{max-width:30%;min-height:38px;padding:4px 5px;font-size:clamp(.65rem,2.8vw,.77rem)}
 }
 #chapterLabels.compact button{min-height:30px;padding-block:3px}
+
+.languageSwitch{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-height:44px;white-space:nowrap}
+.languageSwitch span[lang]{color:#eadadf;font-weight:650}
+.languageSwitch[aria-checked=false] span[lang=ms],.languageSwitch[aria-checked=true] span[lang=en]{color:var(--gold);font-weight:850;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#gateLanguage{grid-column:1/-1;width:100%;min-height:44px;border:1px solid #c6a07e;background:#3a2b40;color:var(--muted)}
+#languageToggle{min-width:max-content}
+@media(max-width:460px) and (orientation:portrait){
+ main.is-playing .filmHead{display:grid;grid-template-columns:1fr;gap:7px;padding-top:calc(9px + env(safe-area-inset-top));padding-bottom:4px}
+ main.is-playing .filmHead .filmTools{width:100%;justify-content:flex-end}
+}
 </style>
 </head><body><main id="theatre">
-<header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
+<header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button id="languageToggle" class="languageSwitch" type="button" role="switch" aria-checked="false" aria-label="Malay/English"><span lang="ms">Malay</span><span aria-hidden="true">/</span><span lang="en">English</span></button><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
 <section class="intro"><p class="eyebrow" id="course">Biologi SPM · Tingkatan 4</p><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
 <section id="player" class="player" aria-label="Animasi papercraft">
 <div class="mobileExplore"><p id="inspectHint">Sentuh bahagian untuk tahu fungsinya</p><button id="cameraView" type="button">Lihat rajah penuh</button></div>
@@ -439,12 +449,12 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
 </div>
 
 </div></section>
-<dialog id="chapterDrawer" aria-labelledby="chaptersTitle"><div class="sheet-title"><h2 id="chaptersTitle">Babak</h2><button id="closeChapters" type="button">Tutup</button></div><nav id="chapters" class="chapters" aria-label="Pilih babak"></nav><button type="button" id="settings">Bahasa / English</button><footer><span id="footerText">Bab 10 · Di dalam diorama, biru ialah kod untuk darah kurang oksigen, bukan warna sebenar darah. </span><a id="reference" href="https://ilmustudio.com/wp-content/uploads/2025/08/11.08.2025-F4-BIOLOGI-BUKU-TEKS-BAB-10-SIR-ASHRAAF.pdf#page=8">Rujukan: Buku teks KPM</a> · <a id="gallery" href="../">3D Art Gallery</a></footer></dialog>
+<dialog id="chapterDrawer" aria-labelledby="chaptersTitle"><div class="sheet-title"><h2 id="chaptersTitle">Babak</h2><button id="closeChapters" type="button">Tutup</button></div><nav id="chapters" class="chapters" aria-label="Pilih babak"></nav><footer><span id="footerText">Bab 10 · Di dalam diorama, biru ialah kod untuk darah kurang oksigen, bukan warna sebenar darah. </span><a id="reference" href="https://ilmustudio.com/wp-content/uploads/2025/08/11.08.2025-F4-BIOLOGI-BUKU-TEKS-BAB-10-SIR-ASHRAAF.pdf#page=8">Rujukan: Buku teks KPM</a> · <a id="gallery" href="../">3D Art Gallery</a></footer></dialog>
 <audio id="narration" preload="none" muted></audio>
 <dialog id="opening" aria-labelledby="gateTitle" aria-describedby="gateDesc">
 <div class="gate"><p class="eyebrow gate-label" id="gateLabel">SPM BIOLOGI · JEJAK SATU DENYUT</p>
 <h2 id="gateTitle">Dengar kisah jantung</h2><p id="gateDesc">Pilih bahasa narasi dan sari kata.</p>
-<div class="gate-langs" role="group" aria-label="Language / Bahasa"><button id="msPick" lang="ms" type="button" aria-pressed="true">Bahasa Melayu</button><button id="enPick" lang="en" type="button" aria-pressed="false">English</button></div>
+<div class="gate-langs"><button id="gateLanguage" class="languageSwitch" type="button" role="switch" aria-checked="false" aria-label="Malay/English"><span lang="ms">Malay</span><span aria-hidden="true">/</span><span lang="en">English</span></button></div>
 <div class="gate-actions"><button id="withSound" class="primary" type="button" autofocus>Main dengan suara</button><button id="withoutSound" type="button">Terus tanpa suara</button></div>
 </div></dialog>
 </main><script>
@@ -480,7 +490,7 @@ function setPlayerLanguage(lang){
   $("repeat").title=language==="ms"?"Ulang babak":"Replay chapter";
   $("repeat").setAttribute("aria-label",$("repeat").title);
   $("next").textContent=L.next;
-  $("settings").textContent=language==="ms"?"Bahasa dan suara":"Language and sound";
+  showLanguageSwitch("languageToggle",lang);
   $("chapters").replaceChildren(...SCENES.map((x,i)=>{
     const b=document.createElement("button");b.type="button";b.textContent=x.short;
     b.setAttribute("aria-label",L.scene+" "+(i+1)+": "+x.title);b.onclick=()=>{jump(i);resumeAfterChapters=true;$("chapterDrawer").close();};return b;
@@ -493,8 +503,14 @@ function setGateLanguage(lang){
   chosen=lang; const c=LABELS[lang]; gate.lang=lang; $("gateLabel").textContent=lang==="ms"?"SPM BIOLOGI · JEJAK SATU DENYUT":"SPM BIOLOGY · ONE HEARTBEAT";
   for(const k of ["gateTitle","gateDesc","withSound"])$(k).textContent=c[k];
   $("withoutSound").textContent=c.without;
-  $("msPick").setAttribute("aria-pressed",String(lang==="ms"));$("enPick").setAttribute("aria-pressed",String(lang==="en"));
+  showLanguageSwitch("gateLanguage",lang);
 }
+function showLanguageSwitch(id,lang){
+  const b=$(id);
+  b.setAttribute("aria-checked",String(lang==="en"));
+  b.title=lang==="en"?"Switch to Malay":"Tukar kepada bahasa Inggeris";
+}
+const otherLanguage=lang=>lang==="ms"?"en":"ms";
 function updateSoundLabel(){
   const s=$("sound");s.setAttribute("aria-pressed",String(!track.muted));
   const label=language==="ms"?(track.muted?"Hidupkan suara":"Senyapkan suara"):(track.muted?"Turn sound on":"Mute sound");
@@ -972,13 +988,38 @@ function begin(withSound){
   track.muted=!withSound;updateSoundLabel();started=true;seek(chosenTime,wasEnded?0:former);
   $("theatre").classList.add("is-playing");gate.close();play.focus({preventScroll:true});play.click();
 }
-$("msPick").onclick=()=>setGateLanguage("ms");
-$("enPick").onclick=()=>setGateLanguage("en");
+$("gateLanguage").onclick=()=>setGateLanguage(otherLanguage(chosen));
+function switchStoryLanguage(){
+  const to=otherLanguage(language),index=chapterLock;
+  const playing=isRunning(),wasDone=chapterDone,wasEnd=end,detail=selectedPoint,wasPointPlaying=pointWasPlaying,zoom=cameraWide;
+  const wasAt=position(),oldCue=CUES.findLast(c=>c.scene===index&&c.start<=wasAt)??CUES.find(c=>c.scene===index);
+  const fraction=Math.max(0,Math.min(.995,(wasAt-oldCue.start)/(oldCue.end-oldCue.start)));
+  closePoint();cancelAnimationFrame(tick);track.pause();
+  silentFallback=false;silentPlaying=false;silentTime=0;
+  setPlayerLanguage(to);setGateLanguage(to);
+  $("notice").hidden=true;$("sound").disabled=false;
+  track.dataset.lang=to;track.src=sources[to];track.load();
+  const sameCue=CUES.find(c=>c.id===oldCue.id);
+  const t=wasEnd?duration-.001:wasDone?sceneStarts[index+1]-.15:sameCue.start+fraction*(sameCue.end-sameCue.start);
+  seek(t,index);cameraWide=zoom;updateCamera();updateSoundLabel();
+  if(wasDone){
+    chapterDone=true;$("theatre").classList.add("chapter-hold");play.disabled=true;
+    play.textContent=language==="ms"?"Babak selesai":"Chapter complete";
+    $("next").classList.add("primary");$("advanceHint").hidden=false;
+    $("advanceHint").textContent=language==="ms"?"Tekan Babak seterusnya untuk sambung.":"Press Next chapter to continue.";
+  }else if(wasEnd){end=true;play.textContent=L.replay;}
+  else if(playing)play.click();
+  else play.textContent=L.resume;
+  if(detail){
+    openPoint(detail);pointWasPlaying=wasPointPlaying;render(t);
+    $("languageToggle").focus({preventScroll:true});
+  }
+}
+$("languageToggle").onclick=switchStoryLanguage;
 $("withSound").onclick=()=>begin(true);
 $("withoutSound").onclick=()=>begin(false);
 const chapterDrawer=$("chapterDrawer");
 let resumeAfterChapters=false;
-$("settings").onclick=()=>{resumeAfterChapters=false;chapterDrawer.close();openGate();};
 $("chapterMenu").onclick=()=>{
   closePoint();
   resumeAfterChapters=isRunning();
