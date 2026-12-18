@@ -100,6 +100,11 @@ dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#211629d9}
 .stage.zoom svg{transform:translateY(-3vh) scale(1.03)}
 @media(max-width:620px){.stage.zoom svg{transform:translateY(-4vh) scale(1)}}
 @media(max-height:530px){.stage.zoom svg{transform:translateY(-3vh) scale(1.03)}}
+
+.buttons #next.primary{background:var(--gold);border-color:#ffe3a2;color:#332229;box-shadow:0 3px 0 #9c6436}
+#advanceHint{margin:0 auto 7px;min-height:1.1em;color:var(--gold)}
+.chapter-hold #caption{bottom:calc(101px + env(safe-area-inset-bottom))}
+@media(max-height:510px){.chapter-hold #caption{bottom:83px}}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
@@ -142,21 +147,158 @@ dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#211629d9}
 <path d="m666 305 145 0 18 17-18 15H666l-15-15Z" fill="#faf0cf" stroke="#9b6e7a"/><text x="739" y="328" text-anchor="middle" class="ink" id="artBody">TISU BADAN</text>
 </g>
 <g id="heart" class="organ paper">
-<path d="M440 394 366 339 326 274 311 202 341 149 402 133 450 151 501 125 561 147 592 196 580 263 543 332 486 382Z" fill="#733653" stroke="#592c49" stroke-width="4"/>
-<path d="M440 382 366 327 326 262 311 190 341 137 402 121 450 139 501 113 561 135 592 184 580 251 543 320 486 370Z" fill="url(#plum)" class="rim"/>
-<path d="m311 190 59 48-44 24Zm55 137 75 55-20-59Zm177-7 49-136-33 62Z" fill="#973f65"/>
-<path d="M419 142 366 151 342 176 346 219 375 239 422 236 442 216 441 170Z" fill="url(#blue)" class="rim"/>
-<path d="m346 219 33-16 43 33-47 3z" fill="#5972a2"/>
-<path d="M422 244 377 247 349 231 363 286 400 332 448 353 446 275Z" fill="url(#blue)" class="rim"/>
-<path d="m363 286 46 10 39 57-48-21z" fill="#586896"/>
-<path d="M463 164 508 141 545 152 568 185 560 220 531 237 463 234 450 211Z" fill="url(#pink)" class="rim"/>
-<path d="m463 234 68 3 29-17-49-12z" fill="#b54c6b"/>
-<path d="M467 246 530 248 558 228 548 277 518 323 478 354 456 360 459 285Z" fill="url(#pink)" stroke="#ffe7cb" stroke-width="6"/>
-<path d="m478 354 28-57 42-20-30 46z" fill="#a64c65"/>
-<path d="m450 148-1 69 8 57-2 76" stroke="#f9c69e" stroke-width="7" fill="none"/>
-<path d="m376 238 19 14 25-12m53 0 23 13 28-12" fill="none" stroke="#fff2cb" stroke-width="6" stroke-linejoin="round"/>
-<path d="m346 219 32-17 43 34m-58 50 46 10 39 57m65-145-49 26m42 63 42-20" class="fold"/>
-<path d="m392 384 114 0 14 13-14 15H392l-14-15Z" fill="#faf0cf" stroke="#9b6e7a"/><text x="449" y="403" text-anchor="middle" class="ink" id="artHeart">JANTUNG</text>
+  <defs>
+    <linearGradient id="heartMuscle" x1="0" y1="0" x2=".87" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ed998b"/><stop offset=".48" stop-color="#c66479"/><stop offset="1" stop-color="#793655"/>
+    </linearGradient>
+    <linearGradient id="heartCutWall" x1=".05" y1=".1" x2=".94" y2=".95">
+      <stop stop-color="#ffcec0"/><stop offset=".46" stop-color="#e98991"/><stop offset=".81" stop-color="#be556f"/><stop offset="1" stop-color="#923454"/>
+    </linearGradient>
+    <linearGradient id="heartCoolCavity" x1="0" y1=".06" x2=".72" y2="1">
+      <stop stop-color="#9eafd7"/><stop offset=".49" stop-color="#657fae"/><stop offset="1" stop-color="#344b7a"/>
+    </linearGradient>
+    <linearGradient id="heartWarmCavity" x1=".08" y1=".07" x2=".78" y2="1">
+      <stop stop-color="#e49692"/><stop offset=".48" stop-color="#bc536e"/><stop offset="1" stop-color="#792f56"/>
+    </linearGradient>
+    <linearGradient id="heartLamina" x1="0" y1=".08" x2=".86" y2="1">
+      <stop stop-color="#fff4dc"/><stop offset=".45" stop-color="#ffe1bf"/><stop offset="1" stop-color="#d89887"/>
+    </linearGradient>
+    <linearGradient id="heartTubeBlue" x1=".06" y1="0" x2=".85" y2=".7">
+      <stop stop-color="#bbcbef"/><stop offset=".46" stop-color="#7c96c2"/><stop offset="1" stop-color="#435b91"/>
+    </linearGradient>
+    <linearGradient id="heartTubeArtery" x1="0" y1="0" x2=".89" y2=".86">
+      <stop stop-color="#f6a896"/><stop offset=".5" stop-color="#c66b83"/><stop offset="1" stop-color="#8a3a60"/>
+    </linearGradient>
+    <pattern id="heartMuscleThreads" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M1 0v7M4.6 2v3" fill="none" stroke="#7c3d58" stroke-opacity=".22" stroke-width=".8"/>
+    </pattern>
+    <pattern id="heartStockFibre" width="14" height="13" patternUnits="userSpaceOnUse">
+      <path d="m2 2 3 1m7 5-2 2m-5 2 1-2" fill="none" stroke="#ffdfc0" stroke-opacity=".21" stroke-width=".7"/>
+    </pattern>
+    <path id="heartOuterCut" d="M346 152C368 133 401 119 425 134C443 133 451 128 474 119C500 109 519 117 539 126C576 137 591 165 594 192C603 227 586 267 569 304C552 340 535 369 510 382C479 379 446 365 412 346C382 329 354 301 335 268C317 239 308 211 318 185C325 169 334 162 346 152Z"/>
+    <path id="heartRAInterior" d="M354 177C362 162 378 149 399 151C416 152 430 162 436 177C443 194 439 210 428 222C420 231 409 237 398 238C383 238 373 230 361 219C349 209 346 190 354 177Z"/>
+    <path id="heartLAInterior" d="M463 176C472 160 492 148 514 149C535 151 550 165 557 185C565 206 550 221 535 228C518 235 490 240 473 230C461 223 457 204 458 192Z"/>
+    <path id="heartRVInterior" d="M351 236C372 240 377 250 396 250C413 250 425 242 437 233C440 246 442 269 446 289C450 310 448 330 455 348C429 340 410 327 392 312C375 300 360 283 353 265C348 254 346 246 351 236Z"/>
+    <path id="heartLVInterior" d="M471 238C485 242 499 251 514 248C526 245 534 235 546 232C550 251 545 275 536 296C528 315 517 335 502 349C493 351 481 346 472 335C461 319 461 295 463 273C467 258 467 247 471 238Z"/>
+    <clipPath id="heartOutsideClip"><use href="#heartOuterCut"/></clipPath>
+    <clipPath id="heartRightAtriumClip"><use href="#heartRAInterior"/></clipPath>
+    <clipPath id="heartLeftAtriumClip"><use href="#heartLAInterior"/></clipPath>
+    <clipPath id="heartRightVentricleClip"><use href="#heartRVInterior"/></clipPath>
+    <clipPath id="heartLeftVentricleClip"><use href="#heartLVInterior"/></clipPath>
+  </defs>
+
+  <!-- Posterior vascular sheets: aortic arch, pulmonary venous inlets and caval inflows.
+       Curved paper tubes are a schematic cutaway, not an illustration of exact vessel angles. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M519 142C551 124 571 123 593 132M530 166Q566 150 597 160M483 151Q463 122 444 120M475 169Q452 145 432 143" stroke="#7c4263" stroke-width="16"/>
+    <path d="M519 141C551 124 571 123 593 132M530 165Q566 150 597 160M483 151Q463 122 444 120M475 169Q452 145 432 143" stroke="url(#heartTubeArtery)" stroke-width="12"/>
+    <path d="M542 130Q569 121 592 129M553 153Q578 151 596 157M471 136Q456 122 445 119" stroke="#ffc1a9" stroke-opacity=".78" stroke-width="2.5"/>
+    <path d="M465 151C467 124 469 100 487 86C510 66 539 80 548 101C554 118 551 137 548 156" stroke="#7d3959" stroke-width="36"/>
+    <path d="M466 151C467 124 469 100 487 86C510 66 539 80 548 101C554 118 551 137 548 156" stroke="url(#heartTubeArtery)" stroke-width="30"/>
+    <path d="M454 143Q455 106 486 83Q517 62 538 92M475 117Q481 86 514 87Q536 85 541 104" stroke="#ffbb9c" stroke-width="2.5" stroke-opacity=".72"/>
+    <path d="M489 84 478 56M512 80 518 47M535 91 553 65" stroke="#7d3959" stroke-width="16"/>
+    <path d="M489 82 478 56M512 79 518 47M535 89 553 65" stroke="url(#heartTubeArtery)" stroke-width="12"/>
+    <path d="M465 220C445 198 429 178 425 148C421 121 402 101 379 105L337 109M425 137C444 123 456 114 475 115L513 117" stroke="#455780" stroke-width="25"/>
+    <path d="M465 219C445 198 429 178 425 148C421 121 402 101 379 105L337 109M425 137C444 123 456 114 475 115L513 117" stroke="url(#heartTubeBlue)" stroke-width="19"/>
+    <path d="M454 202Q436 180 431 143Q425 114 401 107Q383 101 339 106M431 131Q456 107 480 112L511 113" stroke="#c8dbed" stroke-opacity=".8" stroke-width="2.1"/>
+    <path d="M360 183C349 159 348 130 349 102L350 72M352 209Q320 225 322 264L329 281" stroke="#485b87" stroke-width="30"/>
+    <path d="M360 182C349 159 348 130 349 102L350 72M352 209Q320 225 322 264L329 281" stroke="url(#heartTubeBlue)" stroke-width="24"/>
+    <path d="M352 174Q342 147 342 121L343 75M341 214Q315 238 322 272" stroke="#c3d5eb" stroke-width="2.8" stroke-opacity=".81"/>
+  </g>
+  <g>
+    <ellipse cx="350" cy="71" rx="12.3" ry="5.4" transform="rotate(-4 350 71)" fill="#434c77" stroke="#dbdded" stroke-width="2.6"/>
+    <ellipse cx="331" cy="281" rx="12" ry="4.9" transform="rotate(23 331 281)" fill="#475984" stroke="#c8d4eb" stroke-width="2.4"/>
+    <ellipse cx="478" cy="55" rx="6.6" ry="3.2" transform="rotate(-22 478 55)" fill="#783854" stroke="#ffccae" stroke-width="2"/>
+    <ellipse cx="518" cy="46" rx="6.8" ry="3" transform="rotate(12 518 46)" fill="#783854" stroke="#ffccae" stroke-width="2"/>
+    <ellipse cx="553" cy="65" rx="6.5" ry="3" transform="rotate(28 553 65)" fill="#783854" stroke="#ffccae" stroke-width="2"/>
+    <ellipse cx="334" cy="110" rx="4.3" ry="9.8" transform="rotate(1 334 110)" fill="#475982" stroke="#c8d4eb" stroke-width="2.2"/>
+    <ellipse cx="594" cy="133" rx="4.1" ry="6.7" transform="rotate(17 594 133)" fill="#863c59" stroke="#ffd0b0" stroke-width="2"/>
+    <ellipse cx="597" cy="161" rx="4.1" ry="6.7" transform="rotate(15 597 161)" fill="#863c59" stroke="#ffd0b0" stroke-width="2"/>
+  </g>
+
+  <!-- Bevel, tear-free card edge and a deep layered muscular shell. -->
+  <use href="#heartOuterCut" transform="translate(5 10)" fill="#633553" stroke="#643351" stroke-width="4"/>
+  <use href="#heartOuterCut" transform="translate(3 6)" fill="#9e506f" stroke="#e3898c" stroke-width="1.6"/>
+  <use href="#heartOuterCut" fill="url(#heartMuscle)" stroke="#ffd2ac" stroke-width="2.6"/>
+  <g clip-path="url(#heartOutsideClip)">
+    <path d="M312 178Q328 154 352 150Q341 202 354 244Q375 289 415 314Q451 339 503 364L510 390C455 370 401 359 359 310Q315 272 305 221Z" fill="#9f4e72" opacity=".64"/>
+    <path d="M541 126Q577 152 590 189C607 215 579 285 557 321Q529 363 506 381L497 354Q521 328 533 299C549 265 567 220 555 181Q550 150 526 132Z" fill="url(#heartCutWall)"/>
+    <path d="M541 126Q577 152 590 189C607 215 579 285 557 321Q529 363 506 381L497 354Q521 328 533 299C549 265 567 220 555 181Q550 150 526 132Z" fill="url(#heartMuscleThreads)"/>
+    <path d="M555 282Q548 317 517 355L504 370M570 267Q560 309 537 337Q523 362 506 375M580 251Q572 300 546 334Q527 363 510 378" fill="none" stroke-linecap="round" stroke="#ffb8a1" stroke-width="2" opacity=".53"/>
+    <path d="M327 193Q333 163 367 149Q398 134 418 137M326 224Q336 273 371 301Q407 338 452 357" fill="none" stroke="#ffc19f" stroke-opacity=".54" stroke-width="3"/>
+    <path d="M320 120h284v265H320z" fill="url(#heartStockFibre)" opacity=".77"/>
+  </g>
+
+  <!-- The thin atrial rims and the two ventricular cut depths. The LV rim on
+       the viewer's right extends much farther to the epicardial edge near the apex. -->
+  <use href="#heartRAInterior" transform="translate(0 1)" fill="#5c4c74" stroke="#ad7393" stroke-width="8.7"/>
+  <use href="#heartRAInterior" fill="url(#heartCoolCavity)" stroke="#f2c5bc" stroke-width="4.2"/>
+  <use href="#heartLAInterior" transform="translate(0 1)" fill="#773654" stroke="#b97088" stroke-width="8.4"/>
+  <use href="#heartLAInterior" fill="url(#heartWarmCavity)" stroke="#fac7b3" stroke-width="4.3"/>
+  <use href="#heartRVInterior" transform="translate(-.7 1.5)" fill="#4d436b" stroke="#b66d91" stroke-width="10.8"/>
+  <use href="#heartRVInterior" fill="url(#heartCoolCavity)" stroke="#f1baa9" stroke-width="4.5"/>
+  <use href="#heartLVInterior" transform="translate(.8 1.7)" fill="#5f344f" stroke="#a75370" stroke-width="10.4"/>
+  <use href="#heartLVInterior" fill="url(#heartWarmCavity)" stroke="#f7bea5" stroke-width="5.6"/>
+
+  <!-- Atrial appendage ridges at the margins; the left atrial interior remains smoother. -->
+  <g clip-path="url(#heartRightAtriumClip)">
+    <path d="M352 173Q372 164 375 153L392 148Q382 172 355 193Z" fill="#bac4e1" opacity=".51"/>
+    <path d="M352 190Q362 184 363 174M352 199Q366 188 369 171M355 208Q371 192 373 173M359 216Q376 199 379 179M364 222Q382 201 384 187" stroke="#d0d3e8" stroke-width="2.8" stroke-linecap="round" opacity=".61" fill="none"/>
+    <ellipse cx="425" cy="194" rx="8" ry="13" transform="rotate(11 425 194)" fill="#6d7a9d" stroke="#c7bed8" stroke-width="2.1"/>
+    <path d="M351 220Q368 209 382 219T409 232" fill="none" stroke="#273d68" stroke-opacity=".63" stroke-width="4.5"/>
+  </g>
+  <g clip-path="url(#heartLeftAtriumClip)">
+    <path d="M466 177Q489 155 523 157Q551 158 557 185Q536 171 518 169Q479 171 466 182Z" fill="#f2ac9d" opacity=".75"/>
+    <path d="M476 218Q495 212 513 216T548 214Q529 234 496 237Z" fill="#933958" opacity=".7"/>
+    <path d="M541 171Q545 174 548 183M547 171Q551 178 553 189M552 181Q555 186 558 196" fill="none" stroke="#f2b3a6" stroke-width="2.1" stroke-linecap="round"/>
+    <ellipse cx="549" cy="193" rx="7.4" ry="5.1" transform="rotate(-16 549 193)" fill="#872d52" stroke="#efa292" stroke-width="1.9"/>
+    <ellipse cx="548" cy="208" rx="6.6" ry="4.5" transform="rotate(-22 548 208)" fill="#873555" stroke="#ec9586" stroke-width="1.7"/>
+  </g>
+
+  <!-- Papillary muscle folds, wall trabeculae and fine chords. -->
+  <g clip-path="url(#heartRightVentricleClip)">
+    <path d="M347 251Q363 272 382 274Q393 284 398 295T419 318L453 352Q407 337 380 308Q355 281 347 251Z" fill="#52668f" opacity=".72"/>
+    <path d="M353 256Q363 274 378 278M356 266Q371 291 393 294M362 279Q378 301 406 306M376 300Q392 321 419 326M429 319l12 20" fill="none" stroke="#aab4cf" stroke-width="2.4" stroke-linecap="round" opacity=".67"/>
+    <path d="M378 295Q380 286 385 277Q393 277 391 295L399 311Q388 308 378 295Z" fill="#8e91b8" stroke="#c0c6de" stroke-width="1.6"/>
+    <path d="M422 310Q421 293 428 278Q434 278 436 287L437 322Z" fill="#858bb1" stroke="#bcc5dc" stroke-width="1.4"/>
+    <path d="M378 249 385 278M391 253l-6 25m24-27 19 28m-8-30 8 30" fill="none" stroke="#ffe4bf" stroke-width="1.5" stroke-opacity=".86"/>
+  </g>
+  <g clip-path="url(#heartLeftVentricleClip)">
+    <path d="M532 245Q536 270 518 302Q510 328 495 348Q528 332 545 298Q554 266 549 239Z" fill="#933859" opacity=".7"/>
+    <path d="M537 256Q538 269 526 281M541 267Q538 289 521 305M535 285Q531 311 514 323M531 300Q522 329 506 341" fill="none" stroke="#efa39a" stroke-width="2.35" stroke-linecap="round" opacity=".72"/>
+    <path d="M467 318Q477 302 480 288Q485 279 489 284Q493 298 489 322L481 339Z" fill="#b96982" stroke="#f2a69b" stroke-width="1.7"/>
+    <path d="M510 327Q507 308 513 290Q519 284 522 290Q526 301 519 317Z" fill="#b86078" stroke="#f1a194" stroke-width="1.65"/>
+    <path d="M479 248l9 38m-1-33 1 33m37-41-8 45m1-38-1 38" fill="none" stroke="#ffe1bb" stroke-width="1.55" stroke-opacity=".94"/>
+  </g>
+  <path d="M437 170Q443 180 448 213Q452 229 455 236C459 242 464 248 464 260C462 294 460 319 472 339L488 357Q469 359 451 350C445 331 447 314 443 291Q438 265 440 244L436 222Q442 195 437 170Z" fill="url(#heartCutWall)" stroke="#f2b497" stroke-width="1.8"/>
+  <path d="M447 231Q451 249 452 278Q456 307 456 326L466 348" fill="none" stroke="#ac5674" stroke-width="2.8" opacity=".88"/>
+  <path d="M454 247Q457 258 455 274m4 8-1 15m2 7 3 17m3 6 3 11" fill="none" stroke="#ffc2a4" stroke-linecap="round" stroke-width="1.8"/>
+  <path d="M436 231Q440 228 444 229M449 232q3 1 5 5" fill="none" stroke="#f8d2ae" stroke-width="2.4"/>
+
+  <!-- Snapshot of partially open AV leaflets: three slim tricuspid folds, two
+       broader mitral folds. The semilunar cusps are shown above as root scallops. -->
+  <g stroke="#4e3a53" stroke-width="4.5" fill="none" opacity=".55">
+    <path d="M355 227Q377 245 397 242Q417 242 436 228M471 231Q490 246 509 245Q532 243 548 225"/>
+  </g>
+  <g fill="url(#heartLamina)" stroke="#ffecc8" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M355 227Q369 231 378 240L385 254Q377 254 373 247L365 240Z"/>
+    <path d="M377 237Q391 242 405 237L400 247Q396 251 391 253L387 245Z"/>
+    <path d="M433 228Q424 236 411 239L407 253Q415 255 419 249L427 243Z"/>
+    <path d="M471 231Q484 230 494 243L499 260Q487 258 482 248L477 242Z"/>
+    <path d="M548 225Q538 235 527 236Q515 240 513 247L508 258Q521 258 532 243L541 238Z"/>
+  </g>
+  <g stroke="#996477" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".84">
+    <path d="M359 229Q375 238 380 249M382 239Q395 247 399 243M429 232Q416 243 414 249M475 233Q486 241 494 254M541 231Q526 238 517 252"/>
+  </g>
+  <g stroke-linejoin="round">
+    <path d="M418 141Q423 136 432 139Q442 142 441 150Q435 158 426 156Q419 154 418 141Z" fill="#56719f" stroke="#d9d9e9" stroke-width="1.7"/>
+    <path d="M420 142Q425 146 429 141Q433 147 439 144Q436 151 430 153Q423 152 420 142Z" fill="url(#heartLamina)" stroke="#f5ddb9" stroke-width=".9"/>
+    <path d="M462 137Q472 131 486 137Q493 141 490 146Q484 154 474 152Q464 152 462 137Z" fill="#8a3e5f" stroke="#f9c5a6" stroke-width="1.7"/>
+    <path d="M464 138Q470 144 477 137Q481 143 489 140Q484 150 475 150Q468 148 464 138Z" fill="url(#heartLamina)" stroke="#fee4be" stroke-width=".9"/>
+  </g>
+
+  <path d="m392 384 114 0 14 13-14 15H392l-14-15Z" fill="#faf0cf" stroke="#9b6e7a"/>
+  <text x="449" y="403" text-anchor="middle" class="ink" id="artHeart">JANTUNG</text>
 </g>
 <g id="routes" aria-hidden="true">
 <path id="back" class="route low" d="M746 264C781 350 684 377 614 383C513 417 323 416 311 350C301 295 294 209 337 199L390 198"/>
@@ -182,7 +324,7 @@ dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#211629d9}
 </div>
 <div class="caption"><p class="caption-text" id="caption">Tekan Main untuk mengikuti cerita dengan narasi Bahasa Melayu.</p></div>
 <div class="transport">
-<p id="notice" class="notice" role="status" hidden></p>
+<p id="notice" class="notice" role="status" hidden></p><p id="advanceHint" class="notice" role="status" hidden></p>
 <div class="buttons">
 <button id="repeat" type="button" aria-label="Ulang babak" title="Ulang babak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 1.8 5.4M4.5 5v6h6"/></svg></button>
 <button id="play" type="button">Main</button>
@@ -210,7 +352,12 @@ const track=$("narration"), stage=$("stage"), art=$("art"), cell=$("moving"), pl
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 let language="ms", chosen="ms", L=LABELS.ms, SCENES=SCENES_MS, CUES=CUES_MS;
 let duration=CUES.at(-1).end, sceneStarts=SCENES.map((_,i)=>CUES.find(x=>x.scene===i).start);
-let pending=null, gateTime=0;
+let pending=null, gateTime=0, chapterLock=0, chapterDone=false, chapterGateDone=false;
+const limit=()=>chapterLock<SCENES.length-1?sceneStarts[chapterLock+1]-.15:duration;
+function resetHold(){
+  chapterDone=false;play.disabled=false;$("theatre").classList.remove("chapter-hold");
+  $("next").classList.remove("primary");$("advanceHint").hidden=true;
+}
 const gate=$("opening"), sources={ms:"narasi-jantung-ms-v1.mp3",en:"heart-narration-en-v1.mp3"};
 const tracks=new Map([...art.querySelectorAll(".route,.trace")].map(e=>[e.id,{e,len:e.getTotalLength()}]));
 const organGroups=[["heart"],["heart","lung"],["heart","bodyArt"],["heart"],["heart","lung","bodyArt"]];
@@ -230,7 +377,7 @@ function setPlayerLanguage(lang){
   $("settings").textContent=language==="ms"?"Bahasa dan suara":"Language and sound";
   $("chapters").replaceChildren(...SCENES.map((x,i)=>{
     const b=document.createElement("button");b.type="button";b.textContent=x.short;
-    b.setAttribute("aria-label",L.scene+" "+(i+1)+": "+x.title);b.onclick=()=>{jump(i);$("chapterDrawer").close();};return b;
+    b.setAttribute("aria-label",L.scene+" "+(i+1)+": "+x.title);b.onclick=()=>{jump(i);resumeAfterChapters=true;$("chapterDrawer").close();};return b;
   }));
   if(!started)$("caption").textContent=L.caption;
   play.textContent=L.play;
@@ -253,12 +400,12 @@ const tagInfo={
   la:["Atrium kiri","Left atrium",655,114,508,187,"high"],
   rv:["Ventrikel kanan","Right ventricle",245,355,404,281,"low"],
   lv:["Ventrikel kiri","Left ventricle",655,355,501,279,"high"],
-  cave:["Vena kava","Vena cava",430,46,327,209],
+  cave:["Vena kava","Vena cava",430,46,349,126],
   tri:["Injap trikuspid","Tricuspid valve",430,46,396,246],
-  pulmA:["Arteri pulmonari","Pulmonary artery",430,46,290,202],
-  pvein:["Vena pulmonari","Pulmonary veins",430,46,359,97],
+  pulmA:["Arteri pulmonari","Pulmonary artery",430,46,379,106],
+  pvein:["Vena pulmonari","Pulmonary veins",430,46,585,155],
   bic:["Injap bikuspid","Bicuspid valve",430,46,495,246],
-  aorta:["Aorta","Aorta",430,46,624,116],
+  aorta:["Aorta","Aorta",430,46,528,88],
   gas:["Pertukaran gas","Gas exchange",430,46,174,233],
   sa:["Nodus SA","SA node",245,114,375,174],
   av:["Nodus AV","AV node",655,114,446,229],
@@ -295,7 +442,7 @@ function drawAnatomy(line){
   }));
 }
 function render(t){
-  t=Math.max(0,Math.min(t,duration));
+  t=Math.max(sceneStarts[chapterLock]??0,Math.min(t,limit()));
   const nextCue=Math.max(0,CUES.findLastIndex(x=>x.start<=t+0.001));
   const line=CUES[nextCue];
   if(scene!==line.scene){
@@ -344,8 +491,23 @@ function render(t){
   cell.setAttribute("opacity",String(.83+phase*.17));
   cell.setAttribute("transform","translate("+spot.x+" "+spot.y+")"+(electrical?" scale(.76)":""));
 }
+function protectBoundary(){
+  if(chapterDone||chapterLock>=SCENES.length-1||pending!==null)return chapterDone;
+  const running=silentFallback?silentPlaying:(!track.paused&&!track.ended);
+  if(!running||position()<limit())return false;
+  chapterDone=true;$("theatre").classList.add("chapter-hold");const stopAt=limit();
+  cancelAnimationFrame(tick);
+  if(silentFallback){silentTime=stopAt;silentPlaying=false;}
+  else{track.pause();track.currentTime=stopAt;}
+  play.disabled=true;play.textContent=language==="ms"?"Babak selesai":"Chapter complete";
+  $("next").classList.add("primary");
+  $("advanceHint").textContent=language==="ms"?"Tekan Babak seterusnya untuk sambung.":"Press Next chapter to continue.";
+  $("advanceHint").hidden=false;render(stopAt);
+  return true;
+}
 function loop(){
   cancelAnimationFrame(tick);
+  if(protectBoundary())return;
   render(position());
   if(silentFallback){
     if(silentPlaying&&position()>=duration){silentPlaying=false;silentTime=duration;completed();}
@@ -353,8 +515,8 @@ function loop(){
   }else if(!track.paused&&!track.ended)tick=requestAnimationFrame(loop);
 }
 function completed(){end=true;play.textContent=L.replay;render(duration);}
-function seek(t){
-  end=false;
+function seek(t,i=chapterLock){
+  chapterLock=i;resetHold();end=false;
   if(silentFallback){silentTime=t;silentAnchor=performance.now();}
   else if(track.readyState===0){pending=t;try{track.currentTime=t;}catch{}}
   else{pending=null;track.currentTime=t;}
@@ -362,7 +524,7 @@ function seek(t){
 }
 function jump(i){
   if(i<0||i>=SCENES.length)return;
-  started=true;seek(sceneStarts[i]);
+  started=true;seek(sceneStarts[i],i);
   if(track.paused&&!silentPlaying)play.textContent=L.play;
 }
 function failAudio(){
@@ -376,12 +538,12 @@ function failAudio(){
 play.onclick=()=>{
   if(silentFallback){
     if(silentPlaying){silentTime=position();silentPlaying=false;play.textContent=L.resume;return;}
-    if(end)seek(0);
+    if(end)seek(0,0);
     started=true;cue=-1;silentAnchor=performance.now();silentPlaying=true;play.textContent=L.pause;loop();
     return;
   }
   if(!track.paused&&!track.ended){track.pause();return;}
-  if(end||track.ended)seek(0);
+  if(end||track.ended)seek(0,0);
   started=true;cue=-1;render(position());
   track.play().catch(e=>{if(e.name!=="AbortError"){if(track.error||e.name==="NotSupportedError")failAudio();else play.textContent=L.play;}});
 };
@@ -390,25 +552,34 @@ $("repeat").onclick=()=>{
   jump(scene);
   if(!wasPlaying)play.click();
 };
-$("next").onclick=()=>jump(scene+1);
+$("next").onclick=()=>{
+  if(scene>=SCENES.length-1)return;
+  const running=silentFallback?silentPlaying:(!track.paused&&!track.ended);
+  jump(scene+1);
+  if(!running)play.click();
+};
 $("sound").onclick=()=>{track.muted=!track.muted;updateSoundLabel();};
 track.addEventListener("playing",()=>{if(!silentFallback){play.textContent=L.pause;loop();}});
-track.addEventListener("pause",()=>{if(!silentFallback){cancelAnimationFrame(tick);if(!end&&!track.ended)play.textContent=started?L.resume:L.play;render(position());}});
+track.addEventListener("pause",()=>{if(!silentFallback){cancelAnimationFrame(tick);if(!chapterDone&&!end&&!track.ended)play.textContent=started?L.resume:L.play;render(position());}});
 track.addEventListener("loadedmetadata",()=>{
   if(pending!==null){const at=pending;pending=null;track.currentTime=Math.min(at,Math.max(0,track.duration-.05));render(at);}
 });
 track.addEventListener("seeked",()=>{if(!silentFallback)render(position());});
+track.addEventListener("timeupdate",protectBoundary);
 track.addEventListener("ended",completed);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&(silentFallback?silentPlaying:(!track.paused&&!track.ended)))play.click();
+});
 track.addEventListener("error",failAudio);
 function openGate(){
-  gateTime=position();
+  gateTime=position();chapterGateDone=chapterDone;
   if(silentPlaying){silentTime=gateTime;silentPlaying=false;cancelAnimationFrame(tick);}
   track.pause();
   setGateLanguage(language);gate.showModal();
 }
 function begin(withSound){
   const from=language, to=chosen, former=scene<0?0:scene, wasEnded=end;
-  const start=wasEnded?0:gateTime;
+  const start=wasEnded?0:chapterGateDone?sceneStarts[former]:gateTime;
   const span=(sceneStarts[former+1]??duration)-sceneStarts[former];
   const progress=Math.min(.985,Math.max(0,(start-sceneStarts[former])/Math.max(.1,span)));
   setPlayerLanguage(to);
@@ -418,7 +589,7 @@ function begin(withSound){
     $("notice").hidden=true;$("sound").disabled=false;
     track.dataset.lang=to;track.src=sources[to];track.load();
   }
-  track.muted=!withSound;updateSoundLabel();started=true;seek(chosenTime);
+  track.muted=!withSound;updateSoundLabel();started=true;seek(chosenTime,wasEnded?0:former);
   $("theatre").classList.add("is-playing");gate.close();play.focus({preventScroll:true});play.click();
 }
 $("msPick").onclick=()=>setGateLanguage("ms");
