@@ -185,9 +185,21 @@ main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnS
 }
 @media(max-height:530px) and (orientation:landscape){main.inspecting .mobileExplore{top:52px}}
 
-#readingHint{position:absolute;z-index:2;right:8px;top:8px;margin:0;padding:4px 8px;border-radius:12px;background:#31243cdb;color:#ffe9bd;font:700 .65rem system-ui;display:none;pointer-events:none}
-main.reading #readingHint{display:block}
-@media(min-width:621px),(orientation:landscape){#readingHint{right:50%;top:auto;bottom:calc(154px + env(safe-area-inset-bottom));transform:translateX(50%)}}
+/* Keep encountered labels visible without covering the moving cell. */
+#chapterLabels{position:absolute;z-index:5;top:calc(94px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(780px,85vw);display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0}
+#chapterLabels[hidden],main:not(.is-playing) #chapterLabels{display:none}
+main.inspecting #chapterLabels{top:calc(124px + env(safe-area-inset-top))}
+#chapterLabels button{min-height:36px;max-width:100%;padding:4px 9px;border:1px solid #a48697;border-radius:5px 10px 5px 10px;background:#35283ded;color:#f8e6d3;box-shadow:none;font:720 .78rem/1.2 system-ui;text-wrap:balance}
+#chapterLabels button:is(.current,[aria-expanded=true]){background:#fbe2b1;color:#392839;border-color:#ffe6be}
+#chapterLabels button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:620px) and (orientation:portrait){
+  #chapterLabels,main.inspecting #chapterLabels{position:relative;inset:auto;transform:none;width:auto;justify-content:center;margin:8px 10px 0}
+  #chapterLabels button{min-height:42px;font-size:.76rem}
+}
+@media(max-height:530px) and (orientation:landscape){
+  #chapterLabels,main.inspecting #chapterLabels{top:86px;width:92vw}
+  #chapterLabels button{min-height:32px}
+}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
@@ -410,9 +422,9 @@ main.reading #readingHint{display:block}
 <button type="button" class="point" id="activePoint" tabindex="-1" aria-controls="pointStory" aria-pressed="false" hidden></button>
 <button id="focusOpen" type="button" aria-controls="pointStory" aria-expanded="false" hidden><span id="focusName"></span></button>
 </div>
-<p id="readingHint" aria-hidden="true"></p>
 <div class="key" id="key"><span id="artLow">Kurang oksigen</span><span id="artHigh">Kaya oksigen</span></div>
 </div>
+<div id="chapterLabels" role="group" aria-label="Parts shown in this chapter" hidden></div>
 <div id="pointStory" role="status" hidden><h3 id="pointName"></h3><p id="pointFact"></p></div>
 <div class="caption"><p class="caption-text" id="caption">Tekan Main untuk mengikuti cerita dengan narasi Bahasa Melayu.</p></div>
 <div class="transport">
@@ -455,7 +467,7 @@ const gate=$("opening"), sources={ms:"narasi-jantung-ms-v1.mp3",en:"heart-narrat
 const tracks=new Map([...art.querySelectorAll(".route,.trace")].map(e=>[e.id,{e,len:e.getTotalLength()}]));
 const organGroups=[["heart"],["heart","lung"],["heart","bodyArt"],["heart"],["heart","lung","bodyArt"]];
 let scene=-1, cue=-1, tick=0, started=false, end=false, silentFallback=false, silentPlaying=false, silentTime=0, silentAnchor=0;
-const position=()=>silentFallback?(silentPlaying?Math.min(duration,silentTime+(performance.now()-silentAnchor)/1000*STORY_SPEED):silentTime):(pending??(Number.isFinite(track.currentTime)?track.currentTime:0));
+const position=()=>silentFallback?(silentPlaying?Math.min(duration,silentTime+(performance.now()-silentAnchor)/1000):silentTime):(pending??(Number.isFinite(track.currentTime)?track.currentTime:0));
 const timefmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 function setPlayerLanguage(lang){
   language=lang; L=LABELS[lang]; SCENES=lang==="ms"?SCENES_MS:SCENES_EN; CUES=lang==="ms"?CUES_MS:CUES_EN;
@@ -533,32 +545,35 @@ const lineParts={cave:"M349 91L350 136",pulmA:"M379 106Q399 108 414 122",pvein:"
   aorta:"M506 92Q525 72 550 88",tri:"M366 241Q396 249 424 239",bic:"M470 240Q495 250 541 241",
   sep:"M446 248Q445 267 452 286Q457 317 460 343",sa:"M370 170Q377 175 384 174",
   av:"M441 218L448 231 453 240",his:"M452 268L454 319",pur:"M488 318Q516 298 525 276"};
-const STORY_SPEED=.88,READ_MS=3000;
-let readHold=null,readSeen=new Set(),lastReadId=null,paceOn=true;
-track.defaultPlaybackRate=track.playbackRate=STORY_SPEED;
-const isRunning=()=>!!readHold||(silentFallback?silentPlaying:!track.paused&&!track.ended);
-function clearHold(){
-  if(!readHold)return;
-  clearTimeout(readHold.timer);readHold=null;
-  $("theatre").classList.remove("reading");
+const isRunning=()=>silentFallback?silentPlaying:!track.paused&&!track.ended;
+let labelChapter=-1;
+const discovered=new Map();
+function keepLabel(id){
+  if(!id)return;
+  const rail=$("chapterLabels"),name=poi[id][language==="ms"?4:5];
+  if(!discovered.has(id)){
+    const b=document.createElement("button");
+    b.type="button";b.dataset.label=id;
+    b.setAttribute("aria-controls","pointStory");
+    b.onclick=()=>openPoint(id);
+    discovered.set(id,b);rail.append(b);
+  }
+  const b=discovered.get(id);
+  if(b.textContent!==name)b.textContent=name;
+  rail.hidden=false;
+  markLabels(id);
 }
-function holdLabel(id){
-  if(!id||!paceOn||readHold||!isRunning()||selectedPoint||chapterDone||end||lastReadId===id)return;
-  const k=cue+":"+id;
-  if(readSeen.has(k))return;
-  readSeen.add(k);lastReadId=id;
-  const hold={at:position(),timer:0};
-  readHold=hold;
-  $("theatre").classList.add("reading");
-  $("readingHint").textContent=language==="ms"?"Masa membaca · 3 saat":"Reading time · 3 sec";
-  cancelAnimationFrame(tick);
-  if(silentFallback){silentTime=hold.at;silentPlaying=false;}
-  else track.pause();
-  hold.timer=setTimeout(()=>{
-    if(readHold!==hold)return;
-    clearHold();
-    if(!selectedPoint&&!chapterDone&&!end)play.click();
-  },READ_MS);
+function markLabels(id){
+  for(const [known,b] of discovered){
+    b.classList.toggle("current",known===id);
+    b.setAttribute("aria-expanded",String(known===selectedPoint));
+  }
+}
+function resetChapterLabels(id){
+  const rail=$("chapterLabels");
+  rail.setAttribute("aria-label",language==="ms"?"Bahagian dalam babak ini":"Parts shown in this chapter");
+  if(labelChapter!==id){labelChapter=id;discovered.clear();rail.replaceChildren();rail.hidden=true;}
+  for(const [known,b] of discovered)b.textContent=poi[known][language==="ms"?4:5];
 }
 function rebuildInspect(){
   const ns="http://www.w3.org/2000/svg",layer=$("inspectLayer");
@@ -696,13 +711,12 @@ function showPoint(id){
 function openPoint(id){
   if(selectedPoint===id){closePoint(true,true);return;}
   if(!selectedPoint)pointWasPlaying=isRunning();
-  clearHold();
   selectedPoint=id;
   $("theatre").classList.add("exploring");
   $("theatre").classList.toggle("detail-from-playback",pointWasPlaying);
   if(silentFallback&&silentPlaying){silentTime=position();silentPlaying=false;cancelAnimationFrame(tick);}
   if(!silentFallback&&!track.paused)track.pause();
-  showPoint(id);updateInspect();
+  showPoint(id);updateInspect();markLabels(id);
   $("returnStory").focus({preventScroll:true});
 }
 function closePoint(resume=false,focus=false){
@@ -712,8 +726,8 @@ function closePoint(resume=false,focus=false){
   $("theatre").classList.remove("exploring","detail-from-playback");$("pointStory").hidden=true;
   $("activePoint").setAttribute("aria-pressed","false");
   $("focusOpen").setAttribute("aria-expanded","false");
-  cue=-1;render(position());
-  if(focus&&!start)([...$("inspectLayer").children].find(el=>el.dataset.part===previous&&!el.classList.contains("offstage"))||play).focus({preventScroll:true});
+  cue=-1;render(position());markLabels(inspectMode?null:activeId);
+  if(focus&&!start)([...$("inspectLayer").children].find(el=>el.dataset.part===previous&&!el.classList.contains("offstage"))||discovered.get(previous)||play).focus({preventScroll:true});
   if(start&&!chapterDone&&!end)play.click();
 }
 $("returnStory").onclick=()=>closePoint(true,true);
@@ -728,7 +742,7 @@ function render(t){
   const nextCue=Math.max(0,CUES.findLastIndex(x=>x.start<=t+0.001));
   const line=CUES[nextCue];
   if(scene!==line.scene){
-    scene=line.scene;cameraWide=null;
+    scene=line.scene;cameraWide=null;resetChapterLabels(scene);
     $("sceneCount").textContent=L.scene+" "+String(scene+1).padStart(2,"0")+" / 05";
     $("sceneName").textContent=SCENES[scene].title;
     $("next").disabled=scene===SCENES.length-1;
@@ -785,7 +799,7 @@ function render(t){
   $("cell").setAttribute("fill",pigment);
   cell.setAttribute("opacity",String(.83+phase*.17));
   cell.setAttribute("transform","translate("+spot.x+" "+spot.y+")"+(electrical?" scale(.76)":""));
-  holdLabel(focus);
+  if(focus)keepLabel(focus);else markLabels(null);
 }
 function protectBoundary(){
   if(chapterDone||chapterLock>=SCENES.length-1||pending!==null)return chapterDone;
@@ -812,7 +826,6 @@ function loop(){
 }
 function completed(){end=true;play.textContent=L.replay;render(duration);}
 function seek(t,i=chapterLock){
-  clearHold();readSeen.clear();lastReadId=null;
   chapterLock=i;resetHold();end=false;
   if(silentFallback){silentTime=t;silentAnchor=performance.now();}
   else if(track.readyState===0){pending=t;try{track.currentTime=t;}catch{}}
@@ -834,7 +847,6 @@ function failAudio(){
   play.textContent=L.play;
 }
 play.onclick=()=>{
-  if(readHold){clearHold();play.textContent=L.resume;render(position());return;}
   if(selectedPoint)closePoint();
   if(silentFallback){
     if(silentPlaying){silentTime=position();silentPlaying=false;play.textContent=L.resume;render(silentTime);return;}
@@ -858,7 +870,7 @@ $("next").onclick=()=>{
 };
 $("sound").onclick=()=>{track.muted=!track.muted;updateSoundLabel();};
 track.addEventListener("playing",()=>{if(!silentFallback){play.textContent=L.pause;loop();}});
-track.addEventListener("pause",()=>{if(!silentFallback){cancelAnimationFrame(tick);if(readHold)return;if(!chapterDone&&!end&&!track.ended)play.textContent=started?L.resume:L.play;render(position());}});
+track.addEventListener("pause",()=>{if(!silentFallback){cancelAnimationFrame(tick);if(!chapterDone&&!end&&!track.ended)play.textContent=started?L.resume:L.play;render(position());}});
 track.addEventListener("loadedmetadata",()=>{
   if(pending!==null){const at=pending;pending=null;track.currentTime=Math.min(at,Math.max(0,track.duration-.05));render(at);}
 });
@@ -870,7 +882,7 @@ document.addEventListener("visibilitychange",()=>{
 });
 track.addEventListener("error",failAudio);
 function openGate(){
-  clearHold();closePoint();
+  closePoint();
   gateTime=position();chapterGateDone=chapterDone;
   if(silentPlaying){silentTime=gateTime;silentPlaying=false;cancelAnimationFrame(tick);}
   track.pause();
@@ -902,7 +914,6 @@ $("chapterMenu").onclick=()=>{
   closePoint();
   resumeAfterChapters=isRunning();
   if(resumeAfterChapters)play.click();
-  clearHold();
   chapterDrawer.showModal();
 };
 $("closeChapters").onclick=()=>chapterDrawer.close();
