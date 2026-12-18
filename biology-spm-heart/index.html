@@ -1033,4 +1033,19 @@ chapterDrawer.addEventListener("close",()=>{
 gate.addEventListener("cancel",e=>{e.preventDefault();if(!started)begin(false);else{gate.close();$("chapterMenu").focus();}});
 setPlayerLanguage("ms");updateSoundLabel();render(0);openGate();
 
-</script></body></html>
+</script>
+<script>
+/* Preserve the public lesson link while the new repository waits for Pages. */
+(()=>{
+  if(location.origin!=="https://mersdev.github.io"||!location.pathname.startsWith("/3d-art-gallery/biology-spm-heart/"))return;
+  const next=new URL("/papercraft-spm/biology-spm-heart/",location.origin);
+  fetch(next.href,{cache:"no-store",signal:AbortSignal.timeout(3500)})
+    .then(async res=>res.ok&&(await res.text()).includes(">Papercraft SPM</a>"))
+    .then(ready=>{
+      if(!ready||document.getElementById("theatre")?.classList.contains("is-playing"))return;
+      next.search=location.search;next.hash=location.hash;
+      location.replace(next.href);
+    }).catch(()=>{});
+})();
+</script>
+</body></html>
