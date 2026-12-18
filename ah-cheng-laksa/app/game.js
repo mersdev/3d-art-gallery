@@ -1,5 +1,5 @@
 import * as T from '../vendor/three.module.js'
-import {buildScenery,explorerHeight,explorerSole,makeExplorer,makeFarmCow,makeMarker,roadWidth,landmarkHeights} from './scenery.js?v=real-city-1'
+import {buildScenery,setCityPalette,explorerHeight,explorerSole,makeExplorer,makeFarmCow,makeMarker,roadWidth,landmarkHeights} from './scenery.js?v=city-color-3'
 import {distance,makeNavigation} from './navigation.js'
 import {withLandmarkLayouts,worldPoint} from './landmark-layouts.js'
 import {createStory} from './story.js'
@@ -78,17 +78,7 @@ function say(message,wait=3200) {
   if(message && wait) say.timeout=setTimeout(()=>{notice.textContent=''},wait)
 }
 
-function buildMinimap(map,onSelect) {
-  const landscape=matchMedia('(min-width:671px) and (orientation:landscape)')
-  const routeMap=$('city-map-details')
-  let mobileMapOpen=routeMap.open
-  function syncMapLayout(){
-    if(landscape.matches) mobileMapOpen=routeMap.open
-    routeMap.open=landscape.matches||mobileMapOpen
-  }
-  syncMapLayout()
-  landscape.addEventListener('change',syncMapLayout)
-
+function buildMinimap(map,onSelect,landscape) {
   const canvas=$('mini'), context=canvas.getContext('2d')
   const routeColor=getComputedStyle(canvas).getPropertyValue('--surface').trim()
   const backdrop=document.createElement('canvas')
@@ -144,10 +134,11 @@ function buildMinimap(map,onSelect) {
   })
   function draw(player,heading,route){
     context.drawImage(backdrop,0,0)
-    if(route.length) stroke(context,[player,...route],routeColor,4.5)
+    if(route.length) stroke(context,[player,...route],routeColor,landscape.matches?7:4.5)
     context.save()
     context.translate(...project(player))
     context.rotate(Math.PI-heading)
+    if(landscape.matches) context.scale(1.8,1.8)
     context.beginPath()
     context.moveTo(0,-15)
     context.lineTo(8,8)
@@ -162,6 +153,24 @@ function buildMinimap(map,onSelect) {
     context.restore()
   }
   return {draw,pins}
+}
+
+function makeDaySky(){
+  const canvas=document.createElement('canvas')
+  canvas.width=1024
+  canvas.height=512
+  const ctx=canvas.getContext('2d')
+  const gradient=ctx.createLinearGradient(0,0,0,canvas.height/2)
+  gradient.addColorStop(0,'#1342ba')
+  gradient.addColorStop(.64,'#148cff')
+  gradient.addColorStop(.9,'#50c7ff')
+  gradient.addColorStop(1,'#94e1ff')
+  ctx.fillStyle=gradient
+  ctx.fillRect(0,0,canvas.width,canvas.height)
+  const texture=new T.CanvasTexture(canvas)
+  texture.colorSpace=T.SRGBColorSpace
+  texture.mapping=T.EquirectangularReflectionMapping
+  return texture
 }
 
 async function main(){
@@ -180,9 +189,11 @@ async function main(){
   renderer.shadowMap.autoUpdate=false
   const scene=new T.Scene()
   const sky=0x9bc7da
+  let daySky
   scene.background=new T.Color(sky)
   scene.fog=new T.Fog(sky,190,850)
-  scene.add(new T.HemisphereLight(0xf1f8ff,0xc7b399,1.65))
+  const daylight=new T.HemisphereLight(0xf1f8ff,0xc7b399,1.65)
+  scene.add(daylight)
   scene.add(new T.AmbientLight(0xfff8e9,.19))
   const sun=new T.DirectionalLight(0xffe9d3,2.65)
   sun.castShadow=true
@@ -207,6 +218,7 @@ async function main(){
   let rideYaw=yaw, walkYaw=yaw, alignWalkToView=false, followWalk=false
   explorer.rotation.y=walkYaw
   let w=0,h=0,dirtyMap=true,lastHudState,renderAgain=true;
+  const landscape=matchMedia('(min-width:671px) and (orientation:landscape)')
   let orbiting=true,orbitAngle=.38,orbitElevation=.46,orbitZoom=1,streetZoom=1;
   const shortNames=['Menara Alor Setar','Masjid Zahir','Balai Besar','Pekan Rabu','Mahathir’s Birthplace'];
   const destinationButtons=landmarks.map((lm,i)=>{
@@ -252,6 +264,36 @@ async function main(){
   const voucher=$('voucher'), nameField=$('voucher-name'), phone=$('voucher-phone')
   const voucherStatus=$('voucher-status'), claimStatus=$('claim-status')
   const paused=()=>passport.open||campaign.open||quickGuide.open||voucherDialog.open
+  const routeMap=$('city-map-details'), viewTools=document.querySelector('.view-tools')
+  const topActions=document.querySelector('.top-actions'), menuActions=quickGuide.querySelector('.guide-actions')
+  let mobileMapOpen=routeMap.open, mobileLookout=orbiting
+  function syncLayout(){
+    dirtyMap=renderAgain=true
+    const vivid=landscape.matches
+    setCityPalette(scene,vivid)
+    scene.background=vivid?(daySky??=makeDaySky()):new T.Color(sky)
+    scene.fog.color.setHex(vivid?0x94e1ff:sky)
+    renderer.toneMappingExposure=vivid ? .93 : 1.14
+    daylight.color.setHex(vivid?0xc5eaff:0xf1f8ff)
+    daylight.groundColor.setHex(vivid?0xffc695:0xc7b399)
+    if(vivid){
+      mobileMapOpen=routeMap.open
+      mobileLookout=orbiting
+      routeMap.open=true
+      setLookout(false)
+      hideCoach()
+      $('map-face').prepend($('guide-toggle'))
+      menuActions.before(viewTools)
+      menuActions.prepend($('passport-toggle'))
+    }else{
+      routeMap.open=mobileMapOpen
+      if(!guided&&!cameraOpen) setLookout(mobileLookout)
+      topActions.append($('guide-toggle'),$('passport-toggle'))
+      $('world-stage').querySelector('.lower-controls').before(viewTools)
+    }
+  }
+  if(landscape.matches) syncLayout()
+  landscape.addEventListener('change',syncLayout)
   const photos=new Map()
   let archiveIds, viewedPhotos=photos, passportRevision=0
   const cardsById=new Map(postcards.map(card=>[card.id,card]))
@@ -421,7 +463,7 @@ async function main(){
     rows.push({row,blank,media:blank,chop,poseLabel,url:null})
   }
 
-  const minimap=buildMinimap(map,select)
+  const minimap=buildMinimap(map,select,landscape)
   const voucherKey=()=>archiveIds.length?`pakat-mai-prototype-voucher-signup-${archiveIds.length+1}`:'pakat-mai-prototype-voucher-signup'
   const claimSaved='Test claim saved on this device.'
   function loadVoucher(){
@@ -647,8 +689,13 @@ async function main(){
       closeCamera.click()
       return
     }
-    if(cameraOpen) return
-    if((!moves[event.code]&&!turns[event.code]) || paused() || event.altKey || event.metaKey || event.ctrlKey) return
+    if(cameraOpen||paused()||event.altKey||event.metaKey||event.ctrlKey) return
+    if(landscape.matches&&(event.code==='Escape'||event.code==='KeyP')){
+      event.preventDefault()
+      $(event.code==='Escape'?'guide-toggle':'passport-toggle').click()
+      return
+    }
+    if(!moves[event.code]&&!turns[event.code]) return
     event.preventDefault()
     if(moves[event.code])setLookout(false)
     pressed.add(event.code)
@@ -683,6 +730,11 @@ async function main(){
     joystick.addEventListener(type,event=>{if(event.pointerId===pointer) releaseStick()})
   window.addEventListener('blur',()=>{pressed.clear();releaseStick()})
   const world=$('world')
+  world.addEventListener('wheel',event=>{
+    if(!landscape.matches||cameraOpen||paused()||event.ctrlKey)return
+    event.preventDefault()
+    magnify(Math.exp(-event.deltaY*.001))
+  },{passive:false})
 
   let lookPointer=null,lastGap=0;
   const pointers=new Map();

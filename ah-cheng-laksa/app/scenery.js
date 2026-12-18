@@ -362,6 +362,40 @@ mergedMaterial.onBeforeCompile=shader=>{
    `)
 }
 
+// Keep the original mobile colors, and recolor only these city surfaces on rotation.
+const landscapeColors=new Map([
+  // Grass, trees, palms and waterways
+  [0xc8d49c,0x83ce50],[0x9cbe81,0x54c779],[0xabb780,0x459c48],
+  [0x659958,0x129454],[0x78a963,0x32ac4b],[0x84b875,0x56cb57],[0x9cbb61,0x9ddf38],
+  [0x62a167,0x149964],[0x7bab59,0x5cc739],[0x91b888,0x40996d],
+  [0x548f94,0x009bca],[0x639b9a,0x12c1c4],[0x888c88,0x50627b],
+  // Shophouse walls, awnings and tiled roofs
+  [0xe3b78e,0xff994f],[0xe4caa1,0xffce4d],[0xf2d8b5,0xffefd3],[0xdab79e,0xff8066],
+  [0xc2c7a3,0x56d6b0],[0xe0cbab,0x6dc5ed],[0xf0d6c7,0xffa291],[0xcdbbab,0xaaa2ed],
+  [0xb47358,0xe24726],[0x8d6662,0xa82c37],[0xb08377,0x1789ac],[0xb46a53,0xef5827],
+  [0x7b8b7e,0x008b86],[0xc2885d,0xff8f29],[0xa46e5f,0xc33927],[0x8c877c,0x395b85],
+  [0x914b43,0xe9292b],[0x4e7c6e,0x009a6c],[0xbb8447,0xffab15],[0x627f86,0x117ac4],
+  // Landmark paint, glazing and warm stone
+  [0xa74840,0xe32f23],[0x546c75,0x186da0],[0xe1c3a1,0xffcf89],[0xd4b8a2,0xeeb684],
+  [0x417661,0x018c73],[0xf5d492,0xffbc38],[0xde8860,0xf85b24],[0xf2b74a,0xffac05],
+  [0xad4140,0xe52d22],[0xc25448,0xff3b24],[0xf5b24b,0xffba12],[0x394a4a,0x204273]
+])
+
+export function setCityPalette(scene,landscape){
+  markerGold.toneMapped=!landscape
+  markerGold.needsUpdate=true
+  markerGold.color.setHex(landscape?0xffae00:0xf7bc45)
+  for(const [base,vivid] of landscapeColors) materials.get(base)?.color.setHex(landscape?vivid:base)
+  for(const mesh of scene.children){
+    if(mesh.material!==mergedMaterial) continue
+    const {color}=mesh.geometry.attributes
+    for(const [start,end,paint] of mesh.geometry.userData.swatches){
+      for(let i=start;i<end;i+=3) paint.toArray(color.array,i)
+    }
+    color.needsUpdate=true
+  }
+}
+
 function mergeStatic(group) {
   group.updateMatrixWorld(true)
   const parts=[]
@@ -374,9 +408,12 @@ function mergeStatic(group) {
   })
   const positions=new Float32Array(length*3), normals=new Float32Array(length*3), colors=new Float32Array(length*3)
   const vector=new T.Vector3(), normalMatrix=new T.Matrix3()
+  const swatches=[]
   let index=0
   for(const [item,geometry] of parts){
     const {position,normal}=geometry.attributes
+    // Retain the shared material color for this range of merged vertices.
+    if(landscapeColors.has(item.material.color.getHex())) swatches.push([index,index+position.count*3,item.material.color])
     normalMatrix.getNormalMatrix(item.matrixWorld)
     for(let i=0;i<position.count;i++){
       vector.fromBufferAttribute(position,i).applyMatrix4(item.matrixWorld).toArray(positions,index)
@@ -387,6 +424,7 @@ function mergeStatic(group) {
     if (geometry!==item.geometry) geometry.dispose()
   }
   const result=new T.BufferGeometry()
+  result.userData.swatches=swatches
   result.setAttribute('position',new T.BufferAttribute(positions,3))
   result.setAttribute('normal',new T.BufferAttribute(normals,3))
   result.setAttribute('color',new T.BufferAttribute(colors,3))

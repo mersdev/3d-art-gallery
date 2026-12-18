@@ -7,7 +7,7 @@
   <title>Pakat Mai Alor Setar · Ah Cheng Laksa</title>
   <link rel="icon" href="asset/logo.png" type="image/png">
   <link rel="preload" href="asset/postcard-icons.png" as="image">
-  <link rel="stylesheet" href="app/style.css?v=landscape-2">
+  <link rel="stylesheet" href="app/style.css?v=street-2">
 </head>
 <body>
   <main id="game" aria-label="Pakat Mai Alor Setar photo walk">
@@ -77,7 +77,7 @@
       <div class="map-foot"><span>Tap a pin to ride</span><span>North-up view</span></div>
         </section>
       </details>
-      <p class="world-credit">An illustrated photo walk · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
+      <p class="world-credit"><span>An illustrated photo walk · </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
     </section>
 
     <p id="notice" role="status"></p>
@@ -140,11 +140,12 @@
         <form method="dialog"><button class="close" aria-label="Close guide">×</button></form>
       </div>
       <ol class="guide-steps">
-        <li><strong>Pick a landmark</strong><p>Tap a numbered map pin or select Ride there. The cow follows the route for you. Select Dismount or move to stop the ride.</p></li>
+        <li><strong>Pick a landmark</strong><p class="mobile-help">Tap a numbered map pin or select Ride there. The cow follows the route for you. Select Dismount or move to stop the ride.</p><p class="landscape-help">Tap a numbered pin to ride there. Move to dismount.</p></li>
         <li><strong>Take a postcard</strong><p>At the gold marker, choose a postcard and tap Take Photo to earn a chop.</p></li>
         <li><strong>Complete your passport</strong><p>Open Passport to see your postcards. Collect five chops to share them and try claiming a voucher.</p></li>
       </ol>
-      <p class="guide-controls">Swipe the landmark view to orbit, or pinch to zoom. Switch to Walk view to use the joystick. On a keyboard, use W/S to walk and A/D to turn.</p>
+      <p class="guide-controls mobile-help">Swipe the landmark view to orbit, or pinch to zoom. Switch to Walk view to use the joystick. On a keyboard, use W/S to walk and A/D to turn.</p>
+      <p class="guide-controls landscape-help">Move with WASD or the joystick. Drag to look around. Scroll or pinch to zoom. Press Esc or tap the map between pins to open this menu. Press P for your passport.</p>
       <div class="guide-actions">
         <button id="campaign-toggle" class="quiet" type="button">About the campaign</button>
         <button id="coach-start" class="primary" type="button" autofocus>Try the controls</button>
@@ -162,6 +163,6 @@
     </dialog>
   </main>
   <script src="data/postcards.js"></script>
-  <script type="module" src="app/game.js?v=landscape-2"></script>
+  <script type="module" src="app/game.js?v=city-color-3"></script>
 </body>
 </html>
