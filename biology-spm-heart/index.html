@@ -111,16 +111,25 @@ dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#211629d9}
 #art .route.on{opacity:.93;stroke-width:8}
 #art.conduct .trace{opacity:.13;stroke-width:6;transition:none}
 #art.conduct .trace.on{opacity:.92;stroke-width:8}
-#pointLeader{pointer-events:none;fill:none;stroke:#ffdb86;stroke-width:2.7;stroke-linecap:round;stroke-dasharray:4 5}
-#pointPin{pointer-events:none;stroke:#503443;stroke-width:2.5;fill:#ffdb86}
+#flowTrail,#focusHalo{pointer-events:none;fill:none;visibility:hidden}
+#flowTrail{stroke-linecap:round;stroke-width:6;opacity:.72}
+#focusHalo{stroke:#ffda8b;stroke-width:2.3;fill:#ffe0a01b;filter:drop-shadow(0 0 5px #efb955aa)}
 #pointButtons{position:absolute;inset:0;z-index:4;pointer-events:none}
-#pointButtons[hidden]{display:none}
-#pointButtons .point{position:absolute;inset:auto;transform:translate(-50%,-50%);pointer-events:auto;touch-action:manipulation;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:none;border-radius:50%;box-shadow:none;background:transparent;display:grid;place-items:center;cursor:pointer}
-.point .dotface{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#3b293d;color:#fff1da;border:2px solid #ffe0a0;box-shadow:0 2px 6px #271925dd;font:700 12px system-ui}
-.point:hover .dotface,.point:focus-visible .dotface,.point[aria-pressed="true"] .dotface{background:#ffdb86;color:#332438;transform:scale(1.12)}
-.point.context .dotface{background:#fae3b9;color:#3b273a;box-shadow:0 0 0 3px #ffe0a03c,0 2px 8px #271925dd}
-#exploreHint{position:absolute;z-index:1;top:20%;left:50%;transform:translateX(-50%);padding:4px 8px;background:#241c2ad9;color:#ffdd98;border-radius:22px;font:700 .7rem system-ui;white-space:nowrap}
-main:not(.is-playing) #exploreHint,main.exploring #exploreHint{display:none}
+#pointButtons .point{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:manipulation;width:50px;height:50px;padding:0;border:none;border-radius:50%;box-shadow:none;background:transparent;color:#ffe9b7;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#pointButtons .point[hidden]{display:none}
+#pointButtons .point:before{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:50%;box-shadow:0 0 0 2px #492f41cc}
+#pointButtons .point[aria-pressed=true]:before{background:var(--gold);color:var(--gold)}
+#focusOpen{min-width:0;min-height:44px;padding:5px 10px;display:inline-flex;gap:8px;align-items:center;text-align:left;background:#382b3d;border:1px solid #a68495;color:var(--paper);box-shadow:none;font:700 .84rem/1.2 system-ui}
+#focusOpen[hidden],main.exploring #focusOpen{visibility:hidden;pointer-events:none}
+#focusOpen svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8}
+#focusOpen:focus-visible,#pointButtons .point:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mobileExplore{display:none}
+main.is-playing .mobileExplore{display:flex;position:absolute;left:0;right:0;bottom:calc(179px + env(safe-area-inset-bottom));justify-content:center;z-index:5;pointer-events:none}
+#focusOpen,#cameraView{pointer-events:auto}
+#cameraView{display:none}
+@media(max-height:530px) and (orientation:landscape){
+  main.is-playing .mobileExplore{inset:56px 13px auto auto}
+}
 #pointStory{position:absolute;z-index:3;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));text-align:center;max-width:min(650px,91vw);margin:auto;color:var(--paper);text-shadow:0 2px 5px #190f1d;pointer-events:none}
 #pointStory h3{font:600 clamp(1.25rem,4vw,2.1rem)/1.1 Georgia,serif;color:var(--gold);margin:0 0 5px}
 #pointStory p{font:500 clamp(.93rem,2vw,1.28rem)/1.34 Georgia,serif;margin:0;text-wrap:balance}
@@ -132,14 +141,13 @@ main:not(.exploring) #returnStory{display:none}
 @media(prefers-reduced-motion:reduce){.point .dotface{transform:none!important}}
 
 /* Portrait edition: a close paper stage with controls in reading order. */
-.mobileExplore{display:none}
 @media(max-width:620px) and (orientation:portrait){
   main.is-playing{display:flex;flex-direction:column;height:auto;min-height:100svh;overflow:visible;padding:0 0 env(safe-area-inset-bottom)}
   main.is-playing .filmHead{position:relative;inset:auto;padding:calc(12px + env(safe-area-inset-top)) 14px 8px;min-height:62px}
   main.is-playing .filmHead h2{font-size:clamp(1.2rem,5.2vw,1.7rem);text-wrap:initial}
   .mobileExplore{display:none;justify-content:space-between;align-items:center;gap:6px;padding:0 14px 5px}
-  main.is-playing .mobileExplore{display:flex}
-  .mobileExplore #mobileHint{font:650 .76rem/1.25 system-ui;color:var(--gold);margin:0}
+  main.is-playing .mobileExplore{display:flex;position:relative;inset:auto;justify-content:space-between}
+  #cameraView{display:block}
   #cameraView{width:auto;min-width:0;min-height:44px;padding:4px 10px;font:700 .75rem system-ui;white-space:nowrap;background:#382b3d;border:1px solid #a68495;color:#fff3dd;box-shadow:none}
   main.is-playing .stage{position:relative;inset:auto;display:block;margin-inline:8px;height:clamp(258px,51svh,440px);border-radius:14px;border:1px solid #85647780}
   .is-playing .stage:after{box-shadow:inset 0 0 28px #23162938}
@@ -147,8 +155,6 @@ main:not(.exploring) #returnStory{display:none}
   main.is-playing .stage #art{position:absolute;inset:0;width:100%;max-width:none;height:calc(100% - 18px);max-height:none;transform:none;transition:none;filter:drop-shadow(0 8px 11px #24152599)}
   main.is-playing .stage .key{bottom:4px;right:6px;font-size:.58rem;padding:2px 5px}
   main.is-playing #exploreHint{display:none}
-  .is-playing #pointButtons .point{width:50px;height:50px;min-width:50px;min-height:50px}
-  .is-playing .point .dotface{width:31px;height:31px;font-size:14px}
   .is-playing .caption{position:relative;inset:auto;min-height:0;padding:13px 16px 4px}
   .is-playing #caption{position:static;max-width:40ch;color:var(--paper);font-size:clamp(1rem,4.4vw,1.17rem);line-height:1.35}
   .is-playing.chapter-hold #caption{position:static}
@@ -168,7 +174,7 @@ main:not(.exploring) #returnStory{display:none}
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
 <section class="intro"><p class="eyebrow" id="course">Biologi SPM · Tingkatan 4</p><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
 <section id="player" class="player" aria-label="Animasi papercraft">
-<div class="mobileExplore"><p id="mobileHint">Sentuh nombor untuk meneroka</p><button id="cameraView" type="button">Lihat rajah penuh</button></div>
+<div class="mobileExplore"><button id="focusOpen" type="button" aria-controls="pointStory" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg><span id="focusName"></span></button><button id="cameraView" type="button">Lihat rajah penuh</button></div>
 <div class="stage" id="stage"><span class="plate" id="plate">Diorama kertas · model ringkas</span>
 <svg id="art" viewBox="0 0 900 440" role="img" aria-labelledby="artTitle artDesc">
 <desc id="artTitle">Diorama peredaran darah manusia</desc><desc id="artDesc">Peparu di kiri, jantung di tengah dan tisu badan di kanan. Laluan biru dan merah menunjukkan aliran darah; laluan emas ialah impuls elektrik. Warna biru digunakan sebagai kod rajah sahaja.</desc>
@@ -360,12 +366,12 @@ main:not(.exploring) #returnStory{display:none}
   <text x="449" y="403" text-anchor="middle" class="ink" id="artHeart">JANTUNG</text>
 </g>
 <g id="routes" aria-hidden="true">
-<path id="back" class="route low" d="M746 264C781 350 684 377 614 383C513 417 323 416 311 350C301 295 294 209 337 199L390 198"/>
+<path id="back" class="route low" d="M746 264C769 355 701 400 600 405C471 414 301 420 293 341C282 273 297 226 328 191Q342 167 349 126Q350 163 372 184L390 198"/>
 <path id="right" class="route low" d="M390 198Q388 231 405 286"/>
-<path id="toLungs" class="route low" d="M405 286C369 303 318 285 305 231C291 167 244 174 215 211Q200 236 177 243"/>
-<path id="fromLungs" class="route high" d="M177 243C204 227 213 214 220 173C248 69 439 74 493 121Q512 158 509 197"/>
+<path id="toLungs" class="route low" d="M405 286C371 269 421 183 438 146Q455 115 424 108Q399 102 379 106C301 114 270 161 221 204Q197 231 177 243"/>
+<path id="fromLungs" class="route high" d="M177 243C203 222 205 186 221 153C278 57 451 46 565 111Q595 129 585 155Q568 177 542 186L509 197"/>
 <path id="left" class="route high" d="M509 197Q505 233 499 285"/>
-<path id="toBody" class="route high" d="M499 285C551 254 565 220 582 159C601 97 703 102 727 167Q740 191 746 264"/>
+<path id="toBody" class="route high" d="M499 285C538 248 459 196 475 144Q478 95 528 88C657 69 738 131 746 264"/>
 <path id="sa" class="trace" d="M375 174Q396 169 410 179Q433 190 444 226"/>
 <path id="av" class="trace" d="M444 226q3 6 4 12"/>
 <path id="his" class="trace" d="M448 238Q452 273 455 301L456 339"/>
@@ -376,10 +382,11 @@ main:not(.exploring) #returnStory{display:none}
 <circle id="avMark" cx="446" cy="229" r="9" fill="#ffdb86" stroke="#80471a" stroke-width="3" opacity="0"/>
 <ellipse id="gas" class="gas" cx="176" cy="244" rx="50" ry="32" fill="none" stroke="#fdecbd" stroke-width="4" stroke-dasharray="4 6" opacity="0"/>
 </g>
+<path id="flowTrail"/><ellipse id="focusHalo" rx="16" ry="11"/>
 <g id="moving" aria-hidden="true" opacity="0"><ellipse rx="13" ry="10" fill="#38274a" opacity=".35" cy="5"/><path d="M-13-2 -7-10 6-10 13-2 10 8 0 11-10 8Z" id="cell" fill="#a93957" stroke="#fff1cb" stroke-width="2"/><path d="M-6-2 0-5 6-2 4 3-4 3Z" fill="#fff1cb" opacity=".55"/></g>
 
-<path id="pointLeader" visibility="hidden"/><circle id="pointPin" visibility="hidden" r="6"/></svg>
-<div id="pointButtons" role="group" aria-label="Titik interaktif" hidden></div><div id="exploreHint">Sentuh titik untuk meneroka</div>
+</svg>
+<div id="pointButtons"><button type="button" class="point" id="activePoint" tabindex="-1" aria-controls="pointStory" aria-pressed="false" hidden></button></div>
 <div class="key" id="key"><span id="artLow">Kurang oksigen</span><span id="artHigh">Kaya oksigen</span></div>
 </div>
 <div id="pointStory" role="status" hidden><h3 id="pointName"></h3><p id="pointFact"></p></div>
@@ -460,12 +467,18 @@ function updateSoundLabel(){
 const POI_DATA={"cave":[349,126,349,77,"Vena kava","Vena cava","Membawa darah kurang oksigen dari badan ke atrium kanan.","Carries blood low in oxygen from the body to the right atrium.","back"],"ra":[385,191,377,190,"Atrium kanan","Right atrium","Ruang atas kanan menerima darah dari badan. Darah seterusnya melalui injap trikuspid.","This upper chamber receives blood from the body. Blood then flows through the tricuspid valve.","right"],"tri":[396,246,277,241,"Injap trikuspid","Tricuspid valve","Membuka laluan dari atrium kanan ke ventrikel kanan dan menghalang aliran balik.","Lets blood travel from the right atrium to the right ventricle and prevents backflow.","right"],"rv":[404,281,395,314,"Ventrikel kanan","Right ventricle","Mengepam darah kurang oksigen ke peparu melalui arteri pulmonari.","Pumps blood low in oxygen to the lungs through the pulmonary artery.","toLungs"],"pulmA":[379,106,301,205,"Arteri pulmonari","Pulmonary artery","Arteri ini membawa darah keluar dari jantung ke peparu, walaupun darah itu kurang oksigen.","This artery carries blood away from the heart to the lungs, even though the blood is low in oxygen.","toLungs"],"lungs":[174,233,163,240,"Peparu","Lungs","Di peparu, oksigen masuk ke dalam darah dan karbon dioksida keluar daripada darah.","In the lungs, oxygen enters the blood and carbon dioxide leaves it.","lungs"],"pvein":[585,155,380,86,"Vena pulmonari","Pulmonary veins","Membawa darah kaya oksigen dari peparu ke atrium kiri.","Carry oxygen-rich blood from the lungs to the left atrium.","fromLungs"],"la":[508,187,519,184,"Atrium kiri","Left atrium","Ruang atas kiri menerima darah kaya oksigen dari peparu.","This upper chamber receives oxygen-rich blood from the lungs.","left"],"bic":[495,246,614,219,"Injap bikuspid","Bicuspid valve","Membuka laluan dari atrium kiri ke ventrikel kiri dan menghalang aliran balik.","Lets blood travel from the left atrium to the left ventricle and prevents backflow.","left"],"lv":[501,279,510,309,"Ventrikel kiri","Left ventricle","Dinding ototnya lebih tebal kerana ia mengepam darah ke seluruh badan pada tekanan lebih tinggi.","Its muscle wall is thicker because it pumps blood around the body at higher pressure.","toBody"],"aorta":[528,88,524,101,"Aorta","Aorta","Arteri utama yang membawa darah kaya oksigen dari ventrikel kiri ke badan.","The main artery carrying oxygen-rich blood from the left ventricle to the body.","toBody"],"body":[746,264,753,248,"Tisu badan","Body tissues","Oksigen bergerak dari kapilari ke sel badan. Darah kembali ke jantung melalui vena.","Oxygen moves from capillaries to body cells. Blood returns to the heart through veins.","toBody"],"sa":[375,174,367,157,"Nodus SA","SA node","Perentak semula jadi jantung. Nodus SA memulakan impuls yang membuatkan atrium mengecut.","The heart’s natural pacemaker starts the signal that makes the atria contract.","sa"],"av":[446,229,515,207,"Nodus AV","AV node","Melambatkan impuls seketika supaya ventrikel sempat diisi dengan darah.","Briefly delays the signal to give the ventricles time to fill with blood.","av"],"his":[454,299,354,305,"Berkas His","Bundle of His","Menyalurkan impuls ke arah bahagian bawah jantung melalui cabang berkas.","Carries the electrical signal down towards the tip of the heart through its branches.","his"],"pur":[508,300,545,328,"Gentian Purkinje","Purkinje fibres","Menyebarkan impuls pada dinding ventrikel supaya ventrikel boleh mengecut dan mengepam.","Spread the signal through the ventricular walls so the ventricles contract and pump.","pur"],"sep":[451,286,657,250,"Septum","Septum","Dinding ini memisahkan bahagian kanan dan kiri jantung.","This wall separates the right and left sides of the heart.",null]};
 
 const poi=POI_DATA;
-const pointLists=[
-  ["cave","ra","tri","rv"],["pulmA","lungs","pvein","la"],["bic","lv","aorta","body"],
-  ["sa","av","his","pur"],["ra","la","rv","lv","sep"]
-];
-const markerFor={back:"cave",right:"tri",toLungs:"pulmA",fromLungs:"pvein",left:"bic",toBody:"aorta",lungs:"lungs",sa:"sa",av:"av",his:"his",pur:"pur"};
-let selectedPoint=null,pointWasPlaying=false;
+// Positions are tied to distance along each drawn route, not to chapter numbers.
+const routeFocus={
+  back:[[0,"body"],[.19,"cave"],[.96,"ra"]],
+  right:[[0,"ra"],[.36,"tri"],[.69,"rv"]],
+  toLungs:[[0,"rv"],[.16,"pulmA"],[.945,"lungs"]],
+  lungs:[[0,"lungs"]],
+  fromLungs:[[0,"lungs"],[.17,"pvein"],[.90,"la"]],
+  left:[[0,"la"],[.39,"bic"],[.69,"lv"]],
+  toBody:[[0,"lv"],[.19,"aorta"],[.86,"body"]],
+  sa:[[0,"sa"]],av:[[0,"av"]],his:[[0,"his"]],pur:[[0,"pur"]]
+};
+let activeId=null,selectedPoint=null,pointWasPlaying=false,activeSpot=null;
 const portrait=matchMedia("(max-width:620px) and (orientation:portrait)");
 const fullBox="0 0 900 440";
 const closeBoxes=[
@@ -478,64 +491,60 @@ const closeBoxes=[
 let cameraWide=null;
 function updateCamera(){
   const mobile=portrait.matches&&started&&scene>=0;
-  const wide=cameraWide??(scene===4);
+  const wide=cameraWide??(scene===4 || (scene===0&&activeId==="body"));
   $("cameraView").textContent=wide
     ?(language==="ms"?"Dekatkan":"Zoom in")
     :(language==="ms"?"Lihat rajah penuh":"Full diagram");
-  $("mobileHint").textContent=language==="ms"?"Sentuh nombor untuk meneroka":"Tap a number to explore";
+
   stage.dataset.camera=mobile&&!wide?"detail":"wide";
   const box=mobile&&!wide?closeBoxes[scene]:fullBox;
   if(art.getAttribute("viewBox")!==box)art.setAttribute("viewBox",box);
   syncPoints();
 }
-$("cameraView").onclick=()=>{cameraWide=!(cameraWide??(scene===4));updateCamera();};
+$("cameraView").onclick=()=>{cameraWide=stage.dataset.camera!=="wide";updateCamera();};
 portrait.addEventListener("change",updateCamera);
 function syncPoints(){
-  const matrix=art.getScreenCTM();
-  if(!matrix)return;
+  const b=$("activePoint"), matrix=art.getScreenCTM();
+  if(!matrix||!activeSpot||!started){b.hidden=true;return;}
   const r=stage.getBoundingClientRect();
-  for(const b of $("pointButtons").children){
-    const p=poi[b.dataset.point];
-    const q=new DOMPoint(p[2],p[3]).matrixTransform(matrix);
-    b.style.left=(q.x-r.left)+"px";b.style.top=(q.y-r.top)+"px";
+  const q=new DOMPoint(...activeSpot).matrixTransform(matrix);
+  b.hidden=q.x<r.left+15||q.x>r.right-15||q.y<r.top+15||q.y>r.bottom-15;
+  b.style.left=(q.x-r.left-stage.clientLeft)+"px";b.style.top=(q.y-r.top-stage.clientTop)+"px";
+}
+function setFocus(id,spot,path,d){
+  const isNew=activeId!==id;
+  activeId=id;
+  const p=poi[id],name=p[language==="ms"?4:5];
+  const b=$("activePoint"), opener=$("focusOpen");
+  if(isNew||$("focusName").textContent!==name){
+    $("focusName").textContent=name;
+    const action=(language==="ms"?"Terokai ":"Explore ")+name;
+    b.setAttribute("aria-label",action);opener.setAttribute("aria-label",action);
+    opener.hidden=false;
+    if(isNew&&cameraWide===null)updateCamera();
   }
-}
-function createPoints(){
-  const layer=$("pointButtons");
-  layer.setAttribute("aria-label",language==="ms"?"Titik interaktif":"Interactive anatomy points");
-  $("exploreHint").textContent=language==="ms"?"Sentuh titik untuk meneroka":"Tap a point to explore";
-  $("returnStory").textContent=language==="ms"?"Kembali ke cerita":"Back to the story";
-  const list=pointLists[scene]||[];
-  layer.hidden=!started;
-  layer.replaceChildren(...list.map((id,i)=>{
-    const t=poi[id],b=document.createElement("button"),face=document.createElement("span");
-    b.type="button";b.className="point";b.dataset.point=id;
-    b.setAttribute("aria-label",t[language==="ms"?4:5]);b.setAttribute("aria-pressed","false");b.setAttribute("aria-controls","pointStory");
-    face.className="dotface";face.setAttribute("aria-hidden","true");face.textContent=i+1;b.append(face);
-    b.onclick=()=>openPoint(id);return b;
-  }));
+  const halo=$("focusHalo"),trail=$("flowTrail");
+  // Follow the cell through vessels; for chambers the focus stays on the anatomy.
+  const vessel=["cave","pulmA","pvein","aorta"].includes(id),electric=path.classList.contains("trace");
+  const c=(vessel||electric)?[spot.x,spot.y]:p.slice(0,2);
+  activeSpot=c;
+  halo.setAttribute("cx",c[0]);halo.setAttribute("cy",c[1]);
+  halo.setAttribute("rx",vessel||electric?15:(id==="tri"||id==="bic"?21:28));
+  halo.setAttribute("ry",vessel||electric?12:(id==="tri"||id==="bic"?11:21));
+  halo.style.visibility="visible";
+  const start=Math.max(0,d-24),mid=path.getPointAtLength((start+d)/2),a=path.getPointAtLength(start);
+  trail.setAttribute("d","M"+a.x+" "+a.y+" L"+mid.x+" "+mid.y+" "+spot.x+" "+spot.y);
+  trail.setAttribute("stroke",electric?"#ffdd89":path.classList.contains("low")?"#a4c9f9":"#ffa2a9");
+  trail.style.visibility="visible";
   syncPoints();
-}
-function setRoute(id){
-  for(const {e} of tracks.values())e.classList.toggle("on",e.id===id);
 }
 function showPoint(id){
   const p=poi[id];if(!p)return;
-  const [x,y,bx,by]=p;
   $("pointName").textContent=p[language==="ms"?4:5];
   $("pointFact").textContent=p[language==="ms"?6:7];
   $("pointStory").hidden=false;
-  for(const button of $("pointButtons").children){
-    button.setAttribute("aria-pressed",String(button.dataset.point===id));
-    button.classList.remove("context");
-  }
-  const pin=$("pointPin"), leader=$("pointLeader");
-  pin.setAttribute("cx",x);pin.setAttribute("cy",y);
-  pin.setAttribute("visibility",Math.hypot(x-bx,y-by)>17?"visible":"hidden");
-  leader.setAttribute("d","M"+bx+" "+by+" Q"+((x+bx)/2)+" "+y+" "+x+" "+y);
-  leader.setAttribute("visibility",Math.hypot(x-bx,y-by)>22?"visible":"hidden");
-  cell.setAttribute("opacity","0");
-  setRoute(p[8]);
+  $("activePoint").setAttribute("aria-pressed","true");
+  $("focusOpen").setAttribute("aria-expanded","true");
 }
 function openPoint(id){
   if(selectedPoint===id){closePoint(true,true);return;}
@@ -545,19 +554,21 @@ function openPoint(id){
   if(silentFallback&&silentPlaying){silentTime=position();silentPlaying=false;cancelAnimationFrame(tick);}
   if(!silentFallback&&!track.paused)track.pause();
   showPoint(id);
+  $("returnStory").focus({preventScroll:true});
 }
 function closePoint(resume=false,focus=false){
   if(!selectedPoint)return;
-  const prior=selectedPoint, start=pointWasPlaying&&resume;
+  const start=pointWasPlaying&&resume;
   selectedPoint=null;pointWasPlaying=false;
   $("theatre").classList.remove("exploring");$("pointStory").hidden=true;
-  $("pointLeader").setAttribute("visibility","hidden");$("pointPin").setAttribute("visibility","hidden");
-  for(const button of $("pointButtons").children)button.setAttribute("aria-pressed","false");
+  $("activePoint").setAttribute("aria-pressed","false");
+  $("focusOpen").setAttribute("aria-expanded","false");
   cue=-1;render(position());
-  if(focus)$("pointButtons").querySelector('[data-point="'+prior+'"]')?.focus({preventScroll:true});
+  if(focus)$("focusOpen").focus({preventScroll:true});
   if(start&&!chapterDone&&!end)play.click();
 }
 $("returnStory").onclick=()=>closePoint(true,true);
+$("focusOpen").onclick=$("activePoint").onclick=()=>{if(activeId)openPoint(activeId);};
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&selectedPoint){ev.preventDefault();closePoint(true,true);}});
 const pointResize=new ResizeObserver(syncPoints);
 pointResize.observe(stage);pointResize.observe(art);
@@ -578,7 +589,7 @@ function render(t){
     $("closeChapters").textContent=language==="ms"?"Tutup":"Close";
     art.classList.toggle("conduct",scene===3); $("key").hidden=scene===3;
     $("plate").textContent=scene===3?L.electric:L.paper;
-    createPoints();updateCamera();
+    activeId=null;activeSpot=null;updateCamera();
     for(const id of ["heart","lung","bodyArt"])$(id).classList.toggle("dim",!organGroups[scene].includes(id));
     [...$("chapters").children].forEach((b,i)=>{if(i===scene)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
   }
@@ -595,25 +606,28 @@ function render(t){
     b.style.setProperty("--played",Math.min(100,Math.max(0,(t-start)/(last-start)*100))+"%");
   });
   $("clock").textContent=timefmt(end?Math.round(duration):t)+" / "+timefmt(Math.round(duration));
-  $("pointButtons").hidden=!started;
-  if(started&&portrait.matches&&art.getAttribute("viewBox")===fullBox&&!(cameraWide??(scene===4)))updateCamera();
-  if(!started){cell.setAttribute("opacity","0");return;}
-  syncPoints();
-  if(selectedPoint){showPoint(selectedPoint);return;}
+  $("returnStory").textContent=language==="ms"?"Kembali ke cerita":"Back to the story";
+  if(!started){
+    cell.setAttribute("opacity","0");$("focusOpen").hidden=true;$("activePoint").hidden=true;
+    $("focusHalo").style.visibility=$("flowTrail").style.visibility="hidden";return;
+  }
+  if(selectedPoint)return;
   const pct=Math.min(1,Math.max(0,(t-line.start)/Math.max(.1,line.end-line.start-.12)));
   const rails=line.rails.map(id=>tracks.get(id));
   const lengths=rails.map(({len})=>len);
-  let d=(reduced.matches?1:pct)*lengths.reduce((s,v)=>s+v,0),j=0;
+  let d=pct*lengths.reduce((s,v)=>s+v,0),j=0;
   while(j<rails.length-1&&d>lengths[j])d-=lengths[j++];
   const current=rails[j], path=current.e;
-  const spot=path.getPointAtLength(Math.min(d,current.len));
-  setRoute(path.id);
-  for(const b of $("pointButtons").children)b.classList.toggle("context",b.dataset.point===markerFor[path.id]);
+  const fraction=Math.min(1,d/current.len);
+  const focus=routeFocus[path.id].findLast(([p])=>p<=fraction)[1];
+  const at=reduced.matches?Math.floor(Math.min(d,current.len)/32)*32:Math.min(d,current.len);
+  const spot=path.getPointAtLength(at);
+  setFocus(focus,spot,path,at);
   const electrical=path.classList.contains("trace");
   const phase=Math.sin(Math.PI*pct);
   stage.classList.toggle("atrial",!reduced.matches&&scene===3&&line.rails[0]==="sa"&&pct>.53);
   stage.classList.toggle("ventricular",!reduced.matches&&scene===3&&line.rails.includes("pur")&&pct>.65);
-  const pigment=electrical?"#ffcc69":path.id==="lungs"?(pct<.53?"#325b93":"#b32f50"):path.classList.contains("low")?"#325b93":"#b32f50";
+  const pigment=electrical?"#ffcc69":"#b32f50";
   $("cell").setAttribute("fill",pigment);
   cell.setAttribute("opacity",String(.83+phase*.17));
   cell.setAttribute("transform","translate("+spot.x+" "+spot.y+")"+(electrical?" scale(.76)":""));
