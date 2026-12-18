@@ -79,6 +79,16 @@ function say(message,wait=3200) {
 }
 
 function buildMinimap(map,onSelect) {
+  const landscape=matchMedia('(min-width:671px) and (orientation:landscape)')
+  const routeMap=$('city-map-details')
+  let mobileMapOpen=routeMap.open
+  function syncMapLayout(){
+    if(landscape.matches) mobileMapOpen=routeMap.open
+    routeMap.open=landscape.matches||mobileMapOpen
+  }
+  syncMapLayout()
+  landscape.addEventListener('change',syncMapLayout)
+
   const canvas=$('mini'), context=canvas.getContext('2d')
   const routeColor=getComputedStyle(canvas).getPropertyValue('--surface').trim()
   const backdrop=document.createElement('canvas')

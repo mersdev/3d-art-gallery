@@ -446,3 +446,73 @@ dialog{overscroll-behavior:contain}
   .camera-controls .camera-actions{margin-top:2px;gap:5px}
 }
 @media (max-height:500px) and (orientation:landscape){.world-stage{height:clamp(235px,66svh,400px)}}
+
+@media (min-width:671px) and (orientation:landscape) {
+  #game {
+    --edge: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --map-top: calc(62px + max(12px, env(safe-area-inset-top)));
+    --dock: calc(96px + max(10px, env(safe-area-inset-bottom)));
+    height: 100dvh;
+    padding: 0 var(--edge) max(10px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .world-stage { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+  .loading, #notice, #coach { color: var(--ink) }
+  #world { touch-action: none }
+  .masthead { padding: max(12px, env(safe-area-inset-top)) 0 0; background: none; border: 0; pointer-events: none }
+  .brand, .top-actions { pointer-events: auto }
+  .brand { background: var(--surface); border-radius: 12px; padding: 5px 14px 5px 6px; box-shadow: var(--lift) }
+  .masthead h1 { font-size: clamp(22px, 2.4vw, 32px) }
+  .mission { margin: 0; width: min(43vw, 412px); padding: 10px }
+  .mission h2 { font-size: clamp(19px, 2vw, 24px) }
+  .look-label { top: auto; bottom: calc(var(--dock) + 62px); left: auto; right: var(--edge) }
+  .view-tools { bottom: var(--dock); right: var(--edge) }
+  .gesture-tip, .world-stage .lower-controls, .world-stage #joystick { bottom: var(--dock); left: var(--edge) }
+  .destination-tray {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 5px 6px;
+    margin: auto auto 0;
+    width: min(100%, 1180px);
+    padding: 8px;
+    border-radius: 13px;
+    background: #fff6e8ed;
+    box-shadow: var(--lift);
+  }
+  .stops-row { grid-area: 1 / 1; justify-content: start; margin: 0 }
+  .stops-row h2 { font-size: 16px }
+  .world-credit { grid-area: 1 / 1 / 2 / -1; justify-self: end; margin: 0 }
+  .destination-buttons { grid-column: 1 }
+  .city-map-details { margin: 0 }
+  .city-map-details summary { gap: 8px }
+  .city-map-details[open] summary { background: #f9e1c0; border-radius: inherit }
+  .city-map-details[open] summary span:last-child { transform: rotate(180deg) }
+  .city-map-details .map {
+    position: fixed;
+    top: var(--map-top);
+    right: var(--edge);
+    /* Fit the 1.24:1 map above the view controls, allowing for its header and footer. */
+    width: min(310px, 27vw, (100dvh - var(--map-top) - var(--dock) - 170px) * 1.24);
+    margin: 0;
+    box-shadow: var(--lift);
+  }
+  #game > #coach { bottom: calc(var(--dock) + 62px); left: var(--edge) }
+}
+@media (min-width:671px) and (orientation:landscape) and (max-width:950px) {
+  .destination-buttons button { font-size: 11px; gap: 4px; padding: 4px }
+  .city-map-details summary { width: 80px; padding: 4px 6px; line-height: 1.1 }
+  .city-map-details summary span:last-child { display: none }
+}
+@media (min-width:671px) and (orientation:landscape) and (max-height:540px) {
+  .look-label, .map-head, .map-foot, #mission-label { display: none }
+  .mission { padding: 7px; min-height: 0 }
+  .city-map-details .map { width: min(27vw, (100dvh - var(--map-top) - var(--dock) - 64px) * 1.24) }
+  .map .pin { width: 30px; height: 30px }
+  .map .pin span { width: 19px; height: 19px }
+  .world-stage #joystick { width: 76px; height: 76px }
+}
