@@ -119,17 +119,12 @@ dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#211629d9}
 #pointButtons .point[hidden]{display:none}
 #pointButtons .point:before{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:50%;box-shadow:0 0 0 2px #492f41cc}
 #pointButtons .point[aria-pressed=true]:before{background:var(--gold);color:var(--gold)}
-#focusOpen{min-width:0;min-height:44px;padding:5px 10px;display:inline-flex;gap:8px;align-items:center;text-align:left;background:#382b3d;border:1px solid #a68495;color:var(--paper);box-shadow:none;font:700 .84rem/1.2 system-ui}
-#focusOpen[hidden],main.exploring #focusOpen{visibility:hidden;pointer-events:none}
-#focusOpen svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8}
-#focusOpen:focus-visible,#pointButtons .point:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.mobileExplore{display:none}
-main.is-playing .mobileExplore{display:flex;position:absolute;left:0;right:0;bottom:calc(179px + env(safe-area-inset-bottom));justify-content:center;z-index:5;pointer-events:none}
-#focusOpen,#cameraView{pointer-events:auto}
-#cameraView{display:none}
-@media(max-height:530px) and (orientation:landscape){
-  main.is-playing .mobileExplore{inset:56px 13px auto auto}
-}
+#focusOpen{position:absolute;z-index:3;width:max-content;max-width:min(158px,49%);min-height:44px;min-width:44px;padding:5px 10px;display:grid;place-items:center;background:#ffe9bd;color:#35243a;border:1px solid #ffeecb;border-radius:6px 12px 6px 12px;box-shadow:0 2px 0 #885b50,0 4px 10px #2117248c;text-align:center;text-wrap:balance;font:800 clamp(.84rem,2.9vw,1rem)/1.15 system-ui;pointer-events:auto;touch-action:manipulation}
+#focusOpen[hidden],#focusLeader[hidden]{display:none}
+#focusOpen:focus-visible,#pointButtons .point:focus-visible{outline:2px solid #fff6e1;outline-offset:3px}
+#focusLeader{position:absolute;z-index:2;height:0;border-top:2px solid #ffde9e;filter:drop-shadow(0 1px 1px #432942);transform-origin:left center;pointer-events:none}
+.mobileExplore,#cameraView{display:none}
+
 #pointStory{position:absolute;z-index:3;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));text-align:center;max-width:min(650px,91vw);margin:auto;color:var(--paper);text-shadow:0 2px 5px #190f1d;pointer-events:none}
 #pointStory h3{font:600 clamp(1.25rem,4vw,2.1rem)/1.1 Georgia,serif;color:var(--gold);margin:0 0 5px}
 #pointStory p{font:500 clamp(.93rem,2vw,1.28rem)/1.34 Georgia,serif;margin:0;text-wrap:balance}
@@ -146,7 +141,7 @@ main:not(.exploring) #returnStory{display:none}
   main.is-playing .filmHead{position:relative;inset:auto;padding:calc(12px + env(safe-area-inset-top)) 14px 8px;min-height:62px}
   main.is-playing .filmHead h2{font-size:clamp(1.2rem,5.2vw,1.7rem);text-wrap:initial}
   .mobileExplore{display:none;justify-content:space-between;align-items:center;gap:6px;padding:0 14px 5px}
-  main.is-playing .mobileExplore{display:flex;position:relative;inset:auto;justify-content:space-between}
+  main.is-playing .mobileExplore{display:flex;justify-content:flex-end}
   #cameraView{display:block}
   #cameraView{width:auto;min-width:0;min-height:44px;padding:4px 10px;font:700 .75rem system-ui;white-space:nowrap;background:#382b3d;border:1px solid #a68495;color:#fff3dd;box-shadow:none}
   main.is-playing .stage{position:relative;inset:auto;display:block;margin-inline:8px;height:clamp(258px,51svh,440px);border-radius:14px;border:1px solid #85647780}
@@ -174,7 +169,7 @@ main:not(.exploring) #returnStory{display:none}
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
 <section class="intro"><p class="eyebrow" id="course">Biologi SPM · Tingkatan 4</p><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
 <section id="player" class="player" aria-label="Animasi papercraft">
-<div class="mobileExplore"><button id="focusOpen" type="button" aria-controls="pointStory" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg><span id="focusName"></span></button><button id="cameraView" type="button">Lihat rajah penuh</button></div>
+<div class="mobileExplore"><button id="cameraView" type="button">Lihat rajah penuh</button></div>
 <div class="stage" id="stage"><span class="plate" id="plate">Diorama kertas · model ringkas</span>
 <svg id="art" viewBox="0 0 900 440" role="img" aria-labelledby="artTitle artDesc">
 <desc id="artTitle">Diorama peredaran darah manusia</desc><desc id="artDesc">Peparu di kiri, jantung di tengah dan tisu badan di kanan. Laluan biru dan merah menunjukkan aliran darah; laluan emas ialah impuls elektrik. Warna biru digunakan sebagai kod rajah sahaja.</desc>
@@ -386,7 +381,11 @@ main:not(.exploring) #returnStory{display:none}
 <g id="moving" aria-hidden="true" opacity="0"><ellipse rx="13" ry="10" fill="#38274a" opacity=".35" cy="5"/><path d="M-13-2 -7-10 6-10 13-2 10 8 0 11-10 8Z" id="cell" fill="#a93957" stroke="#fff1cb" stroke-width="2"/><path d="M-6-2 0-5 6-2 4 3-4 3Z" fill="#fff1cb" opacity=".55"/></g>
 
 </svg>
-<div id="pointButtons"><button type="button" class="point" id="activePoint" tabindex="-1" aria-controls="pointStory" aria-pressed="false" hidden></button></div>
+<div id="pointButtons">
+<span id="focusLeader" aria-hidden="true" hidden></span>
+<button type="button" class="point" id="activePoint" tabindex="-1" aria-controls="pointStory" aria-pressed="false" hidden></button>
+<button id="focusOpen" type="button" aria-controls="pointStory" aria-expanded="false" hidden><span id="focusName"></span></button>
+</div>
 <div class="key" id="key"><span id="artLow">Kurang oksigen</span><span id="artHigh">Kaya oksigen</span></div>
 </div>
 <div id="pointStory" role="status" hidden><h3 id="pointName"></h3><p id="pointFact"></p></div>
@@ -504,12 +503,34 @@ function updateCamera(){
 $("cameraView").onclick=()=>{cameraWide=stage.dataset.camera!=="wide";updateCamera();};
 portrait.addEventListener("change",updateCamera);
 function syncPoints(){
-  const b=$("activePoint"), matrix=art.getScreenCTM();
-  if(!matrix||!activeSpot||!started){b.hidden=true;return;}
+  const b=$("activePoint"), label=$("focusOpen"), leader=$("focusLeader"), matrix=art.getScreenCTM();
+  if(!matrix||!activeSpot||!started){b.hidden=leader.hidden=true;return;}
   const r=stage.getBoundingClientRect();
   const q=new DOMPoint(...activeSpot).matrixTransform(matrix);
-  b.hidden=q.x<r.left+15||q.x>r.right-15||q.y<r.top+15||q.y>r.bottom-15;
-  b.style.left=(q.x-r.left-stage.clientLeft)+"px";b.style.top=(q.y-r.top-stage.clientTop)+"px";
+  const sw=stage.clientWidth,sh=stage.clientHeight;
+  const x=q.x-r.left-stage.clientLeft,y=q.y-r.top-stage.clientTop;
+  b.hidden=x<12||x>sw-12||y<12||y>sh-12;
+  b.style.left=x+"px";b.style.top=y+"px";
+  if(label.hidden||!sw||!sh)return;
+  const w=label.offsetWidth,h=label.offsetHeight,pad=8,gap=28;
+  const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+  const tx=clamp(x,3,sw-3),ty=clamp(y,3,sh-3);
+  const side=tx<sw/2?-1:1,vertical=ty<sh/2?-1:1;
+  const at=(axis,dir)=>{
+    if(axis==="x"){
+      const left=dir<0?tx-gap-w:tx+gap;
+      return left>=pad&&left+w<=sw-pad?[left,clamp(ty-h/2,pad,sh-pad-h)]:null;
+    }
+    const top=dir<0?ty-gap-h:ty+gap;
+    return top>=pad&&top+h<=sh-pad?[clamp(tx-w/2,pad,sw-pad-w),top]:null;
+  };
+  const [left,top]=at("x",side)??at("y",vertical)??at("x",-side)??at("y",-vertical)??[pad,pad];
+  label.style.left=left+"px";label.style.top=top+"px";
+  // Draw the leader from the label edge to the selected anatomy, never across the name.
+  const sx=clamp(tx,left,left+w),sy=clamp(ty,top,top+h),dx=tx-sx,dy=ty-sy,len=Math.hypot(dx,dy);
+  leader.hidden=len<=9;
+  leader.style.left=sx+"px";leader.style.top=sy+"px";leader.style.width=Math.max(0,len-7)+"px";
+  leader.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
 }
 function setFocus(id,spot,path,d){
   const isNew=activeId!==id;
@@ -608,7 +629,7 @@ function render(t){
   $("clock").textContent=timefmt(end?Math.round(duration):t)+" / "+timefmt(Math.round(duration));
   $("returnStory").textContent=language==="ms"?"Kembali ke cerita":"Back to the story";
   if(!started){
-    cell.setAttribute("opacity","0");$("focusOpen").hidden=true;$("activePoint").hidden=true;
+    cell.setAttribute("opacity","0");$("focusOpen").hidden=true;$("activePoint").hidden=true;$("focusLeader").hidden=true;
     $("focusHalo").style.visibility=$("flowTrail").style.visibility="hidden";return;
   }
   if(selectedPoint)return;
