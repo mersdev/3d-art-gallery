@@ -385,6 +385,11 @@ dialog a { color: var(--accent); font-weight: 500 }
   .quiet, .primary, .close { transition: none }
 }
 
+.view-button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 11px;border:1px solid #d7ba94;background:#fff6e7;color:#5b2529;border-radius:9px;font-weight:760;font-size:12px;white-space:nowrap}
+.view-button:hover{background:#f4e6d1}.view-button.zoom{font-size:20px}.view-button[aria-pressed=true]{background:#6d292c;color:#fff3d2;border-color:#6d292c}.view-button:disabled{opacity:.43;cursor:default}
+
+@media (width < 671px), (orientation: portrait) {
+.landscape-help { display: none }
 /* Responsive framing and touch-first controls for the WebGL city. */
 body{overflow:auto;background:#f4eddd;color:#352827}
 #game{height:auto;min-height:100dvh;overflow:visible;background:#f4eddd;padding:0 0 max(12px,env(safe-area-inset-bottom))}
@@ -397,8 +402,6 @@ body{overflow:auto;background:#f4eddd;color:#352827}
 .look-label{position:absolute;top:12px;left:12px;max-width:65%;border-radius:10px;background:#472a25e7;color:#fff6e7;padding:7px 10px;pointer-events:none;box-shadow:0 4px 14px #41201813}
 .look-label strong{display:block;font-size:13px;font-weight:780;line-height:1.2}.look-label span{display:block;margin-top:3px;font-size:10px;color:#ead6b4}
 .view-tools{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;padding:4px;background:#fff6e8df;box-shadow:0 5px 22px #4e2a242e;border-radius:13px}
-.view-button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 11px;border:1px solid #d7ba94;background:#fff6e7;color:#5b2529;border-radius:9px;font-weight:760;font-size:12px;white-space:nowrap}
-.view-button:hover{background:#f4e6d1}.view-button.zoom{font-size:20px}.view-button[aria-pressed=true]{background:#6d292c;color:#fff3d2;border-color:#6d292c}.view-button:disabled{opacity:.43;cursor:default}
 .gesture-tip{position:absolute;bottom:15px;left:12px;border-radius:8px;padding:5px 8px;background:#412920e8;color:#fff1d5;pointer-events:none;font-size:11px;font-weight:640;line-height:1.23}
 .world-stage .loading{z-index:8}.world-stage .loading .brand-seal{width:60px;height:60px}
 .world-stage #joystick{right:auto;left:14px;bottom:46px;width:94px;height:94px;z-index:2;user-select:none;touch-action:none}
@@ -447,65 +450,27 @@ dialog{overscroll-behavior:contain}
 }
 @media (max-height:500px) and (orientation:landscape){.world-stage{height:clamp(235px,66svh,400px)}}
 
-.landscape-help { display: none }
+}
+
+/* Use the original full-screen game layout in landscape. */
 @media (min-width:671px) and (orientation:landscape) {
-  #game { height: 100dvh; padding: 0; overflow: hidden }
-  .world-stage { width: 100%; height: 100% }
-  #world { touch-action: none }
-  .masthead { position: absolute; inset: 0 0 auto; justify-content: start; background: #601413f5 }
-  .masthead .mission {
-    width: auto;
-    min-height: 0;
-    padding: 0;
-    margin: 0 auto 0 0;
-    gap: clamp(12px, 2vw, 28px);
-    background: none;
-    border: 0;
-    box-shadow: none;
-  }
-  #mission-label { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase }
-  .masthead .mission h2 { margin: 0; font-size: clamp(20px, 2vw, 24px) }
-  .mission-actions { display: flex; gap: 6px }
-  .mission-actions button, .mission-actions #open-camera { min-height: 44px }
-  #guide { background: #ffcb51; border-color: #ffcb51 }
-  #guide:hover { background: #ffdc84 }
-  #count { color: #ffda75; font-size: 16px; font-weight: 750 }
-  .brand h1, #mission-detail, .look-label, .lower-controls, .gesture-tip,
-  .stops-row, .destination-buttons, .city-map-details summary,
-  .map-head, .map-foot, .world-credit span, .mobile-help, #coach-start { display: none }
-  .loading, #notice { color: var(--ink) }
-  .destination-tray {
-    position: absolute;
-    left: max(2.5vw, env(safe-area-inset-left));
-    bottom: max(3dvh, env(safe-area-inset-bottom));
-    width: clamp(168px, min(19vw, 39dvh), 292px);
-    margin: 0;
-  }
-  .city-map-details { margin: 0; border: 0; background: none }
-  .city-map-details .map {
-    width: 100%;
-    margin: 0;
-    border: 3px solid #1a2023dc;
-    border-radius: 8px;
-    box-shadow: 0 3px 14px #0004;
-  }
-  #map-face #guide-toggle { position: absolute; inset: 0; z-index: 1; opacity: 0 }
-  #map-face:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px }
-  #pins { z-index: 2; pointer-events: none }
-  #pins .pin { pointer-events: auto }
+  .look-label, .gesture-tip, .stops-row, .destination-buttons, .world-credit,
+  .city-map-details summary, .mobile-help, .world-stage .view-tools { display: none }
+  .view-tools { display: flex; gap: 4px; margin-bottom: 12px }
+  .camera-controls { position: fixed; inset: 0; margin: auto; transform: none }
+  .camera-controls:not([open]) { display: none }
   #pins .pin:first-child { margin-left: 20px }
-  .map .pin { width: 32px; height: 32px }
-  .map .pin span { width: clamp(19px, 1.5vw, 23px); height: auto; aspect-ratio: 1; box-shadow: 0 1px 3px #0007 }
-  .world-credit { margin: 3px 0 0; text-align: center; font-size: 10px }
-  .world-credit a { color: white; text-shadow: 0 1px 3px black, 0 0 3px black }
-  .world-stage #joystick {
-    left: auto;
-    right: max(3vw, env(safe-area-inset-right));
-    bottom: max(5dvh, env(safe-area-inset-bottom));
-    background: #15191d50;
-    border-color: #fffc;
+  @media (max-height: 500px) {
+    :root { --header: 62px }
+    .brand-seal { width: 42px; height: 42px }
+    .masthead h1 { font-size: 24px }
+    .mission { padding: 7px; gap: 8px }
+    #mission-detail { display: none }
+    .map { width: min(176px, 45dvh, 100dvh - 190px) }
+    .map-foot { font-size: 9px; padding-inline: 4px }
   }
-  #stick { background: #fffb; border: 0 }
-  .landscape-help { display: block }
-  .view-tools { position: static; background: none; box-shadow: none; padding: 0; margin-bottom: 12px }
+  @media (max-height: 350px) {
+    .map-foot span { display: none }
+    .map-foot { justify-content: center }
+  }
 }

@@ -265,8 +265,6 @@ async function main(){
   const voucherStatus=$('voucher-status'), claimStatus=$('claim-status')
   const paused=()=>passport.open||campaign.open||quickGuide.open||voucherDialog.open
   const routeMap=$('city-map-details'), viewTools=document.querySelector('.view-tools')
-  const topActions=document.querySelector('.top-actions'), menuActions=quickGuide.querySelector('.guide-actions')
-  const mission=document.querySelector('.mission')
   let mobileMapOpen=routeMap.open, mobileLookout=orbiting
   function syncLayout(){
     dirtyMap=renderAgain=true
@@ -283,15 +281,10 @@ async function main(){
       mobileLookout=orbiting
       routeMap.open=true
       setLookout(false)
-      hideCoach()
-      $('map-face').prepend($('guide-toggle'))
-      menuActions.before(viewTools)
-      topActions.before(mission)
+      quickGuide.querySelector('.guide-actions').before(viewTools)
     }else{
       routeMap.open=mobileMapOpen
       if(!guided&&!cameraOpen) setLookout(mobileLookout)
-      topActions.prepend($('guide-toggle'))
-      $('world-stage').after(mission)
       $('world-stage').querySelector('.lower-controls').before(viewTools)
     }
   }
@@ -657,7 +650,7 @@ async function main(){
     const nextLabel=landscape.matches?'Next destination':'Next landmark'
     $('mission-label').textContent=guided?'Cow ride':upcoming?nextLabel:active?'Photo spot':'Nearby landmark'
     $('mission-name').textContent=postcardLandmark(focus)
-    $('mission-detail').textContent=guided?'Move to dismount':upcoming?'':complete&&!cameraOpen?'All five chops collected'
+    $('mission-detail').textContent=guided?'Move to dismount':upcoming?(landscape.matches?'Find the gold marker by the entrance':''):complete&&!cameraOpen?'All five chops collected'
       :active?(cameraOpen?'Choose a postcard.':done?'Chop earned · retake anytime':'Open the camera to choose a postcard'):'Find the gold marker by the entrance'
     guide.hidden=cameraOpen||!!active&&!guided&&!upcoming
     guide.textContent=guided?'Dismount':'Ride there'
