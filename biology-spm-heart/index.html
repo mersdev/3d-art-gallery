@@ -52,10 +52,58 @@ button.primary{background:#ffd589;color:#2d241a;border-color:#ffe2a2;box-shadow:
 .sheet-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.sheet-title button{flex-shrink:0}#chapterDrawer footer{padding-top:4px}
 @media(max-width:620px){.stage svg{width:min(100vw,960px);max-width:100vw;transform:translateY(-4vh)}.stage.zoom svg{transform:translateY(-4vh) scale(1.1)}.key{bottom:calc(160px + env(safe-area-inset-bottom))}.buttons{gap:5px}.buttons button{padding-inline:8px}#caption{bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media(max-height:530px){main{min-height:385px}.stage svg{width:min(99vw,153vh);transform:translateY(-3vh)}.stage.zoom svg{transform:translateY(-3vh) scale(1.1)}.key{bottom:143px}header{padding-top:5px}.intro,.caption>div{top:52px}.caption h2{font-size:1.23rem}#caption{font-size:1rem;bottom:58px}.transport{padding:48px 10px 8px}.buttons button{min-height:42px}}
+
+/* Melaka's theatre controls, using the original Biology plum and paper palette. */
+:root{--bg:#211b29;--paper:#fff3dd;--muted:#dfcbd7;--gold:#ffdb86;--rose:#ff9e9a;--line:#8e7184}
+body{background:var(--bg)}
+.stage{background:radial-gradient(ellipse at 52% 47%,#694153,#3c293d 55%,#211b29 94%)}
+.stage:after{box-shadow:inset 0 0 min(18vw,200px) #1f14236e}
+.stage svg{filter:drop-shadow(0 15px 21px #241525a8)}
+.intro h1 i{color:var(--rose)}
+.intro .eyebrow{display:inline-block;color:var(--gold);margin:0 0 8px}
+.filmHead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:calc(env(safe-area-inset-top) + clamp(14px,3.5vh,40px)) clamp(14px,4vw,65px) 55px;background:linear-gradient(#1a1422e8,#21172765,transparent);pointer-events:none;text-shadow:0 2px 5px #211724}
+.filmHead h2{font:500 clamp(1.47rem,3.4vw,3rem)/1.08 Georgia,serif;margin:5px 0 0;text-wrap:balance}
+.filmTools{flex-shrink:0;display:flex;gap:7px;align-items:center;justify-content:flex-end;pointer-events:auto}
+.filmTools button,.buttons button{min-width:44px;min-height:44px;background:#322637dc;color:#fff3dd;border:1px solid #c2a2a886;border-radius:5px 12px 5px 12px;box-shadow:0 2px 0 #180f1f7a;text-shadow:none}
+.filmTools button:hover,.buttons button:hover{background:#4b3750}
+.filmTools button{padding:8px 10px;white-space:nowrap}
+#chapterTotal{color:var(--gold);font-variant-numeric:tabular-nums}
+#sound{padding:8px;width:44px}
+#sound svg{width:17px;height:17px;vertical-align:middle;stroke:currentColor;stroke-width:2;fill:none}
+#sound .speaker{fill:currentColor;stroke:none}
+#sound[aria-pressed=false] .sound-wave,#sound[aria-pressed=true] .sound-x{display:none}
+#sound[aria-pressed=true]{color:var(--gold)}
+main:not(.is-playing) .filmHead{visibility:hidden}
+.transport{background:linear-gradient(transparent,#201727d4 48%,#211b29fa 80%)}
+#caption{text-shadow:0 2px 5px #130e19,0 1px 2px #130e19}
+#repeat{padding:7px 9px}
+#repeat svg{width:19px;height:19px}
+dialog#opening,dialog#chapterDrawer{background:#302636;border-color:#c9a376;color:var(--paper);box-shadow:0 5px 0 #74524e,0 20px 74px #130e19bf}
+dialog#opening::backdrop,dialog#chapterDrawer::backdrop{background:#211629d9}
+.gate h2,#chaptersTitle,.gate p:not(.gate-label){color:var(--paper)}
+.gate-langs button,.gate-actions button:not(.primary),.sheet-title button,#settings,.chapters button{background:#3b2d40;border-color:#9f788e;color:var(--paper);box-shadow:none}
+.gate-langs button[aria-pressed=true],.chapters button[aria-current=step]{border-color:var(--gold);color:var(--gold);background:#503744}
+.gate-actions .primary{background:var(--gold);border-color:#ffe3a2;color:#332229}
+#settings{margin-top:5px}
+@media(max-width:620px){.filmHead{gap:6px;padding-top:calc(13px + env(safe-area-inset-top));padding-bottom:29px}.filmHead h2{font-size:clamp(1.23rem,5.4vw,1.65rem);margin-top:3px}.filmTools{gap:5px}.filmTools button{font-size:.73rem;padding-inline:8px}.filmTools #sound{padding-inline:5px}.buttons{gap:7px}#caption{bottom:calc(75px + env(safe-area-inset-bottom))}}
+@media(max-height:510px){.filmHead{padding-top:8px;padding-bottom:20px}.filmHead h2{font-size:1.26rem}.transport{padding-bottom:8px}#caption{bottom:59px}}
+
+#anatomy-labels .pointer{fill:none;stroke:#f7dac0;stroke-opacity:.84;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#anatomy-labels .pin{fill:#fff0d5;stroke:#503947;stroke-width:2.5}
+#anatomy-labels .tag-paper{fill:#f6e7cc;stroke:#c7a88c;stroke-width:1.7;filter:url(#paperShadow)}
+#anatomy-labels .tag-name{fill:#372739;font:750 24px system-ui,sans-serif;letter-spacing:-.03em}
+#anatomy-labels .tag-paper.tint-low{fill:#dbe7f5;stroke:#9db4d1}
+#anatomy-labels .tag-paper.tint-high{fill:#f5d9d5;stroke:#cf9b9f}
+#anatomy-labels .active .tag-paper{stroke:#a96e3a;stroke-width:3.2;fill:#ffdea4}
+#anatomy-labels .active .pin{fill:#ffd680;stroke:#835233}
+#anatomy-labels .active .pointer{stroke:#ffda88;stroke-width:3}
+.stage.zoom svg{transform:translateY(-3vh) scale(1.03)}
+@media(max-width:620px){.stage.zoom svg{transform:translateY(-4vh) scale(1)}}
+@media(max-height:530px){.stage.zoom svg{transform:translateY(-3vh) scale(1.03)}}
 </style>
 </head><body><main id="theatre">
-<header><a href="../">3D Art Gallery</a><div class="head-tools"><span class="eyebrow" id="course">Biologi SPM · Tingkatan 4</span><button type="button" id="chapterMenu" aria-haspopup="dialog">Babak 1 / 5</button><button type="button" id="settings" aria-label="Language and sound / Bahasa dan suara">BM / EN</button></div></header>
-<section class="intro"><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
+<header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
+<section class="intro"><p class="eyebrow" id="course">Biologi SPM · Tingkatan 4</p><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
 <section id="player" class="player" aria-label="Animasi papercraft">
 <div class="stage" id="stage"><span class="plate" id="plate">Diorama kertas · model ringkas</span>
 <svg id="art" viewBox="0 0 900 440" role="img" aria-labelledby="artTitle artDesc">
@@ -129,22 +177,21 @@ button.primary{background:#ffd589;color:#2d241a;border-color:#ffe2a2;box-shadow:
 </g>
 <g id="moving" aria-hidden="true" opacity="0"><ellipse rx="13" ry="10" fill="#38274a" opacity=".35" cy="5"/><path d="M-13-2 -7-10 6-10 13-2 10 8 0 11-10 8Z" id="cell" fill="#a93957" stroke="#fff1cb" stroke-width="2"/><path d="M-6-2 0-5 6-2 4 3-4 3Z" fill="#fff1cb" opacity=".55"/></g>
 
-</svg>
+<g id="anatomy-labels"></g></svg>
 <div class="key" id="key"><span id="artLow">Kurang oksigen</span><span id="artHigh">Kaya oksigen</span></div>
 </div>
-<div class="caption"><div><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><p class="caption-text" id="caption">Tekan Main untuk mengikuti cerita dengan narasi Bahasa Melayu.</p></div>
+<div class="caption"><p class="caption-text" id="caption">Tekan Main untuk mengikuti cerita dengan narasi Bahasa Melayu.</p></div>
 <div class="transport">
 <p id="notice" class="notice" role="status" hidden></p>
 <div class="buttons">
-<button id="prev" type="button" aria-label="Babak sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
-<button id="play" class="primary" type="button">Main</button>
-<button id="next" type="button" aria-label="Babak seterusnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
-<span class="spacer"></span><span id="clock" class="clock" aria-hidden="true"></span>
-<button id="sound" type="button" aria-pressed="true" aria-label="Narasi dihidupkan. Tekan untuk senyapkan.">Suara: hidup</button>
+<button id="repeat" type="button" aria-label="Ulang babak" title="Ulang babak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 1.8 5.4M4.5 5v6h6"/></svg></button>
+<button id="play" type="button">Main</button>
+<button id="next" type="button">Babak seterusnya</button>
+<span id="clock" class="sr" aria-hidden="true"></span>
 </div>
 
 </div></section>
-<dialog id="chapterDrawer" aria-labelledby="chaptersTitle"><div class="sheet-title"><h2 id="chaptersTitle">Babak</h2><button id="closeChapters" type="button">Tutup</button></div><nav id="chapters" class="chapters" aria-label="Pilih babak"></nav><footer><span id="footerText">Bab 10 · Di dalam diorama, biru ialah kod untuk darah kurang oksigen, bukan warna sebenar darah. </span><a id="reference" href="https://ilmustudio.com/wp-content/uploads/2025/08/11.08.2025-F4-BIOLOGI-BUKU-TEKS-BAB-10-SIR-ASHRAAF.pdf#page=8">Rujukan: Buku teks KPM</a></footer></dialog>
+<dialog id="chapterDrawer" aria-labelledby="chaptersTitle"><div class="sheet-title"><h2 id="chaptersTitle">Babak</h2><button id="closeChapters" type="button">Tutup</button></div><nav id="chapters" class="chapters" aria-label="Pilih babak"></nav><button type="button" id="settings">Bahasa / English</button><footer><span id="footerText">Bab 10 · Di dalam diorama, biru ialah kod untuk darah kurang oksigen, bukan warna sebenar darah. </span><a id="reference" href="https://ilmustudio.com/wp-content/uploads/2025/08/11.08.2025-F4-BIOLOGI-BUKU-TEKS-BAB-10-SIR-ASHRAAF.pdf#page=8">Rujukan: Buku teks KPM</a> · <a id="gallery" href="../">3D Art Gallery</a></footer></dialog>
 <audio id="narration" preload="none" muted></audio>
 <dialog id="opening" aria-labelledby="gateTitle" aria-describedby="gateDesc">
 <div class="gate"><p class="eyebrow gate-label" id="gateLabel">SPM BIOLOGI · JEJAK SATU DENYUT</p>
@@ -157,7 +204,7 @@ const SCENES_MS = [{"title":"Kembali ke jantung","short":"Jantung kanan"},{"titl
 const CUES_MS = [{"scene":0,"text":"Kita ikut satu sel darah merah. Selepas melepaskan oksigen kepada tisu, ia kembali ke jantung melalui vena kava.","rails":["back"],"id":"c00","start":0,"end":9.68},{"scene":0,"text":"Ia tiba di atrium kanan, lalu melalui injap trikuspid untuk masuk ke ventrikel kanan.","rails":["right"],"id":"c01","start":9.68,"end":16.03},{"scene":1,"text":"Ventrikel kanan mengepam darah ke peparu melalui arteri pulmonari.","rails":["toLungs"],"id":"c10","start":16.03,"end":20.7},{"scene":1,"text":"Di peparu, darah mengambil oksigen dan melepaskan karbon dioksida.","rails":["lungs"],"id":"c11","start":20.7,"end":26.04},{"scene":1,"text":"Vena pulmonari membawa darah kaya oksigen kembali ke atrium kiri.","rails":["fromLungs"],"id":"c12","start":26.04,"end":30.72},{"scene":2,"text":"Darah dari atrium kiri melalui injap bikuspid, lalu masuk ke ventrikel kiri.","rails":["left"],"id":"c20","start":30.72,"end":36.66},{"scene":2,"text":"Ventrikel kiri mengepam darah melalui aorta ke seluruh badan. Dindingnya lebih tebal kerana perlu menghasilkan tekanan yang lebih tinggi.","rails":["toBody"],"id":"c21","start":36.66,"end":46.71},{"scene":2,"text":"Di tisu badan, darah melepaskan oksigen dan kembali ke jantung melalui vena kava.","rails":["back"],"id":"c22","start":46.71,"end":52.84},{"scene":3,"text":"Apa yang membuatkan jantung berdenyut? Nodus sinoatrium, perentak semula jadi jantung, memulakan impuls. Kedua-dua atrium mengecut.","rails":["sa"],"id":"c30","start":52.84,"end":64.83},{"scene":3,"text":"Impuls diperlahankan seketika di nodus atrioventrikel, memberi masa untuk ventrikel diisi.","rails":["av"],"id":"c31","start":64.83,"end":71.8},{"scene":3,"text":"Impuls kemudian melalui berkas His dan gentian Purkinje. Kedua-dua ventrikel mengecut dan mengepam darah keluar.","rails":["his","pur"],"id":"c32","start":71.8,"end":80.86},{"scene":4,"text":"Itulah peredaran berganda. Litar pulmonari membawa darah dari jantung ke peparu, kemudian kembali ke jantung.","rails":["right","toLungs","fromLungs"],"id":"c40","start":80.86,"end":89.51},{"scene":4,"text":"Litar sistemik membawa darah dari jantung ke seluruh badan, kemudian kembali semula. Kedua-dua litar bekerja setiap kali jantung berdenyut.","rails":["left","toBody","back"],"id":"c41","start":89.51,"end":99.96}];
 const SCENES_EN=[{"title":"Back to the heart","short":"Right heart"},{"title":"Picking up oxygen","short":"Lungs"},{"title":"Delivering oxygen","short":"Body"},{"title":"The signal that starts a heartbeat","short":"Heartbeat"},{"title":"Two circuits, one journey","short":"Two circuits"}];
 const CUES_EN=[{"scene":0,"text":"Follow one red blood cell. After delivering oxygen to the tissues, it returns to the heart through the vena cava.","rails":["back"],"id":"c00","start":0,"end":8.34},{"scene":0,"text":"It arrives in the right atrium, then passes through the tricuspid valve into the right ventricle.","rails":["right"],"id":"c01","start":8.34,"end":14.34},{"scene":1,"text":"The right ventricle pumps blood to the lungs through the pulmonary artery.","rails":["toLungs"],"id":"c10","start":14.34,"end":18.75},{"scene":1,"text":"In the lungs, the blood picks up oxygen and releases carbon dioxide.","rails":["lungs"],"id":"c11","start":18.75,"end":23.55},{"scene":1,"text":"The pulmonary veins carry oxygen-rich blood back to the left atrium.","rails":["fromLungs"],"id":"c12","start":23.55,"end":28.13},{"scene":2,"text":"Blood flows from the left atrium through the bicuspid valve into the left ventricle.","rails":["left"],"id":"c20","start":28.13,"end":33.49},{"scene":2,"text":"The left ventricle pumps blood through the aorta to the whole body. Its wall is thicker because it must generate more pressure.","rails":["toBody"],"id":"c21","start":33.49,"end":41.8},{"scene":2,"text":"In the body tissues, the blood releases oxygen and returns to the heart through the vena cava.","rails":["back"],"id":"c22","start":41.8,"end":47.7},{"scene":3,"text":"What makes the heart beat? The sinoatrial node, the heart's natural pacemaker, starts an electrical signal. Both atria contract.","rails":["sa"],"id":"c30","start":47.7,"end":58.46},{"scene":3,"text":"The signal slows briefly at the atrioventricular node. This gives the ventricles time to fill.","rails":["av"],"id":"c31","start":58.46,"end":65.65},{"scene":3,"text":"The signal travels through the bundle of His and the Purkinje fibres. Both ventricles contract and pump blood out.","rails":["his","pur"],"id":"c32","start":65.65,"end":73.69},{"scene":4,"text":"That's double circulation. The pulmonary circuit carries blood from the heart to the lungs and back.","rails":["right","toLungs","fromLungs"],"id":"c40","start":73.69,"end":80.6},{"scene":4,"text":"The systemic circuit takes blood from the heart to the body and back. Both circuits work with every heartbeat.","rails":["left","toBody","back"],"id":"c41","start":80.6,"end":88.13}];
-const LABELS={"ms":{"title":"Jejak Satu","em":"Denyut","course":"Biologi SPM · Tingkatan 4","intro":"Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.","caption":"Pilih bahasa dan cara menonton.","play":"Main","pause":"Henti seketika","resume":"Sambung","replay":"Main semula","prev":"Babak sebelumnya","next":"Babak seterusnya","scene":"Babak","chapters":"Pilih babak","paper":"Diorama kertas · model ringkas","electric":"Emas · impuls elektrik","lungs":"PEPARU","heart":"JANTUNG","body":"TISU BADAN","low":"Kurang oksigen","high":"Kaya oksigen","footer":"Bab 10 · Biru ialah kod untuk darah kurang oksigen, bukan warna sebenar darah. ","reference":"Rujukan: Buku teks KPM","player":"Animasi papercraft","artTitle":"Diorama peredaran darah manusia","artDesc":"Peparu di kiri, jantung di tengah dan tisu badan di kanan. Garisan emas ialah impuls elektrik.","soundOn":"Suara: hidup","soundOff":"Suara: mati","audioError":"Narasi tidak dapat dimuatkan. Tekan Main untuk menonton dengan sari kata.","gateTitle":"Dengar kisah jantung","gateDesc":"Ikuti lima babak tentang cara jantung berfungsi. Pilih bahasa narasi. Sari kata tetap dipaparkan walaupun tanpa suara.","withSound":"Main dengan suara","without":"Terus tanpa suara"},"en":{"title":"One","em":"Heartbeat","course":"SPM Biology · Form 4","intro":"Follow a single red blood cell through the heart, lungs and body.","caption":"Choose a language and how to watch.","play":"Play","pause":"Pause","resume":"Resume","replay":"Play again","prev":"Previous chapter","next":"Next chapter","scene":"Chapter","chapters":"Choose a chapter","paper":"Paper diorama · simplified model","electric":"Gold · electrical signal","lungs":"LUNGS","heart":"HEART","body":"BODY TISSUES","low":"Low oxygen","high":"Oxygen-rich","footer":"Chapter 10 · Blue marks blood low in oxygen. It isn’t the actual colour of blood. ","reference":"Source: KPM textbook","player":"Papercraft animation","artTitle":"Human circulation diorama","artDesc":"Lungs on the left, heart in the centre and body tissues on the right. Gold lines represent electrical signals.","soundOn":"Sound: on","soundOff":"Sound: off","audioError":"Narration could not load. Press Play to watch with captions.","gateTitle":"Listen to the heart","gateDesc":"Follow five scenes about how the heart works. Choose your narration language. Captions stay on even without sound.","withSound":"Play with sound","without":"Continue without sound"}};
+const LABELS={"ms":{"title":"Jejak Satu","em":"Denyut","course":"Biologi SPM · Tingkatan 4","intro":"Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.","caption":"Pilih bahasa dan cara menonton.","play":"Main","pause":"Berhenti sekejap","resume":"Sambung","replay":"Main semula","prev":"Babak sebelumnya","next":"Babak seterusnya","scene":"Babak","chapters":"Pilih babak","paper":"Diorama kertas · model ringkas","electric":"Emas · impuls elektrik","lungs":"PEPARU","heart":"JANTUNG","body":"TISU BADAN","low":"Kurang oksigen","high":"Kaya oksigen","footer":"Bab 10 · Biru ialah kod untuk darah kurang oksigen, bukan warna sebenar darah. ","reference":"Rujukan: Buku teks KPM","player":"Animasi papercraft","artTitle":"Diorama peredaran darah manusia","artDesc":"Peparu di kiri, jantung di tengah dan tisu badan di kanan. Garisan emas ialah impuls elektrik. Bahagian kanan jantung berada di kiri rajah.","soundOn":"Suara: hidup","soundOff":"Suara: mati","audioError":"Narasi tidak dapat dimuatkan. Tekan Main untuk menonton dengan sari kata.","gateTitle":"Dengar kisah jantung","gateDesc":"Ikuti lima babak tentang cara jantung berfungsi. Pilih bahasa narasi. Sari kata tetap dipaparkan walaupun tanpa suara.","withSound":"Main dengan suara","without":"Terus tanpa suara"},"en":{"title":"One","em":"Heartbeat","course":"SPM Biology · Form 4","intro":"Follow a single red blood cell through the heart, lungs and body.","caption":"Choose a language and how to watch.","play":"Play","pause":"Pause","resume":"Resume","replay":"Play again","prev":"Previous chapter","next":"Next chapter","scene":"Chapter","chapters":"Choose a chapter","paper":"Paper diorama · simplified model","electric":"Gold · electrical signal","lungs":"LUNGS","heart":"HEART","body":"BODY TISSUES","low":"Low oxygen","high":"Oxygen-rich","footer":"Chapter 10 · Blue marks blood low in oxygen. It isn’t the actual colour of blood. ","reference":"Source: KPM textbook","player":"Papercraft animation","artTitle":"Human circulation diorama","artDesc":"Lungs on the left, heart in the centre and body tissues on the right. Gold lines represent electrical signals. The right heart is on the viewer’s left.","soundOn":"Sound: on","soundOff":"Sound: off","audioError":"Narration could not load. Press Play to watch with captions.","gateTitle":"Listen to the heart","gateDesc":"Follow five scenes about how the heart works. Choose your narration language. Captions stay on even without sound.","withSound":"Play with sound","without":"Continue without sound"}};
 const $=id=>document.getElementById(id);
 const track=$("narration"), stage=$("stage"), art=$("art"), cell=$("moving"), play=$("play");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
@@ -176,10 +223,14 @@ function setPlayerLanguage(lang){
   document.documentElement.lang=lang;
   document.title=L.title+" "+L.em+" · "+L.course;
   for(const [id,key] of Object.entries({titleStart:"title",titleEm:"em",course:"course",intro:"intro",artTitle:"artTitle",artDesc:"artDesc",artLungs:"lungs",artHeart:"heart",artBody:"body",artLow:"low",artHigh:"high",footerText:"footer",reference:"reference"}))$(id).textContent=L[key];
-  for(const id of ["prev","next","chapters","player"])$(id).setAttribute("aria-label",L[id]);
+  for(const id of ["next","chapters","player"])$(id).setAttribute("aria-label",L[id]);
+  $("repeat").title=language==="ms"?"Ulang babak":"Replay chapter";
+  $("repeat").setAttribute("aria-label",$("repeat").title);
+  $("next").textContent=L.next;
+  $("settings").textContent=language==="ms"?"Bahasa dan suara":"Language and sound";
   $("chapters").replaceChildren(...SCENES.map((x,i)=>{
     const b=document.createElement("button");b.type="button";b.textContent=x.short;
-    b.setAttribute("aria-label",L.scene+" "+(i+1)+": "+x.title);b.onclick=()=>{jump(i);$("chapterDrawer").close();$("chapterMenu").focus();};return b;
+    b.setAttribute("aria-label",L.scene+" "+(i+1)+": "+x.title);b.onclick=()=>{jump(i);$("chapterDrawer").close();};return b;
   }));
   if(!started)$("caption").textContent=L.caption;
   play.textContent=L.play;
@@ -193,8 +244,55 @@ function setGateLanguage(lang){
 }
 function updateSoundLabel(){
   const s=$("sound");s.setAttribute("aria-pressed",String(!track.muted));
-  s.textContent=track.muted?L.soundOff:L.soundOn;
-  s.setAttribute("aria-label",s.textContent);
+  const label=language==="ms"?(track.muted?"Hidupkan suara":"Senyapkan suara"):(track.muted?"Turn sound on":"Mute sound");
+  s.setAttribute("aria-label",label);s.title=label;
+}
+
+const tagInfo={
+  ra:["Atrium kanan","Right atrium",245,114,385,191,"low"],
+  la:["Atrium kiri","Left atrium",655,114,508,187,"high"],
+  rv:["Ventrikel kanan","Right ventricle",245,355,404,281,"low"],
+  lv:["Ventrikel kiri","Left ventricle",655,355,501,279,"high"],
+  cave:["Vena kava","Vena cava",430,46,327,209],
+  tri:["Injap trikuspid","Tricuspid valve",430,46,396,246],
+  pulmA:["Arteri pulmonari","Pulmonary artery",430,46,290,202],
+  pvein:["Vena pulmonari","Pulmonary veins",430,46,359,97],
+  bic:["Injap bikuspid","Bicuspid valve",430,46,495,246],
+  aorta:["Aorta","Aorta",430,46,624,116],
+  gas:["Pertukaran gas","Gas exchange",430,46,174,233],
+  sa:["Nodus SA","SA node",245,114,375,174],
+  av:["Nodus AV","AV node",655,114,446,229],
+  his:["Berkas His","Bundle of His",245,355,454,299],
+  pur:["Gentian Purkinje","Purkinje fibres",655,355,508,300],
+};
+const vesselFor={back:"cave",right:"tri",toLungs:"pulmA",fromLungs:"pvein",left:"bic",toBody:"aorta",lungs:"gas"};
+const roomFor={back:"ra",right:"rv",toLungs:"rv",fromLungs:"la",left:"lv",toBody:"lv"};
+const svgNS="http://www.w3.org/2000/svg";
+function glyph(name,attrs){
+  const node=document.createElementNS(svgNS,name);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  return node;
+}
+function drawAnatomy(line){
+  const electrical=line.scene===3;
+  const segment=line.rails[0];
+  const list=electrical?["sa","av","his","pur"]:["ra","la","rv","lv"];
+  if(!electrical&&line.scene!==4&&vesselFor[segment])list.push(vesselFor[segment]);
+  $("anatomy-labels").replaceChildren(...list.map(id=>{
+    const [ms,en,x,y,ax,ay,tint]=tagInfo[id];
+    const label=language==="ms"?ms:en, top=y<70;
+    const w=Math.max(160,Math.min(top?248:220,label.length*13+32));
+    const active=electrical?line.rails.includes(id):(id===roomFor[segment]||id===vesselFor[segment]);
+    const originX=top?x:(x<450?x+w/2-4:x-w/2+4);
+    const originY=top?y+16:y;
+    const g=glyph("g",{class:active?"active":"",role:"group","aria-label":label});
+    const name=glyph("text",{x,y:y+8,"text-anchor":"middle",class:"tag-name"});
+    name.textContent=label;
+    g.append(glyph("path",{class:"pointer",d:"M"+originX+" "+originY+" Q"+Math.round((originX+ax)/2)+" "+ay+" "+ax+" "+ay}),
+      glyph("circle",{class:"pin",cx:ax,cy:ay,r:5}),
+      glyph("rect",{class:"tag-paper"+(tint?" tint-"+tint:""),x:x-w/2,y:y-18,width:w,height:36,rx:8}),name);
+    return g;
+  }));
 }
 function render(t){
   t=Math.max(0,Math.min(t,duration));
@@ -204,9 +302,9 @@ function render(t){
     scene=line.scene;
     $("sceneCount").textContent=L.scene+" "+String(scene+1).padStart(2,"0")+" / 05";
     $("sceneName").textContent=SCENES[scene].title;
-    $("prev").disabled=scene===0;$("next").disabled=scene===SCENES.length-1;
+    $("next").disabled=scene===SCENES.length-1;
     stage.classList.toggle("zoom",scene===3);
-    $("chapterMenu").textContent=L.scene+" "+(scene+1)+" / "+SCENES.length;
+    $("chapterWord").textContent=L.scene;$("chapterTotal").textContent=(scene+1)+" / "+SCENES.length;
     $("chaptersTitle").textContent=L.chapters;
     $("closeChapters").textContent=language==="ms"?"Tutup":"Close";
     art.classList.toggle("conduct",scene===3); $("key").hidden=scene===3;
@@ -216,6 +314,7 @@ function render(t){
   }
   if(cue!==nextCue){
     cue=nextCue;
+    drawAnatomy(line);
     if(started)$("caption").textContent=line.text;
     const hot=line.rails;
     for(const [id,{e}] of tracks)e.classList.toggle("on",hot.includes(id)||(hot.includes("pur")&&id==="purRight"));
@@ -286,7 +385,11 @@ play.onclick=()=>{
   started=true;cue=-1;render(position());
   track.play().catch(e=>{if(e.name!=="AbortError"){if(track.error||e.name==="NotSupportedError")failAudio();else play.textContent=L.play;}});
 };
-$("prev").onclick=()=>jump(scene-1);
+$("repeat").onclick=()=>{
+  const wasPlaying=silentFallback?silentPlaying:(!track.paused&&!track.ended);
+  jump(scene);
+  if(!wasPlaying)play.click();
+};
 $("next").onclick=()=>jump(scene+1);
 $("sound").onclick=()=>{track.muted=!track.muted;updateSoundLabel();};
 track.addEventListener("playing",()=>{if(!silentFallback){play.textContent=L.pause;loop();}});
@@ -322,10 +425,21 @@ $("msPick").onclick=()=>setGateLanguage("ms");
 $("enPick").onclick=()=>setGateLanguage("en");
 $("withSound").onclick=()=>begin(true);
 $("withoutSound").onclick=()=>begin(false);
-$("settings").onclick=openGate;
-$("chapterMenu").onclick=()=>$("chapterDrawer").showModal();
-$("closeChapters").onclick=()=>$("chapterDrawer").close();
-gate.addEventListener("cancel",e=>{e.preventDefault();if(!started)begin(false);else{gate.close();$("settings").focus();}});
+const chapterDrawer=$("chapterDrawer");
+let resumeAfterChapters=false;
+$("settings").onclick=()=>{resumeAfterChapters=false;chapterDrawer.close();openGate();};
+$("chapterMenu").onclick=()=>{
+  resumeAfterChapters=silentFallback?silentPlaying:(!track.paused&&!track.ended);
+  if(resumeAfterChapters)play.click();
+  chapterDrawer.showModal();
+};
+$("closeChapters").onclick=()=>chapterDrawer.close();
+chapterDrawer.addEventListener("close",()=>{
+  if(gate.open)return;
+  $("chapterMenu").focus({preventScroll:true});
+  if(resumeAfterChapters){resumeAfterChapters=false;play.click();}
+});
+gate.addEventListener("cancel",e=>{e.preventDefault();if(!started)begin(false);else{gate.close();$("chapterMenu").focus();}});
 setPlayerLanguage("ms");updateSoundLabel();render(0);openGate();
 
 </script></body></html>
