@@ -478,6 +478,23 @@ const routeFocus={
   sa:[[0,"sa"]],av:[[0,"av"]],his:[[0,"his"]],pur:[[0,"pur"]]
 };
 let activeId=null,selectedPoint=null,pointWasPlaying=false,activeSpot=null;
+// A vessel name belongs to its drawn vessel, not to the approaching cell.
+const vesselPassages={back:["cave",.49,.83],toLungs:["pulmA",.30,.65],fromLungs:["pvein",.52,.87],toBody:["aorta",.35,.70]};
+const vesselWindows=new Map(Object.entries(vesselPassages).map(([route,[id,t0,t1]])=>{
+  const {e,len}=tracks.get(route),[x,y]=poi[id];
+  let center=0,best=Infinity;
+  for(let d=0;d<len;d+=2){
+    const p=e.getPointAtLength(d),offset=Math.hypot(p.x-x,p.y-y);
+    if(offset<best){center=d;best=offset;}
+  }
+  return [route,{id,t0,t1,start:Math.max(0,center-22),end:Math.min(len,center+22)}];
+}));
+function vesselDistance(f,len,v){
+  if(!v)return f*len;
+  if(f<v.t0)return v.start*f/v.t0;
+  if(f<=v.t1)return v.start+(v.end-v.start)*(f-v.t0)/(v.t1-v.t0);
+  return v.end+(len-v.end)*(f-v.t1)/(1-v.t1);
+}
 const portrait=matchMedia("(max-width:620px) and (orientation:portrait)");
 const fullBox="0 0 900 440";
 const closeBoxes=[
@@ -535,24 +552,25 @@ function syncPoints(){
 function setFocus(id,spot,path,d){
   const isNew=activeId!==id;
   activeId=id;
-  const p=poi[id],name=p[language==="ms"?4:5];
+  const p=id?poi[id]:null,name=p?p[language==="ms"?4:5]:"";
   const b=$("activePoint"), opener=$("focusOpen");
   if(isNew||$("focusName").textContent!==name){
     $("focusName").textContent=name;
     const action=(language==="ms"?"Terokai ":"Explore ")+name;
     b.setAttribute("aria-label",action);opener.setAttribute("aria-label",action);
-    opener.hidden=false;
+    opener.hidden=!id;
     if(isNew&&cameraWide===null)updateCamera();
   }
   const halo=$("focusHalo"),trail=$("flowTrail");
-  // Follow the cell through vessels; for chambers the focus stays on the anatomy.
   const vessel=["cave","pulmA","pvein","aorta"].includes(id),electric=path.classList.contains("trace");
-  const c=(vessel||electric)?[spot.x,spot.y]:p.slice(0,2);
+  const c=p?(electric?[spot.x,spot.y]:p.slice(0,2)):null;
   activeSpot=c;
-  halo.setAttribute("cx",c[0]);halo.setAttribute("cy",c[1]);
-  halo.setAttribute("rx",vessel||electric?15:(id==="tri"||id==="bic"?21:28));
-  halo.setAttribute("ry",vessel||electric?12:(id==="tri"||id==="bic"?11:21));
-  halo.style.visibility="visible";
+  if(c){
+    halo.setAttribute("cx",c[0]);halo.setAttribute("cy",c[1]);
+    halo.setAttribute("rx",vessel||electric?15:(id==="tri"||id==="bic"?21:28));
+    halo.setAttribute("ry",vessel||electric?12:(id==="tri"||id==="bic"?11:21));
+  }
+  halo.style.visibility=c?"visible":"hidden";
   const start=Math.max(0,d-24),mid=path.getPointAtLength((start+d)/2),a=path.getPointAtLength(start);
   trail.setAttribute("d","M"+a.x+" "+a.y+" L"+mid.x+" "+mid.y+" "+spot.x+" "+spot.y);
   trail.setAttribute("stroke",electric?"#ffdd89":path.classList.contains("low")?"#a4c9f9":"#ffa2a9");
@@ -639,9 +657,13 @@ function render(t){
   let d=pct*lengths.reduce((s,v)=>s+v,0),j=0;
   while(j<rails.length-1&&d>lengths[j])d-=lengths[j++];
   const current=rails[j], path=current.e;
-  const fraction=Math.min(1,d/current.len);
-  const focus=routeFocus[path.id].findLast(([p])=>p<=fraction)[1];
-  const at=reduced.matches?Math.floor(Math.min(d,current.len)/32)*32:Math.min(d,current.len);
+  const fraction=Math.min(1,d/current.len),v=vesselWindows.get(path.id);
+  const distance=vesselDistance(fraction,current.len,v);
+  let focus=routeFocus[path.id].findLast(([p])=>p<=distance/current.len)[1];
+  const isAtVessel=v&&fraction>=v.t0&&fraction<=v.t1;
+  if(isAtVessel)focus=v.id;
+  else if(v&&focus===v.id)focus=null; // This is transit, not a labelled structure.
+  const at=reduced.matches&&!isAtVessel?Math.floor(distance/32)*32:distance;
   const spot=path.getPointAtLength(at);
   setFocus(focus,spot,path,at);
   const electrical=path.classList.contains("trace");
