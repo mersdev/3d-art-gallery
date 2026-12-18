@@ -269,14 +269,13 @@ async function main(){
   function syncLayout(){
     dirtyMap=renderAgain=true
     lastHudState=undefined
-    const vivid=landscape.matches
-    setCityPalette(scene,vivid)
-    scene.background=vivid?(daySky??=makeDaySky()):new T.Color(sky)
-    scene.fog.color.setHex(vivid?0x94e1ff:sky)
-    renderer.toneMappingExposure=vivid ? .93 : 1.14
-    daylight.color.setHex(vivid?0xc5eaff:0xf1f8ff)
-    daylight.groundColor.setHex(vivid?0xffc695:0xc7b399)
-    if(vivid){
+    setCityPalette(scene,true)
+    scene.background=daySky??=makeDaySky()
+    scene.fog.color.setHex(0x94e1ff)
+    renderer.toneMappingExposure=.93
+    daylight.color.setHex(0xc5eaff)
+    daylight.groundColor.setHex(0xffc695)
+    if(landscape.matches){
       mobileMapOpen=routeMap.open
       mobileLookout=orbiting
       routeMap.open=true
@@ -288,7 +287,7 @@ async function main(){
       $('world-stage').querySelector('.lower-controls').before(viewTools)
     }
   }
-  if(landscape.matches) syncLayout()
+  syncLayout()
   landscape.addEventListener('change',syncLayout)
   const photos=new Map()
   let archiveIds, viewedPhotos=photos, passportRevision=0
