@@ -130,11 +130,45 @@ main:not(.exploring) #returnStory{display:none}
 @media(max-width:620px){#exploreHint{top:24%}}
 @media(max-height:530px){#exploreHint{top:22%;font-size:.61rem}#pointStory{bottom:56px}#pointStory h3{font-size:1.08rem}}
 @media(prefers-reduced-motion:reduce){.point .dotface{transform:none!important}}
+
+/* Portrait edition: a close paper stage with controls in reading order. */
+.mobileExplore{display:none}
+@media(max-width:620px) and (orientation:portrait){
+  main.is-playing{display:flex;flex-direction:column;height:auto;min-height:100svh;overflow:visible;padding:0 0 env(safe-area-inset-bottom)}
+  main.is-playing .filmHead{position:relative;inset:auto;padding:calc(12px + env(safe-area-inset-top)) 14px 8px;min-height:62px}
+  main.is-playing .filmHead h2{font-size:clamp(1.2rem,5.2vw,1.7rem);text-wrap:initial}
+  .mobileExplore{display:none;justify-content:space-between;align-items:center;gap:6px;padding:0 14px 5px}
+  main.is-playing .mobileExplore{display:flex}
+  .mobileExplore #mobileHint{font:650 .76rem/1.25 system-ui;color:var(--gold);margin:0}
+  #cameraView{width:auto;min-width:0;min-height:44px;padding:4px 10px;font:700 .75rem system-ui;white-space:nowrap;background:#382b3d;border:1px solid #a68495;color:#fff3dd;box-shadow:none}
+  main.is-playing .stage{position:relative;inset:auto;display:block;margin-inline:8px;height:clamp(258px,51svh,440px);border-radius:14px;border:1px solid #85647780}
+  .is-playing .stage:after{box-shadow:inset 0 0 28px #23162938}
+  .is-playing .stage[data-camera=detail]:after{background:linear-gradient(90deg,#432d43aa,transparent 8%,transparent 92%,#432d43aa)}
+  main.is-playing .stage #art{position:absolute;inset:0;width:100%;max-width:none;height:calc(100% - 18px);max-height:none;transform:none;transition:none;filter:drop-shadow(0 8px 11px #24152599)}
+  main.is-playing .stage .key{bottom:4px;right:6px;font-size:.58rem;padding:2px 5px}
+  main.is-playing #exploreHint{display:none}
+  .is-playing #pointButtons .point{width:50px;height:50px;min-width:50px;min-height:50px}
+  .is-playing .point .dotface{width:31px;height:31px;font-size:14px}
+  .is-playing .caption{position:relative;inset:auto;min-height:0;padding:13px 16px 4px}
+  .is-playing #caption{position:static;max-width:40ch;color:var(--paper);font-size:clamp(1rem,4.4vw,1.17rem);line-height:1.35}
+  .is-playing.chapter-hold #caption{position:static}
+  .is-playing.exploring .caption{display:none}
+  .is-playing #pointStory{position:static;max-width:42ch;margin:0 auto;padding:13px 16px 4px}
+  .is-playing #pointStory h3{font-size:1.27rem}
+  .is-playing #pointStory p{font-size:1rem}
+  .is-playing .transport{position:relative;inset:auto;padding:8px 12px 12px;background:none}
+  .is-playing .buttons button{min-height:46px}
+  @media(max-height:600px){
+    main.is-playing .stage{height:clamp(240px,48svh,288px)}
+    .is-playing .transport{padding-bottom:6px}
+  }
+}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
 <section class="intro"><p class="eyebrow" id="course">Biologi SPM · Tingkatan 4</p><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
 <section id="player" class="player" aria-label="Animasi papercraft">
+<div class="mobileExplore"><p id="mobileHint">Sentuh nombor untuk meneroka</p><button id="cameraView" type="button">Lihat rajah penuh</button></div>
 <div class="stage" id="stage"><span class="plate" id="plate">Diorama kertas · model ringkas</span>
 <svg id="art" viewBox="0 0 900 440" role="img" aria-labelledby="artTitle artDesc">
 <desc id="artTitle">Diorama peredaran darah manusia</desc><desc id="artDesc">Peparu di kiri, jantung di tengah dan tisu badan di kanan. Laluan biru dan merah menunjukkan aliran darah; laluan emas ialah impuls elektrik. Warna biru digunakan sebagai kod rajah sahaja.</desc>
@@ -432,6 +466,30 @@ const pointLists=[
 ];
 const markerFor={back:"cave",right:"tri",toLungs:"pulmA",fromLungs:"pvein",left:"bic",toBody:"aorta",lungs:"lungs",sa:"sa",av:"av",his:"his",pur:"pur"};
 let selectedPoint=null,pointWasPlaying=false;
+const portrait=matchMedia("(max-width:620px) and (orientation:portrait)");
+const fullBox="0 0 900 440";
+const closeBoxes=[
+  "238 16 416 396", // Heart: just the chambers, with the incoming route visible at the edge.
+  "41 8 570 412",  // Heart and lungs.
+  "290 8 586 414", // Heart and body tissues.
+  "287 18 352 390",// Electrical conduction.
+  "275 16 423 396" // Optional heart detail from the circulation overview.
+];
+let cameraWide=null;
+function updateCamera(){
+  const mobile=portrait.matches&&started&&scene>=0;
+  const wide=cameraWide??(scene===4);
+  $("cameraView").textContent=wide
+    ?(language==="ms"?"Dekatkan":"Zoom in")
+    :(language==="ms"?"Lihat rajah penuh":"Full diagram");
+  $("mobileHint").textContent=language==="ms"?"Sentuh nombor untuk meneroka":"Tap a number to explore";
+  stage.dataset.camera=mobile&&!wide?"detail":"wide";
+  const box=mobile&&!wide?closeBoxes[scene]:fullBox;
+  if(art.getAttribute("viewBox")!==box)art.setAttribute("viewBox",box);
+  syncPoints();
+}
+$("cameraView").onclick=()=>{cameraWide=!(cameraWide??(scene===4));updateCamera();};
+portrait.addEventListener("change",updateCamera);
 function syncPoints(){
   const matrix=art.getScreenCTM();
   if(!matrix)return;
@@ -501,7 +559,8 @@ function closePoint(resume=false,focus=false){
 }
 $("returnStory").onclick=()=>closePoint(true,true);
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&selectedPoint){ev.preventDefault();closePoint(true,true);}});
-new ResizeObserver(syncPoints).observe(stage);
+const pointResize=new ResizeObserver(syncPoints);
+pointResize.observe(stage);pointResize.observe(art);
 art.addEventListener("transitionend",syncPoints);
 function render(t){
 
@@ -509,7 +568,7 @@ function render(t){
   const nextCue=Math.max(0,CUES.findLastIndex(x=>x.start<=t+0.001));
   const line=CUES[nextCue];
   if(scene!==line.scene){
-    scene=line.scene;
+    scene=line.scene;cameraWide=null;
     $("sceneCount").textContent=L.scene+" "+String(scene+1).padStart(2,"0")+" / 05";
     $("sceneName").textContent=SCENES[scene].title;
     $("next").disabled=scene===SCENES.length-1;
@@ -519,7 +578,7 @@ function render(t){
     $("closeChapters").textContent=language==="ms"?"Tutup":"Close";
     art.classList.toggle("conduct",scene===3); $("key").hidden=scene===3;
     $("plate").textContent=scene===3?L.electric:L.paper;
-    createPoints();
+    createPoints();updateCamera();
     for(const id of ["heart","lung","bodyArt"])$(id).classList.toggle("dim",!organGroups[scene].includes(id));
     [...$("chapters").children].forEach((b,i)=>{if(i===scene)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
   }
@@ -537,6 +596,7 @@ function render(t){
   });
   $("clock").textContent=timefmt(end?Math.round(duration):t)+" / "+timefmt(Math.round(duration));
   $("pointButtons").hidden=!started;
+  if(started&&portrait.matches&&art.getAttribute("viewBox")===fullBox&&!(cameraWide??(scene===4)))updateCamera();
   if(!started){cell.setAttribute("opacity","0");return;}
   syncPoints();
   if(selectedPoint){showPoint(selectedPoint);return;}
