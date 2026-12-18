@@ -164,12 +164,36 @@ main:not(.exploring) #returnStory{display:none}
     .is-playing .transport{padding-bottom:6px}
   }
 }
+
+#inspectLayer{display:none}
+main.inspecting #inspectLayer{display:inline}
+#inspectLayer [role=button]{cursor:pointer;touch-action:manipulation;outline:none}
+#inspectLayer .offstage{display:none}
+#inspectLayer .part{fill:#ffe9bd0d;stroke:#ffe7b986;stroke-width:1.7;vector-effect:non-scaling-stroke}
+#inspectLayer .line{fill:none;stroke:#ffe9bd20;stroke-width:29;vector-effect:none;stroke-linecap:round;pointer-events:stroke}
+#inspectLayer [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) .part{fill:#ffd26739;stroke:#ffdd97;stroke-width:2.5}
+#inspectLayer [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) .line{fill:none;stroke:#ffd26777;stroke-width:29}
+main.inspecting :is(#flowTrail,#focusHalo,#activePoint){display:none}
+#inspectHint{display:none;color:var(--gold);font:700 .78rem/1.25 system-ui;margin:0}
+main.inspecting .mobileExplore{display:flex;pointer-events:none;position:absolute;z-index:5;left:0;right:0;top:calc(83px + env(safe-area-inset-top));justify-content:center}
+main.inspecting #inspectHint{display:block;background:#322638;padding:7px 10px;border:1px solid #967283;border-radius:12px;text-align:center}
+main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #play:not(:disabled){display:inline-block;visibility:visible}
+main.inspecting.exploring:not(.chapter-hold):not(.detail-from-playback) #returnStory{margin:0}
+@media(max-width:620px) and (orientation:portrait){
+  main.inspecting .mobileExplore{position:relative;inset:auto;justify-content:space-between;pointer-events:auto}
+  main.inspecting #inspectHint{background:none;padding:0;border:0;text-align:left}
+}
+@media(max-height:530px) and (orientation:landscape){main.inspecting .mobileExplore{top:52px}}
+
+#readingHint{position:absolute;z-index:2;right:8px;top:8px;margin:0;padding:4px 8px;border-radius:12px;background:#31243cdb;color:#ffe9bd;font:700 .65rem system-ui;display:none;pointer-events:none}
+main.reading #readingHint{display:block}
+@media(min-width:621px),(orientation:landscape){#readingHint{right:50%;top:auto;bottom:calc(154px + env(safe-area-inset-bottom));transform:translateX(50%)}}
 </style>
 </head><body><main id="theatre">
 <header class="filmHead"><div class="scene-heading"><p class="eyeline" id="sceneCount">Babak 01 / 05</p><h2 id="sceneName">Kembali ke jantung</h2></div><div class="filmTools"><button type="button" id="chapterMenu" aria-haspopup="dialog"><span id="chapterWord">Babak</span> <span id="chapterTotal">1 / 5</span></button><button id="sound" type="button" aria-pressed="false" aria-label="Hidupkan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker" d="M3 8h4l5-4v16l-5-4H3z"/><path class="sound-wave" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-x" d="m16 9 6 6m0-6-6 6"/></svg></button></div></header>
 <section class="intro"><p class="eyebrow" id="course">Biologi SPM · Tingkatan 4</p><h1><span id="titleStart">Jejak Satu</span> <i id="titleEm">Denyut</i></h1><p id="intro">Ikuti satu sel darah merah, dari jantung ke peparu dan seluruh badan.</p></section>
 <section id="player" class="player" aria-label="Animasi papercraft">
-<div class="mobileExplore"><button id="cameraView" type="button">Lihat rajah penuh</button></div>
+<div class="mobileExplore"><p id="inspectHint">Sentuh bahagian untuk tahu fungsinya</p><button id="cameraView" type="button">Lihat rajah penuh</button></div>
 <div class="stage" id="stage"><span class="plate" id="plate">Diorama kertas · model ringkas</span>
 <svg id="art" viewBox="0 0 900 440" role="img" aria-labelledby="artTitle artDesc">
 <desc id="artTitle">Diorama peredaran darah manusia</desc><desc id="artDesc">Peparu di kiri, jantung di tengah dan tisu badan di kanan. Laluan biru dan merah menunjukkan aliran darah; laluan emas ialah impuls elektrik. Warna biru digunakan sebagai kod rajah sahaja.</desc>
@@ -380,12 +404,13 @@ main:not(.exploring) #returnStory{display:none}
 <path id="flowTrail"/><ellipse id="focusHalo" rx="16" ry="11"/>
 <g id="moving" aria-hidden="true" opacity="0"><ellipse rx="13" ry="10" fill="#38274a" opacity=".35" cy="5"/><path d="M-13-2 -7-10 6-10 13-2 10 8 0 11-10 8Z" id="cell" fill="#a93957" stroke="#fff1cb" stroke-width="2"/><path d="M-6-2 0-5 6-2 4 3-4 3Z" fill="#fff1cb" opacity=".55"/></g>
 
-</svg>
+<g id="inspectLayer" role="group" aria-label="Explore the anatomy"></g></svg>
 <div id="pointButtons">
 <span id="focusLeader" aria-hidden="true" hidden></span>
 <button type="button" class="point" id="activePoint" tabindex="-1" aria-controls="pointStory" aria-pressed="false" hidden></button>
 <button id="focusOpen" type="button" aria-controls="pointStory" aria-expanded="false" hidden><span id="focusName"></span></button>
 </div>
+<p id="readingHint" aria-hidden="true"></p>
 <div class="key" id="key"><span id="artLow">Kurang oksigen</span><span id="artHigh">Kaya oksigen</span></div>
 </div>
 <div id="pointStory" role="status" hidden><h3 id="pointName"></h3><p id="pointFact"></p></div>
@@ -430,7 +455,7 @@ const gate=$("opening"), sources={ms:"narasi-jantung-ms-v1.mp3",en:"heart-narrat
 const tracks=new Map([...art.querySelectorAll(".route,.trace")].map(e=>[e.id,{e,len:e.getTotalLength()}]));
 const organGroups=[["heart"],["heart","lung"],["heart","bodyArt"],["heart"],["heart","lung","bodyArt"]];
 let scene=-1, cue=-1, tick=0, started=false, end=false, silentFallback=false, silentPlaying=false, silentTime=0, silentAnchor=0;
-const position=()=>silentFallback?(silentPlaying?Math.min(duration,silentTime+(performance.now()-silentAnchor)/1000):silentTime):(pending??(Number.isFinite(track.currentTime)?track.currentTime:0));
+const position=()=>silentFallback?(silentPlaying?Math.min(duration,silentTime+(performance.now()-silentAnchor)/1000*STORY_SPEED):silentTime):(pending??(Number.isFinite(track.currentTime)?track.currentTime:0));
 const timefmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 function setPlayerLanguage(lang){
   language=lang; L=LABELS[lang]; SCENES=lang==="ms"?SCENES_MS:SCENES_EN; CUES=lang==="ms"?CUES_MS:CUES_EN;
@@ -495,6 +520,81 @@ function vesselDistance(f,len,v){
   if(f<=v.t1)return v.start+(v.end-v.start)*(f-v.t0)/(v.t1-v.t0);
   return v.end+(len-v.end)*(f-v.t1)/(1-v.t1);
 }
+let inspectMode=false,inspectScene=-1,inspectLanguage="";
+const areaParts={
+  lungs:"M77 220L100 172 141 135 163 147 178 145 210 135 260 176 280 225 283 270 251 301 207 291 177 260 148 289 101 300 72 274Z",
+  body:"M625 189L679 129H819L869 186 870 271 822 301H680L626 269Z",
+  ra:"M347 167Q377 150 403 172Q435 192 427 219Q420 239 391 237Q357 231 347 207Z",
+  la:"M470 168Q510 149 537 163Q575 177 563 224Q551 239 519 238Q481 237 468 215Z",
+  rv:"M349 263Q368 266 389 270Q413 265 427 261L444 353Q404 345 381 321Q353 297 349 263Z",
+  lv:"M472 264Q495 267 519 267Q541 265 554 259Q552 299 524 324Q493 358 474 350L464 322Z"
+};
+const lineParts={cave:"M349 91L350 136",pulmA:"M379 106Q399 108 414 122",pvein:"M578 143L600 154 594 175",
+  aorta:"M506 92Q525 72 550 88",tri:"M366 241Q396 249 424 239",bic:"M470 240Q495 250 541 241",
+  sep:"M446 248Q445 267 452 286Q457 317 460 343",sa:"M370 170Q377 175 384 174",
+  av:"M441 218L448 231 453 240",his:"M452 268L454 319",pur:"M488 318Q516 298 525 276"};
+const STORY_SPEED=.88,READ_MS=3000;
+let readHold=null,readSeen=new Set(),lastReadId=null,paceOn=true;
+track.defaultPlaybackRate=track.playbackRate=STORY_SPEED;
+const isRunning=()=>!!readHold||(silentFallback?silentPlaying:!track.paused&&!track.ended);
+function clearHold(){
+  if(!readHold)return;
+  clearTimeout(readHold.timer);readHold=null;
+  $("theatre").classList.remove("reading");
+}
+function holdLabel(id){
+  if(!id||!paceOn||readHold||!isRunning()||selectedPoint||chapterDone||end||lastReadId===id)return;
+  const k=cue+":"+id;
+  if(readSeen.has(k))return;
+  readSeen.add(k);lastReadId=id;
+  const hold={at:position(),timer:0};
+  readHold=hold;
+  $("theatre").classList.add("reading");
+  $("readingHint").textContent=language==="ms"?"Masa membaca · 3 saat":"Reading time · 3 sec";
+  cancelAnimationFrame(tick);
+  if(silentFallback){silentTime=hold.at;silentPlaying=false;}
+  else track.pause();
+  hold.timer=setTimeout(()=>{
+    if(readHold!==hold)return;
+    clearHold();
+    if(!selectedPoint&&!chapterDone&&!end)play.click();
+  },READ_MS);
+}
+function rebuildInspect(){
+  const ns="http://www.w3.org/2000/svg",layer=$("inspectLayer");
+  layer.setAttribute("aria-label",language==="ms"?"Terokai bahagian anatomi":"Explore the anatomy");
+  const parts=scene===3?["sa","av","his","pur"]:[...Object.keys(areaParts),"cave","pulmA","pvein","aorta","tri","bic","sep"];
+  layer.replaceChildren(...parts.map(id=>{
+    const g=document.createElementNS(ns,"g"),shape=document.createElementNS(ns,"path");
+    g.dataset.part=id;g.setAttribute("role","button");g.setAttribute("tabindex","0");
+    g.setAttribute("aria-label",poi[id][language==="ms"?4:5]);g.setAttribute("aria-controls","pointStory");
+    shape.setAttribute("d",areaParts[id]||lineParts[id]);shape.setAttribute("class",areaParts[id]?"part":"part line");
+    g.append(shape);
+    g.addEventListener("click",()=>{if(inspectMode)openPoint(id);});
+    g.addEventListener("keydown",e=>{if(inspectMode&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPoint(id);}});
+    return g;
+  }));
+}
+function updateInspect(){
+  const enabled=started&&!isRunning()&&scene>=0,changed=enabled!==inspectMode;
+  inspectMode=enabled;
+  $("theatre").classList.toggle("inspecting",enabled);
+  art.setAttribute("role",enabled?"group":"img");
+  if(enabled&&(inspectScene!==scene||inspectLanguage!==language)){
+    inspectScene=scene;inspectLanguage=language;rebuildInspect();
+  }
+  if(enabled){
+    $("inspectHint").textContent=language==="ms"?"Sentuh bahagian untuk tahu fungsinya":"Tap a part to see what it does";
+    const chosen=selectedPoint?poi[selectedPoint]:null,opener=$("focusOpen");
+    opener.hidden=!chosen;
+    if(chosen){
+      const name=chosen[language==="ms"?4:5];
+      $("focusName").textContent=name;opener.setAttribute("aria-label",name);
+    }
+    for(const b of $("inspectLayer").children)b.setAttribute("aria-pressed",String(b.dataset.part===selectedPoint));
+  }
+  if(changed||enabled)updateCamera();
+}
 const portrait=matchMedia("(max-width:620px) and (orientation:portrait)");
 const fullBox="0 0 900 440";
 const closeBoxes=[
@@ -507,23 +607,31 @@ const closeBoxes=[
 let cameraWide=null;
 function updateCamera(){
   const mobile=portrait.matches&&started&&scene>=0;
-  const wide=cameraWide??(scene===4 || (scene===0&&activeId==="body"));
+  const wide=cameraWide??(inspectMode?(selectedPoint==="lungs"||selectedPoint==="body"):(scene===4 || (scene===0&&activeId==="body")));
   $("cameraView").textContent=wide
     ?(language==="ms"?"Dekatkan":"Zoom in")
     :(language==="ms"?"Lihat rajah penuh":"Full diagram");
 
   stage.dataset.camera=mobile&&!wide?"detail":"wide";
-  const box=mobile&&!wide?closeBoxes[scene]:fullBox;
+  const box=mobile&&!wide?(inspectMode?"288 10 333 406":closeBoxes[scene]):fullBox;
   if(art.getAttribute("viewBox")!==box)art.setAttribute("viewBox",box);
+  if(inspectMode){
+    const [x,y,w,h]=box.split(" ").map(Number);
+    for(const b of $("inspectLayer").children){
+      const [bx,by]=poi[b.dataset.part];
+      b.classList.toggle("offstage",bx<x+5||bx>x+w-5||by<y+5||by>y+h-5);
+    }
+  }
   syncPoints();
 }
 $("cameraView").onclick=()=>{cameraWide=stage.dataset.camera!=="wide";updateCamera();};
 portrait.addEventListener("change",updateCamera);
 function syncPoints(){
   const b=$("activePoint"), label=$("focusOpen"), leader=$("focusLeader"), matrix=art.getScreenCTM();
-  if(!matrix||!activeSpot||!started){b.hidden=leader.hidden=true;return;}
+  const spot=inspectMode?(selectedPoint?poi[selectedPoint].slice(0,2):null):activeSpot;
+  if(!matrix||!spot||!started||label.hidden){b.hidden=leader.hidden=true;return;}
   const r=stage.getBoundingClientRect();
-  const q=new DOMPoint(...activeSpot).matrixTransform(matrix);
+  const q=new DOMPoint(...spot).matrixTransform(matrix);
   const sw=stage.clientWidth,sh=stage.clientHeight;
   const x=q.x-r.left-stage.clientLeft,y=q.y-r.top-stage.clientTop;
   b.hidden=x<12||x>sw-12||y<12||y>sh-12;
@@ -554,7 +662,7 @@ function setFocus(id,spot,path,d){
   activeId=id;
   const p=id?poi[id]:null,name=p?p[language==="ms"?4:5]:"";
   const b=$("activePoint"), opener=$("focusOpen");
-  if(isNew||$("focusName").textContent!==name){
+  if(isNew||$("focusName").textContent!==name||opener.hidden){
     $("focusName").textContent=name;
     const action=(language==="ms"?"Terokai ":"Explore ")+name;
     b.setAttribute("aria-label",action);opener.setAttribute("aria-label",action);
@@ -587,27 +695,29 @@ function showPoint(id){
 }
 function openPoint(id){
   if(selectedPoint===id){closePoint(true,true);return;}
-  if(!selectedPoint)pointWasPlaying=silentFallback?silentPlaying:(!track.paused&&!track.ended);
+  if(!selectedPoint)pointWasPlaying=isRunning();
+  clearHold();
   selectedPoint=id;
   $("theatre").classList.add("exploring");
+  $("theatre").classList.toggle("detail-from-playback",pointWasPlaying);
   if(silentFallback&&silentPlaying){silentTime=position();silentPlaying=false;cancelAnimationFrame(tick);}
   if(!silentFallback&&!track.paused)track.pause();
-  showPoint(id);
+  showPoint(id);updateInspect();
   $("returnStory").focus({preventScroll:true});
 }
 function closePoint(resume=false,focus=false){
   if(!selectedPoint)return;
-  const start=pointWasPlaying&&resume;
+  const previous=selectedPoint,start=pointWasPlaying&&resume;
   selectedPoint=null;pointWasPlaying=false;
-  $("theatre").classList.remove("exploring");$("pointStory").hidden=true;
+  $("theatre").classList.remove("exploring","detail-from-playback");$("pointStory").hidden=true;
   $("activePoint").setAttribute("aria-pressed","false");
   $("focusOpen").setAttribute("aria-expanded","false");
   cue=-1;render(position());
-  if(focus)$("focusOpen").focus({preventScroll:true});
+  if(focus&&!start)([...$("inspectLayer").children].find(el=>el.dataset.part===previous&&!el.classList.contains("offstage"))||play).focus({preventScroll:true});
   if(start&&!chapterDone&&!end)play.click();
 }
 $("returnStory").onclick=()=>closePoint(true,true);
-$("focusOpen").onclick=$("activePoint").onclick=()=>{if(activeId)openPoint(activeId);};
+$("focusOpen").onclick=$("activePoint").onclick=()=>{const id=inspectMode?selectedPoint:activeId;if(id)openPoint(id);};
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&selectedPoint){ev.preventDefault();closePoint(true,true);}});
 const pointResize=new ResizeObserver(syncPoints);
 pointResize.observe(stage);pointResize.observe(art);
@@ -645,12 +755,13 @@ function render(t){
     b.style.setProperty("--played",Math.min(100,Math.max(0,(t-start)/(last-start)*100))+"%");
   });
   $("clock").textContent=timefmt(end?Math.round(duration):t)+" / "+timefmt(Math.round(duration));
-  $("returnStory").textContent=language==="ms"?"Kembali ke cerita":"Back to the story";
+  $("returnStory").textContent=pointWasPlaying?(language==="ms"?"Sambung cerita":"Resume story"):(language==="ms"?"Tutup maklumat":"Close details");
   if(!started){
     cell.setAttribute("opacity","0");$("focusOpen").hidden=true;$("activePoint").hidden=true;$("focusLeader").hidden=true;
     $("focusHalo").style.visibility=$("flowTrail").style.visibility="hidden";return;
   }
-  if(selectedPoint)return;
+  updateInspect();
+  if(selectedPoint||inspectMode)return;
   const pct=Math.min(1,Math.max(0,(t-line.start)/Math.max(.1,line.end-line.start-.12)));
   const rails=line.rails.map(id=>tracks.get(id));
   const lengths=rails.map(({len})=>len);
@@ -674,6 +785,7 @@ function render(t){
   $("cell").setAttribute("fill",pigment);
   cell.setAttribute("opacity",String(.83+phase*.17));
   cell.setAttribute("transform","translate("+spot.x+" "+spot.y+")"+(electrical?" scale(.76)":""));
+  holdLabel(focus);
 }
 function protectBoundary(){
   if(chapterDone||chapterLock>=SCENES.length-1||pending!==null)return chapterDone;
@@ -700,6 +812,7 @@ function loop(){
 }
 function completed(){end=true;play.textContent=L.replay;render(duration);}
 function seek(t,i=chapterLock){
+  clearHold();readSeen.clear();lastReadId=null;
   chapterLock=i;resetHold();end=false;
   if(silentFallback){silentTime=t;silentAnchor=performance.now();}
   else if(track.readyState===0){pending=t;try{track.currentTime=t;}catch{}}
@@ -721,8 +834,10 @@ function failAudio(){
   play.textContent=L.play;
 }
 play.onclick=()=>{
+  if(readHold){clearHold();play.textContent=L.resume;render(position());return;}
+  if(selectedPoint)closePoint();
   if(silentFallback){
-    if(silentPlaying){silentTime=position();silentPlaying=false;play.textContent=L.resume;return;}
+    if(silentPlaying){silentTime=position();silentPlaying=false;play.textContent=L.resume;render(silentTime);return;}
     if(end)seek(0,0);
     started=true;cue=-1;silentAnchor=performance.now();silentPlaying=true;play.textContent=L.pause;loop();
     return;
@@ -733,19 +848,17 @@ play.onclick=()=>{
   track.play().catch(e=>{if(e.name!=="AbortError"){if(track.error||e.name==="NotSupportedError")failAudio();else play.textContent=L.play;}});
 };
 $("repeat").onclick=()=>{
-  const wasPlaying=silentFallback?silentPlaying:(!track.paused&&!track.ended);
   jump(scene);
-  if(!wasPlaying)play.click();
+  if(!isRunning())play.click();
 };
 $("next").onclick=()=>{
   if(scene>=SCENES.length-1)return;
-  const running=silentFallback?silentPlaying:(!track.paused&&!track.ended);
   jump(scene+1);
-  if(!running)play.click();
+  if(!isRunning())play.click();
 };
 $("sound").onclick=()=>{track.muted=!track.muted;updateSoundLabel();};
 track.addEventListener("playing",()=>{if(!silentFallback){play.textContent=L.pause;loop();}});
-track.addEventListener("pause",()=>{if(!silentFallback){cancelAnimationFrame(tick);if(!chapterDone&&!end&&!track.ended)play.textContent=started?L.resume:L.play;render(position());}});
+track.addEventListener("pause",()=>{if(!silentFallback){cancelAnimationFrame(tick);if(readHold)return;if(!chapterDone&&!end&&!track.ended)play.textContent=started?L.resume:L.play;render(position());}});
 track.addEventListener("loadedmetadata",()=>{
   if(pending!==null){const at=pending;pending=null;track.currentTime=Math.min(at,Math.max(0,track.duration-.05));render(at);}
 });
@@ -753,11 +866,11 @@ track.addEventListener("seeked",()=>{if(!silentFallback)render(position());});
 track.addEventListener("timeupdate",protectBoundary);
 track.addEventListener("ended",completed);
 document.addEventListener("visibilitychange",()=>{
-  if(document.hidden&&(silentFallback?silentPlaying:(!track.paused&&!track.ended)))play.click();
+  if(document.hidden&&isRunning())play.click();
 });
 track.addEventListener("error",failAudio);
 function openGate(){
-  closePoint();
+  clearHold();closePoint();
   gateTime=position();chapterGateDone=chapterDone;
   if(silentPlaying){silentTime=gateTime;silentPlaying=false;cancelAnimationFrame(tick);}
   track.pause();
@@ -787,8 +900,9 @@ let resumeAfterChapters=false;
 $("settings").onclick=()=>{resumeAfterChapters=false;chapterDrawer.close();openGate();};
 $("chapterMenu").onclick=()=>{
   closePoint();
-  resumeAfterChapters=silentFallback?silentPlaying:(!track.paused&&!track.ended);
+  resumeAfterChapters=isRunning();
   if(resumeAfterChapters)play.click();
+  clearHold();
   chapterDrawer.showModal();
 };
 $("closeChapters").onclick=()=>chapterDrawer.close();
