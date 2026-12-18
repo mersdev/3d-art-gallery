@@ -452,7 +452,25 @@ dialog{overscroll-behavior:contain}
   #game { height: 100dvh; padding: 0; overflow: hidden }
   .world-stage { width: 100%; height: 100% }
   #world { touch-action: none }
-  .masthead, .mission, .look-label, .lower-controls, .gesture-tip,
+  .masthead { position: absolute; inset: 0 0 auto; justify-content: start; background: #601413f5 }
+  .masthead .mission {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0 auto 0 0;
+    gap: clamp(12px, 2vw, 28px);
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  #mission-label { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase }
+  .masthead .mission h2 { margin: 0; font-size: clamp(20px, 2vw, 24px) }
+  .mission-actions { display: flex; gap: 6px }
+  .mission-actions button, .mission-actions #open-camera { min-height: 44px }
+  #guide { background: #ffcb51; border-color: #ffcb51 }
+  #guide:hover { background: #ffdc84 }
+  #count { color: #ffda75; font-size: 16px; font-weight: 750 }
+  .brand h1, #mission-detail, .look-label, .lower-controls, .gesture-tip,
   .stops-row, .destination-buttons, .city-map-details summary,
   .map-head, .map-foot, .world-credit span, .mobile-help, #coach-start { display: none }
   .loading, #notice { color: var(--ink) }

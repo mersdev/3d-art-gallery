@@ -266,9 +266,11 @@ async function main(){
   const paused=()=>passport.open||campaign.open||quickGuide.open||voucherDialog.open
   const routeMap=$('city-map-details'), viewTools=document.querySelector('.view-tools')
   const topActions=document.querySelector('.top-actions'), menuActions=quickGuide.querySelector('.guide-actions')
+  const mission=document.querySelector('.mission')
   let mobileMapOpen=routeMap.open, mobileLookout=orbiting
   function syncLayout(){
     dirtyMap=renderAgain=true
+    lastHudState=undefined
     const vivid=landscape.matches
     setCityPalette(scene,vivid)
     scene.background=vivid?(daySky??=makeDaySky()):new T.Color(sky)
@@ -284,11 +286,12 @@ async function main(){
       hideCoach()
       $('map-face').prepend($('guide-toggle'))
       menuActions.before(viewTools)
-      menuActions.prepend($('passport-toggle'))
+      topActions.before(mission)
     }else{
       routeMap.open=mobileMapOpen
       if(!guided&&!cameraOpen) setLookout(mobileLookout)
-      topActions.append($('guide-toggle'),$('passport-toggle'))
+      topActions.prepend($('guide-toggle'))
+      $('world-stage').after(mission)
       $('world-stage').querySelector('.lower-controls').before(viewTools)
     }
   }
@@ -642,21 +645,24 @@ async function main(){
       if(active&&!guided&&!paused()) startCamera(active)
     }
     syncCoach()
-    const upcoming=!guided&&!cameraOpen&&nextStop!==active&&nextStop
-    focus=guided || upcoming || active || landmarks.reduce((a,b)=>distance(player,a.spot)<distance(player,b.spot)?a:b)
     const done=active&&photos.has(active.id)
+    const destination=landscape.matches && active && !done ? active
+      : nextStop || (landscape.matches && landmarks.find(lm=>!photos.has(lm.id)))
+    const upcoming=!guided&&!cameraOpen&&destination!==active&&destination
+    focus=guided || upcoming || active || landmarks.reduce((a,b)=>distance(player,a.spot)<distance(player,b.spot)?a:b)
     const complete=photos.size===landmarks.length
     const state=[active?.id,focus.id,guided?.id,upcoming?.id,done,complete,saving,cameraOpen].join('/')
     if(state===lastHudState) return
     lastHudState=state
-    $('mission-label').textContent=guided?'Cow ride':upcoming?'Next landmark':active?'Photo spot':'Nearby landmark'
+    const nextLabel=landscape.matches?'Next destination':'Next landmark'
+    $('mission-label').textContent=guided?'Cow ride':upcoming?nextLabel:active?'Photo spot':'Nearby landmark'
     $('mission-name').textContent=postcardLandmark(focus)
     $('mission-detail').textContent=guided?'Move to dismount':upcoming?'':complete&&!cameraOpen?'All five chops collected'
       :active?(cameraOpen?'Choose a postcard.':done?'Chop earned · retake anytime':'Open the camera to choose a postcard'):'Find the gold marker by the entrance'
     guide.hidden=cameraOpen||!!active&&!guided&&!upcoming
     guide.textContent=guided?'Dismount':'Ride there'
     guide.setAttribute('aria-label',guided?'Dismount and cancel the ride':`Guide me to ${postcardLandmark(focus)}`)
-    openCamera.hidden=!active||cameraOpen||!!guided
+    openCamera.hidden=!active||cameraOpen||!!guided||(landscape.matches&&!!upcoming)
     openCamera.textContent=done?'Retake photo':'Open camera'
     cameraControls.hidden=!cameraOpen
     if(cameraOpen&&!cameraControls.open)cameraControls.showModal()
